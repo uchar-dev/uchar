@@ -38,3 +38,23 @@ Out of scope:
 - Verhuizen van taalkundige presentatievelden naar een losse `surface`-zijtabel of naar `vocabularies`/`designations`.
 - `Role.plural` en `DayKind.plural` (semantische kern: casus-rolsleutels, eindtoestand/lezingen en dagsoort-eenheidopzoeking).
 - Externe afnemers (`regelspraak-toolchain`, `alef-bridge`): aparte vervolgstap direct na landing van deze kaart op `uchar` `main`.
+
+Result (2026-12-02):
+- **Spec, schema en naamtabel:** `spec/schema/uchar-ir-v1.schema.json`, `spec/IR-SPEC.md` (ch. 2, 2.2, 2.7, 3, 3.1, WF-022, WF-079, ch. 10 en WF-index), `spec/proposals/v1-naamtabel.json`, `spec/ASP-TRANSLATION.md`, `spec/PLAN.md` en `spec/CONSTRUCTS.md` bijgewerkt:
+  - Formaatnaam blijft `"uchar-ir-v1"`.
+  - `ObjectType.animate` is een optionele één-waarde-vlag `"const": true` (afwezig = onbezield; `false` of `null` geweigerd door schema en elke lader met één gedeelde weigeringszin).
+  - `Characteristic.kind` (`adjectival` | `possessive` | `nominal`) is optioneel; `null` en onbekende waarden blijven geweigerd.
+  - `RuleVersion` vervangt `initialisation: boolean` op dezelfde sleutelpositie door verplicht kernveld `kind` (`attribute` | `characteristic` | `initialisation`); `RuleVersion.presentation` (`equation` | `calculation`) is een zuiver optioneel presentatieveld, uitsluitend toegestaan op `kind: "attribute"` (buiten `attribute` geweigerd door schema, uitvoerderladers én `WF-022.presentation-not-attribute`).
+  - `IR-SPEC.md` ch. 10 markeert `ObjectType.animate`, `ObjectType.plural`, `Attribute.plural`, `Dimension.plural`, `Characteristic.kind` en `RuleVersion.presentation` als `layer: presentation` met toets **strip**; `Role.plural` en `DayKind.plural` blijven uitdrukkelijk **core**.
+- **OCaml-kern, Drools-backend en drie frontends:**
+  - `spec/verifier/lib/{ast,spelling,loader,emit,checks,desugar,empty_closures}.ml`, `ref/`, `backends/clingo/` (incl. uitfaseren van onbereikbare `CLINGO-025` in `codes.tsv`) en `backends/drools/` (`IrLoader.java` + tests) omgezet naar `RuleVersion.kind` en optionele presentatievelden.
+  - `frontends/regelspraak/`: schrijft `animate: true` alleen bij bezielde types, behoudt `Characteristic.kind`, schrijft `RuleVersion.kind` + optionele `presentation` op `attribute`-versies (`Spelling.RULE_KIND`, `IrEmitter.java`, `Dependencies.java`, `RGS-110`-catalogi).
+  - `frontends/catala/`: laat `animate`, `Characteristic.kind` en `RuleVersion.presentation` weg en schrijft `RuleVersion.kind`.
+  - `frontends/flogic/`: ondersteunt kaal `kenmerk` naast optioneel `kenmerk(soort)`, laat `animate`, `Characteristic.kind` (bij kaal `kenmerk`) en `RuleVersion.presentation` weg en schrijft `RuleVersion.kind`.
+  - Gedeeld meldplicht-voorbeeld (`jutterswet-meldplicht`, `-catala`, `-flogic`): na strippen van presentatievelden zijn de kern-IR-documenten van RegelSpraak en F-logic structureel identiek (op lege `prioritizedDefaults: []` na), en wijkt Catala alleen af op `sign: "unspecified"`, regelnaam en `prioritizedDefaults: []`.
+- **Corpus, `toka/` en negatieven:** alle 1109 getroffen IR-bestanden onder `corpus/` en `toka/` deterministisch gemigreerd in canonieke sleutelvolgorde; alle 13 Catala-, 3 F-logic- en 241 RegelSpraak-goldens (plus 67 scenario-goldens en `toka/casus/ir.json`) byte-identiek; `wf022-attribute-target-without-presentation` en `wf022-characteristic-target-with-presentation` hernoemd en herschreven naar `RuleVersion.kind` plus twee nieuwe getuigen `wf022-presentation-on-characteristic` en `wf022-presentation-on-initialisation`; `corpus/negative/README.md`, `toka/README.md` en meldplicht-`NOTE.md` bijgewerkt.
+- **Gates en mutantbewijs:**
+  - Gate 2 uitgebreid met vorm- en sleutelvolgordezelftests (604 vormrijen).
+  - Gate 5 (`writers()` + zelftest) omgezet naar `RuleVersion.kind`.
+  - Gate 13 (`check-reftype-derivation.sh`): `kind` en `rule-presentation` omgeschakeld naar **strip** en vier nieuwe strip-legs toegevoegd (`animate`, `object-plural`, `attribute-plural`, `dimension-plural`) met gemeten floors (227/517, 347/871, 238/248, 434/696, 27/30, 9/12). Mutantproef (2026-12-02) met zes disjuncte veldlees-mutanten over `ref`, `clingo` en `IrLoader.java` (Drools + DRL-tekst) bewees alle zes strip-legs rood (`rc=1`) met individuele veldnamen.
+- **Verificatie:** `make gates` volledig groen (`red=0`, alle 17 gates + `after-run`, logs `out/gates/20261202-174116/`).

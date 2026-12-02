@@ -510,10 +510,11 @@ Only now: an OCaml backend plugin for the Catala compiler, attaching at the
 default-calculus level (all sugar gone, types known, exception trees
 normalised — parsing Catala ourselves would duplicate their desugaring),
 emitting our IR JSON. It lands on the *core* IR, not the RegelSpraak dialect.
-(2026-11-11: it writes `calculation` as the value of the presentation tag on
-every computing version, the value a producer without the
-equation/calculation distinction writes; the tag's presence is the rule kind
-and core, IR-SPEC ch. 3.1.)
+(2026-12-02, card `optional-presentation-wire`: since `RuleVersion.kind`
+carries the core rule kind and `RuleVersion.presentation`, `ObjectType.animate`
+and `Characteristic.kind` are optional presentation fields, the Catala
+frontend omits all three and writes only the core `kind`, IR-SPEC ch. 3.1,
+ch. 10.)
 Start with Catala's tutorial example through the plugin, next to a Jutterswet
 fragment through the existing resolver, and diff both IR dumps: where two
 frontends express the same semantics as different IR, an IR design flaw is
@@ -703,7 +704,14 @@ neither: a characteristic attribution), which every executor reads
 presentation, and a producer without that distinction writes `calculation`
 (IR-SPEC ch. 3.1, ch. 10). A core field of its own for the rule kind is a
 candidate for the next wire epoch that comes for another reason; it gets no
-epoch of its own. (5) The §9.10 rule group stays in the RegelSpraak
+epoch of its own. **Landed (2026-12-02, maintainer, card `backlog/done/20261202-optional-presentation-wire.md`):**
+carried out on `uchar-ir-v1` with full corpus migration: `RuleVersion.kind`
+(`attribute` | `characteristic` | `initialisation`) replaces
+`initialisation: boolean` as the required core field, and
+`RuleVersion.presentation` (`equation` | `calculation`) is pure optional
+presentation metadata on `attribute` versions only (tested by **strip** in
+gate 13, alongside `ObjectType.animate`, `ObjectType.plural`,
+`Attribute.plural`, `Dimension.plural` and `Characteristic.kind`). (5) The §9.10 rule group stays in the RegelSpraak
 dialect, out of the core. **Amended (2026-11-11, maintainer):** the group
 as a name over its members stays presentation; the recursive marker and the
 membership of a creation form in a recursive group are core, because
@@ -834,6 +842,18 @@ migration is closed; the one toolchain pin bump (phase 3) is now due, in the
 new toolchain under uchar; the `toka/` zone stays until the public flip.
 
 **L6 landed (2026-11-01, card `backlog/done/20261101-unit-factors.md`):** a unit on the wire is a list of factors with a whole exponent, the algebra of a product of factors holds in ref, clingo and both Drools branches, and every result of the algebra can be written, in `met eenheid` and as a value. Recorded as a provisional decision on Fable advice; the distribution follows with its pin bump.
+
+**Optional presentation fields & `RuleVersion.kind` landed (2026-12-02, card `backlog/done/20261202-optional-presentation-wire.md`):**
+under `"uchar-ir-v1"` with full migration of `corpus/` and `toka/`,
+`ObjectType.animate` became an optional `"const": true` flag,
+`Characteristic.kind` became optional, `RuleVersion.kind` (`attribute` |
+`characteristic` | `initialisation`) replaced `initialisation: boolean`, and
+`RuleVersion.presentation` became purely optional presentation metadata on
+`attribute` versions only. Catala and F-logic omit all three presentation
+fields; gate 13 strips all six presentation fields (`kind`,
+`rule-presentation`, `animate`, `object-plural`, `attribute-plural`,
+`dimension-plural`, leaving `Role.plural` and `DayKind.plural` core). All 17
+gates green; toolchain pin bump follows.
 
 **Before the pin bump (2026-09-25, `54afea05`):** the six cards that touch spec
 or goldens landed as one union ahead of phase 3, so the bump carries them —
