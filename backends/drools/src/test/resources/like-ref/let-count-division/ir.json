@@ -154,7 +154,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -338,7 +337,7 @@
                 }
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

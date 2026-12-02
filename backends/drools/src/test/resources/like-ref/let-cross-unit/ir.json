@@ -201,7 +201,7 @@
                 "snippet": "a is \u2026"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

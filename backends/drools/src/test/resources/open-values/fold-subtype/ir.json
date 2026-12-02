@@ -81,7 +81,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -123,7 +122,6 @@
         "node": "ObjectType",
         "name": "Strandvondst",
         "supertype": "Vondst",
-        "animate": false,
         "plural": "Strandvondsten",
         "attributes": [],
         "characteristics": []
@@ -257,7 +255,7 @@
                 "snippet": "zijn taxatie groter is dan 1000"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -307,7 +305,7 @@
                 "snippet": "de som van het vindloon van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -373,7 +371,7 @@
                 "snippet": "zijn ervaring groter is dan 3"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -457,7 +455,7 @@
                 "snippet": "het aantal vondsten van de Jutter die aan de volgende voorwaarde voldoen: zijn gewicht is groter dan de grens van de Jutter zelf"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -534,7 +532,7 @@
                 "snippet": "de som van het gewicht van alle vondsten van de Jutter die aan de volgende voorwaarde voldoen: zijn gewicht is gevuld"
               }
             },
-            "initialisation": true
+            "kind": "initialisation"
           }
         ]
       },
@@ -604,7 +602,7 @@
                 "snippet": "zijn ervaring verminderd met de minimale waarde van het gewicht van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -701,7 +699,7 @@
                 "role": "beheerde jutter"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

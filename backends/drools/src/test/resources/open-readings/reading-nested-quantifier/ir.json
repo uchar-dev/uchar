@@ -31,7 +31,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -50,7 +49,6 @@
       {
         "node": "ObjectType",
         "name": "Keuring",
-        "animate": false,
         "plural": "Keuringen",
         "attributes": [
           {
@@ -242,7 +240,7 @@
                 "snippet": "de som van het gewicht van alle vondsten van de Jutter die aan de volgende voorwaarde voldoen: hij is goedgekeurd"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -389,7 +387,7 @@
                 "role": "vondst"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

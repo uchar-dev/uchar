@@ -464,7 +464,10 @@ class PeriodDecisionsWitnessTest {
                 return null;
             }
             if (r.status() == ConditionReading.Status.OUTSIDE_VALIDITY || r.nodes().isEmpty()) return null;
-            if (node.path("initialisation").asBoolean(false) && valueOn(input, d) != null) return null;
+            boolean isInit = pointer.startsWith("/rules/prioritizedDefaults/")
+                    ? node.path("initialisation").asBoolean(false)
+                    : "initialisation".equals(node.path("kind").asText());
+            if (isInit && valueOn(input, d) != null) return null;
             Object j = p.positions().at(pointer + "/" + justification);
             int root = (j == null ? 0 : p.positions().subtree(j).size()) + throughLets(node.get(consequence));
             for (ConditionReading.NodeReading x : r.nodes())
@@ -531,7 +534,7 @@ class PeriodDecisionsWitnessTest {
                 if (r.status() != ConditionReading.Status.HOLDS) continue;
                 Object c = p.positions().at(pointer + "/condition");
                 int root = (c == null ? 0 : p.positions().subtree(c).size()) + throughLets(version.get("value"));
-                boolean initialisation = version.path("initialisation").asBoolean(false);
+                boolean initialisation = "initialisation".equals(version.path("kind").asText());
                 for (ConditionReading.NodeReading x : r.nodes())
                     if (x.node() == root && x.reached() && x.fault() == null && x.value() != null) {
                         if (initialisation && initialised != null)

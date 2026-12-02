@@ -357,7 +357,10 @@ class ReadingsCorpusWitnessTest {
      *  read. Read before the fixpoint is written back, so that the bean holds the input. */
     private static String unread(JsonNode document, RegelSpraakModel model, ConditionReading r) {
         JsonNode v = document.at(r.form());
-        if (!v.path("initialisation").asBoolean(false))
+        boolean init = r.form().startsWith("/rules/prioritizedDefaults/")
+                ? v.path("initialisation").asBoolean(false)
+                : "initialisation".equals(v.path("kind").asText());
+        if (!init)
             return "en een default die een hogere verdrong heeft de knopen van zijn voorwaarde en zijn waarde";
         String target = r.form().startsWith("/rules/prioritizedDefaults/")
                 ? document.at(r.form().substring(0, r.form().indexOf("/defaults/"))).path("attribute").asText()
@@ -409,9 +412,10 @@ class ReadingsCorpusWitnessTest {
             conditionField = "justification";
             if (!v.has("decision")) valueField = "consequence";
         } else if (pointer.startsWith("/rules/rules/")) {
-            boolean attribute = v.has("presentation") || v.path("initialisation").asBoolean(false);
-            kind = attribute ? (v.path("initialisation").asBoolean(false) ? "initialisatie" : "regel attribuut")
-                    : "regel kenmerk";
+            String ruleKind = v.path("kind").asText();
+            boolean attribute = "attribute".equals(ruleKind) || "initialisation".equals(ruleKind);
+            kind = "initialisation".equals(ruleKind) ? "initialisatie"
+                    : "attribute".equals(ruleKind) ? "regel attribuut" : "regel kenmerk";
             writer = formName(document, pointer);
             target = v.path("target").path("attribute").asText();
             conditionField = "condition";
@@ -458,7 +462,7 @@ class ReadingsCorpusWitnessTest {
     private static boolean characteristicTarget(JsonNode document, String pointer, String characteristic) {
         if (!pointer.startsWith("/rules/rules/")) return false;
         JsonNode v = document.at(pointer);
-        return !v.has("presentation") && !v.path("initialisation").asBoolean(false)
+        return "characteristic".equals(v.path("kind").asText())
                 && Namen.norm(v.path("target").path("attribute").asText()).equals(Namen.norm(characteristic));
     }
 

@@ -176,7 +176,7 @@ class ChainConditionWitnessTest {
     }
 
     private static String objectType(String name, String plural, boolean animate, String... attributes) {
-        return "{\"node\":\"ObjectType\",\"name\":\"" + name + "\",\"animate\":" + animate + ",\"plural\":\"" + plural
+        return "{\"node\":\"ObjectType\",\"name\":\"" + name + "\"" + (animate ? ",\"animate\":true" : "") + ",\"plural\":\"" + plural
                 + "\",\"attributes\":[" + String.join(",", attributes) + "],\"characteristics\":[]}";
     }
 
@@ -270,7 +270,7 @@ class ChainConditionWitnessTest {
         return "{\"node\":\"Rule\",\"name\":\"" + name + "\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},"
                 + "\"target\":{\"node\":\"AttributeReference\",\"attribute\":\"" + target + "\",\"subjectType\":\"" + type + "\","
                 + "\"source\":{\"snippet\":\"De " + target + "\"}},\"value\":" + value
-                + (condition == null ? "" : ",\"condition\":" + condition) + ",\"initialisation\":false,\"presentation\":\"equation\"}]}";
+                + (condition == null ? "" : ",\"condition\":" + condition) + ",\"kind\":\"attribute\",\"presentation\":\"equation\"}]}";
     }
 
     /** "De uitkomst van een Vondst moet gesteld worden op zijn vinddag indien &lt;voorwaarde&gt;." */

@@ -86,7 +86,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -221,7 +220,7 @@
                 "snippet": "het aantal vondsten van de Jutter die aan de volgende voorwaarde voldoen: zijn gewicht is groter dan de drempel van de Jutter zelf"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -313,7 +312,7 @@
                 "snippet": "het aantal vondsten van de Jutter die aan alle volgende voorwaarden voldoen: - hij is gemerkt - zijn gewicht is groter dan de drempel van de Jutter zelf"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -391,7 +390,7 @@
                 "role": "vondst"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -449,7 +448,7 @@
                 "snippet": "de som van het gewicht van alle vondsten van de Jutter die meesterlijk zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -595,7 +594,7 @@
                 "snippet": "de som van het gewicht van alle vondsten van de Jutter die aan de volgende voorwaarde voldoen: zijn gewicht is groter dan 1"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -673,7 +672,7 @@
                 "snippet": "het aantal vondsten van de Jutter die aan de volgende voorwaarde voldoen: zijn gewicht is leeg"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

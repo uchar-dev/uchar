@@ -374,7 +374,7 @@ class ReaderUnderWriterWitnessTest {
     }
 
     private static String objectType(String name, String plural, boolean animate, String characteristics, String attributes) {
-        return "{\"node\":\"ObjectType\",\"name\":\"" + name + "\",\"animate\":" + animate + ",\"plural\":\"" + plural
+        return "{\"node\":\"ObjectType\",\"name\":\"" + name + "\"" + (animate ? ",\"animate\":true" : "") + ",\"plural\":\"" + plural
                 + "\",\"attributes\":[" + attributes + "],\"characteristics\":[" + characteristics + "]}";
     }
 
@@ -478,7 +478,7 @@ class ReaderUnderWriterWitnessTest {
         return "{\"node\":\"Rule\",\"name\":\"" + name + "\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},"
                 + "\"target\":{\"node\":\"AttributeReference\",\"attribute\":\"" + target + "\",\"subjectType\":\"" + type + "\","
                 + "\"source\":{\"snippet\":\"De " + target + "\"}},\"value\":" + value
-                + (condition == null ? "" : ",\"condition\":" + condition) + ",\"initialisation\":false,\"presentation\":\"equation\"}]}";
+                + (condition == null ? "" : ",\"condition\":" + condition) + ",\"kind\":\"attribute\",\"presentation\":\"equation\"}]}";
     }
 
     /** "Een &lt;type&gt; is &lt;kenmerk&gt; indien &lt;voorwaarde&gt;." */
@@ -487,7 +487,7 @@ class ReaderUnderWriterWitnessTest {
                 + "{\"node\":\"AttributeReference\",\"attribute\":\"" + characteristic + "\",\"subjectType\":\"" + type + "\",\"source\":"
                 + "{\"snippet\":\"Een " + type + " is " + characteristic + "\"}},\"value\":{\"node\":\"Literal\",\"value\":{\"boolean\":true},"
                 + "\"type\":{\"node\":\"Boolean\"},\"source\":{\"snippet\":\"waar\"}},\"condition\":" + condition
-                + ",\"initialisation\":false}]}";
+                + ",\"kind\":\"characteristic\"}]}";
     }
 
     private static String markedIf(String type, String condition) {

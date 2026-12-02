@@ -10,7 +10,7 @@
         "attributes": [
           {
             "node": "Attribute",
-            "name": "日 X",
+            "name": "\u65e5 X",
             "datatype": {
               "node": "Number",
               "whole": false,
@@ -20,7 +20,7 @@
           },
           {
             "node": "Attribute",
-            "name": "İç",
+            "name": "\u0130\u00e7",
             "datatype": {
               "node": "Number",
               "whole": false,
@@ -44,7 +44,7 @@
     "rules": [
       {
         "node": "Rule",
-        "name": "İç van een jutter",
+        "name": "\u0130\u00e7 van een jutter",
         "versions": [
           {
             "validity": {
@@ -52,10 +52,10 @@
             },
             "target": {
               "node": "AttributeReference",
-              "attribute": "İç",
+              "attribute": "\u0130\u00e7",
               "subjectType": "Jutter",
               "source": {
-                "snippet": "het İç van de Jutter"
+                "snippet": "het \u0130\u00e7 van de Jutter"
               }
             },
             "value": {
@@ -63,10 +63,10 @@
               "op": "plus",
               "left": {
                 "node": "AttributeReference",
-                "attribute": "日 X",
+                "attribute": "\u65e5 X",
                 "subjectType": "Jutter",
                 "source": {
-                  "snippet": "het 日 X van de Jutter"
+                  "snippet": "het \u65e5 X van de Jutter"
                 }
               },
               "right": {
@@ -91,10 +91,10 @@
                 "sign": "nonNegative"
               },
               "source": {
-                "snippet": "het 日 X van de Jutter plus 1,00"
+                "snippet": "het \u65e5 X van de Jutter plus 1,00"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

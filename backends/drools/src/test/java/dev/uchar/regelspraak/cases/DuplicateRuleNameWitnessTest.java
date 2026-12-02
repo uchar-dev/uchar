@@ -203,13 +203,13 @@ class DuplicateRuleNameWitnessTest {
             + "{\"node\":\"Literal\",\"value\":{\"boolean\":true},\"type\":{\"node\":\"Boolean\"},\"source\":{\"snippet\":\"waar\"}},"
             + "\"condition\":{\"node\":\"Predicate\",\"kind\":\"filled\",\"operand\":{\"node\":\"AttributeReference\",\"attribute\":"
             + "\"startdag\",\"subjectType\":\"Jutter\",\"source\":{\"snippet\":\"zijn startdag\"}},\"negated\":false,\"digits\":0,"
-            + "\"source\":{\"snippet\":\"zijn startdag gevuld is\"}},\"initialisation\":false}";
+            + "\"source\":{\"snippet\":\"zijn startdag gevuld is\"}},\"kind\":\"characteristic\"}";
 
     /** "Het gewicht van een Jutter moet gesteld worden op 3". */
     private static final String WEIGHT = "{\"validity\":{\"node\":\"Validity\"},\"target\":{\"node\":\"AttributeReference\","
             + "\"attribute\":\"gewicht\",\"subjectType\":\"Jutter\",\"source\":{\"snippet\":\"Het gewicht van een Jutter\"}},"
             + "\"value\":{\"node\":\"Literal\",\"value\":{\"number\":\"3\"},\"type\":" + WHOLE + ",\"source\":{\"snippet\":\"3\"}},"
-            + "\"initialisation\":false,\"presentation\":\"equation\"}";
+            + "\"kind\":\"attribute\",\"presentation\":\"equation\"}";
 
     /** The consistency "gewicht": "Het gewicht van een Jutter moet groter zijn dan 0". */
     private static final String CONSISTENCY = "{\"node\":\"Consistency\",\"name\":\"gewicht\",\"versions\":[{\"subject\":"

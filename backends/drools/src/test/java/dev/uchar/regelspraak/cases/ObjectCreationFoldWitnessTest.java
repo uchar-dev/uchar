@@ -193,7 +193,7 @@ class ObjectCreationFoldWitnessTest {
                 + "\"Boolean\"},\"source\":{\"snippet\":\"waar\"}},\"condition\":{\"node\":\"Comparison\",\"op\":\"greater\","
                 + "\"left\":{\"node\":\"AttributeReference\",\"attribute\":\"gewicht\",\"subjectType\":\"Vondst\",\"source\":"
                 + "{\"snippet\":\"zijn gewicht\"}},\"right\":" + numberLiteral(5) + ",\"source\":{\"snippet\":\"zijn gewicht "
-                + "groter is dan 5\"}},\"initialisation\":false}]}";
+                + "groter is dan 5\"}},\"kind\":\"characteristic\"}]}";
         String zwareLast = "{\"node\":\"Aggregation\",\"kind\":\"last\",\"arguments\":[" + vondstMember("vinddag")
                 + "],\"elementType\":\"Vondst\",\"filter\":{\"node\":\"CharacteristicCheck\",\"characteristic\":\"zwaar\","
                 + "\"negated\":false,\"source\":{\"snippet\":\"zwaar zijn\"}},\"sourceRole\":" + roleBinding("JutterHeeftVondst",
@@ -364,7 +364,7 @@ class ObjectCreationFoldWitnessTest {
     }
 
     private static String objectType(String name, String plural, boolean animate, String characteristics, String... attributes) {
-        return "{\"node\":\"ObjectType\",\"name\":\"" + name + "\",\"animate\":" + animate + ",\"plural\":\"" + plural
+        return "{\"node\":\"ObjectType\",\"name\":\"" + name + "\"" + (animate ? ",\"animate\":true" : "") + ",\"plural\":\"" + plural
                 + "\",\"attributes\":[" + String.join(",", attributes) + "],\"characteristics\":[" + characteristics + "]}";
     }
 
@@ -486,7 +486,7 @@ class ObjectCreationFoldWitnessTest {
     private static String rule(String name, String target, String value) {
         return "{\"node\":\"Rule\",\"name\":\"" + name + "\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},\"target\":"
                 + "{\"node\":\"AttributeReference\",\"attribute\":\"" + target + "\",\"subjectType\":\"Jutter\",\"source\":{\"snippet\":"
-                + "\"De " + target + " van een Jutter\"}},\"value\":" + value + ",\"initialisation\":false,\"presentation\":\"calculation\"}]}";
+                + "\"De " + target + " van een Jutter\"}},\"value\":" + value + ",\"kind\":\"attribute\",\"presentation\":\"calculation\"}]}";
     }
 
     /** "De &lt;lid&gt; van een Jutter moet berekend worden als de &lt;lid&gt; van de afrekening van de Jutter." */

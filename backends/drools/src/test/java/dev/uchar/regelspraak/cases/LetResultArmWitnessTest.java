@@ -526,7 +526,7 @@ class LetResultArmWitnessTest {
     /** A rule of one always-valid computing version; {@code conditionJson} "null" writes no condition. */
     private static String rule(String name, String target, String valueJson, String conditionJson) {
         return ("{\"node\":\"Rule\",\"name\":\"%s\",\"versions\":[{\"validity\":{\"node\":\"Validity\""
-                + "},\"target\":%s,\"value\":%s%s,\"initialisation\":false,"
+                + "},\"target\":%s,\"value\":%s%s,\"kind\":\"attribute\","
                 + "\"presentation\":\"calculation\"}]}")
                 .formatted(name, target, valueJson, conditionJson.equals("null") ? "" : ",\"condition\":" + conditionJson);
     }

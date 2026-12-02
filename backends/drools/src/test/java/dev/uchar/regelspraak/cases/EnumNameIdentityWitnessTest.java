@@ -258,7 +258,7 @@ class EnumNameIdentityWitnessTest {
                  "validity": {"node": "Validity"},
                  "target": {"node": "AttributeReference", "subjectType": "Vondst"},
                  "value": {"node": "Literal", "value": {"boolean": true}, "type": {"node": "Boolean"}, "source": { "snippet": "waar" }},
-                 "initialisation": false } ] }
+                 "kind": "characteristic" } ] }
                 """);
         r.put("name", name);
         ObjectNode version = (ObjectNode) r.get("versions").get(0);

@@ -876,7 +876,7 @@ class FoldPlanWitnessTest {
                 ((ArrayNode) ot.get("attributes")).add(JSON.readTree("{\"node\": \"Attribute\", \"name\":"
                         + " \"havengeldtotaal\", \"datatype\": " + number + "}"));
         ((ArrayNode) d.get("model").get("objectTypes")).add(JSON.readTree("{\"node\": \"ObjectType\", \"name\": \"Haven\","
-                + " \"animate\": false, \"plural\": \"Havens\", \"attributes\": [{\"node\": \"Attribute\", \"name\":"
+                + " \"plural\": \"Havens\", \"attributes\": [{\"node\": \"Attribute\", \"name\":"
                 + " \"havengeld\", \"datatype\": " + number + "}, {\"node\": \"Attribute\", \"name\": \"ligplaatsen\","
                 + " \"datatype\": " + number + "}], \"characteristics\": []}"));
         ((ArrayNode) d.get("model").get("factTypes")).add(JSON.readTree("{\"node\": \"FactType\", \"name\": \"ligging\","
@@ -904,7 +904,7 @@ class FoldPlanWitnessTest {
                 + " \"Haven\", \"filter\": " + filter + ", \"sourcePath\": " + path + ", \"type\": " + number + ","
                 + " \"source\": {\"snippet\": \"de som van het havengeld van alle havens van alle losplaatsen van alle"
                 + " gevoerde boten van de Jutter die aan de volgende voorwaarde voldoen: zijn havengeld gedeeld door zijn"
-                + " ligplaatsen is groter dan 2\"}}, \"initialisation\": false, \"presentation\": \"calculation\"}]}"));
+                + " ligplaatsen is groter dan 2\"}}, \"kind\":\"attribute\", \"presentation\": \"calculation\"}]}"));
         return d;
     }
 

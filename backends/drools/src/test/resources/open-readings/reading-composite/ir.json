@@ -41,7 +41,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -274,7 +273,7 @@
                       }
                     ],
                     "source": {
-                      "snippet": "er aan ten minste één van de volgende voorwaarden wordt voldaan: - zijn gewicht is leeg - zijn taxatie is groter dan 10"
+                      "snippet": "er aan ten minste \u00e9\u00e9n van de volgende voorwaarden wordt voldaan: - zijn gewicht is leeg - zijn taxatie is groter dan 10"
                     }
                   },
                   "source": {
@@ -356,7 +355,7 @@
                 "snippet": "er aan alle volgende voorwaarden wordt voldaan: - alle vondsten van de Jutter zijn kenbaar - het Rekenjaar is groter dan 2025 - zijn ervaring is groter dan 5"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -524,10 +523,10 @@
                 }
               ],
               "source": {
-                "snippet": "er aan ten minste één van de volgende voorwaarden wordt voldaan: - alle vondsten van de Jutter zijn deelbaar - het Rekenjaar is groter dan 2025 - zijn ervaring is groter dan 5"
+                "snippet": "er aan ten minste \u00e9\u00e9n van de volgende voorwaarden wordt voldaan: - alle vondsten van de Jutter zijn deelbaar - het Rekenjaar is groter dan 2025 - zijn ervaring is groter dan 5"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -716,7 +715,7 @@
                       }
                     ],
                     "source": {
-                      "snippet": "er aan ten minste één van de volgende voorwaarden wordt voldaan: - zijn gewicht is leeg - zijn taxatie is groter dan 10"
+                      "snippet": "er aan ten minste \u00e9\u00e9n van de volgende voorwaarden wordt voldaan: - zijn gewicht is leeg - zijn taxatie is groter dan 10"
                     }
                   },
                   "source": {
@@ -733,7 +732,7 @@
                 "snippet": "er aan alle volgende voorwaarden wordt voldaan: - zijn ervaring is groter dan 5 - alle vondsten van de Jutter zijn deelbaar - alle vondsten van de Jutter zijn kenbaar"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -862,7 +861,7 @@
                 "snippet": "er aan alle volgende voorwaarden wordt voldaan: - hij voldoet aan geen van de volgende voorwaarden: .. zijn gewicht is leeg .. zijn schade is groter dan 100 - zijn taxatie is groter dan 10"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -1001,7 +1000,7 @@
                     }
                   ],
                   "source": {
-                    "snippet": "hij voldoet aan ten minste één van de volgende voorwaarden: .. het Rekenjaar is groter dan 2025 .. zijn taxatie is groter dan 1000"
+                    "snippet": "hij voldoet aan ten minste \u00e9\u00e9n van de volgende voorwaarden: .. het Rekenjaar is groter dan 2025 .. zijn taxatie is groter dan 1000"
                   }
                 },
                 {
@@ -1036,10 +1035,10 @@
                 }
               ],
               "source": {
-                "snippet": "er aan alle volgende voorwaarden wordt voldaan: - zijn gewicht is groter dan 10 - hij voldoet aan ten minste één van de volgende voorwaarden: .. het Rekenjaar is groter dan 2025 .. zijn taxatie is groter dan 1000 - zijn schade is groter dan 1"
+                "snippet": "er aan alle volgende voorwaarden wordt voldaan: - zijn gewicht is groter dan 10 - hij voldoet aan ten minste \u00e9\u00e9n van de volgende voorwaarden: .. het Rekenjaar is groter dan 2025 .. zijn taxatie is groter dan 1000 - zijn schade is groter dan 1"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -1201,7 +1200,7 @@
                 "snippet": "er aan ten minste twee van de volgende voorwaarden wordt voldaan: - zijn gewicht is leeg - zijn taxatie gedeeld door zijn deling is groter dan 3 - het Rekenjaar is groter dan 2025 - zijn schade is gevuld"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -1271,7 +1270,7 @@
                 "snippet": "zijn gewicht gedeeld door zijn deling leeg is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -1316,7 +1315,7 @@
                 "snippet": "zijn gewicht leeg is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -1383,7 +1382,7 @@
                 "snippet": "zijn schade gevuld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

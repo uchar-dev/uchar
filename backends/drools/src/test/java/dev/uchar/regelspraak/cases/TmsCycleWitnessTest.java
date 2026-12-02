@@ -130,7 +130,7 @@ class TmsCycleWitnessTest {
     /** What the refusal reads of a document of one Vondst with a gewicht and a bergloon and {@code rules}. */
     private static String cycle(List<String> rules) throws Exception {
         String two = "{\"node\":\"Number\",\"whole\":false,\"decimals\":2,\"sign\":\"unspecified\"}";
-        String model = "{\"objectTypes\":[{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"animate\":false,\"plural\":"
+        String model = "{\"objectTypes\":[{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"plural\":"
                 + "\"Vondsten\",\"attributes\":[{\"node\":\"Attribute\",\"name\":\"gewicht\",\"datatype\":" + two + "},"
                 + "{\"node\":\"Attribute\",\"name\":\"bergloon\",\"datatype\":" + two + "}],\"characteristics\":[]}],"
                 + "\"factTypes\":[],\"parameters\":[],\"domains\":[],\"unitSystems\":[],\"dimensions\":[],\"timelines\":[],"

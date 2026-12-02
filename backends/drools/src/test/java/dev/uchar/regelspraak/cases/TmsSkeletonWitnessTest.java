@@ -121,11 +121,10 @@ class TmsSkeletonWitnessTest {
     }
 
     /** A Vuurtoren with its lampen over a role to many, as the jutterswet-vuurtoren golden declares them. */
-    private static final String VUURTOREN = "{\"objectTypes\":[{\"node\":\"ObjectType\",\"name\":\"Vuurtoren\",\"animate\":"
-            + "false,\"plural\":\"Vuurtorens\",\"attributes\":[{\"node\":\"Attribute\",\"name\":\"lampental\",\"datatype\":"
+    private static final String VUURTOREN = "{\"objectTypes\":[{\"node\":\"ObjectType\",\"name\":\"Vuurtoren\","
+            + "\"plural\":\"Vuurtorens\",\"attributes\":[{\"node\":\"Attribute\",\"name\":\"lampental\",\"datatype\":"
             + "{\"node\":\"Number\",\"whole\":true,\"decimals\":0,\"sign\":\"unspecified\"}}],\"characteristics\":[{\"node\":"
-            + "\"Characteristic\",\"name\":\"helder\",\"kind\":\"adjectival\"}]},{\"node\":\"ObjectType\",\"name\":\"Lamp\","
-            + "\"animate\":false,\"plural\":\"Lampen\",\"attributes\":[{\"node\":\"Attribute\",\"name\":\"sterkte\",\"datatype\":"
+            + "\"Characteristic\",\"name\":\"helder\",\"kind\":\"adjectival\"}]},{\"node\":\"ObjectType\",\"name\":\"Lamp\",\"plural\":\"Lampen\",\"attributes\":[{\"node\":\"Attribute\",\"name\":\"sterkte\",\"datatype\":"
             + "{\"node\":\"Number\",\"whole\":true,\"decimals\":0,\"sign\":\"unspecified\"}}],\"characteristics\":[]}],"
             + "\"factTypes\":[{\"node\":\"FactType\",\"name\":\"torenindeling\",\"reciprocal\":false,\"roles\":[{\"node\":"
             + "\"Role\",\"name\":\"toren\",\"objectType\":\"Vuurtoren\",\"many\":false},{\"node\":\"Role\",\"name\":\"lamp\","

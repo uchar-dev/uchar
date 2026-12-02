@@ -59,7 +59,7 @@ class InstanceUnionPopulationWitnessTest {
             "{\"node\":\"Number\",\"whole\":true,\"decimals\":0,\"sign\":\"nonNegative\"}";
 
     private static String objectType(String name, String mv) {
-        return ("{\"node\":\"ObjectType\",\"name\":\"%s\",\"animate\":false,\"plural\":\"%s\","
+        return ("{\"node\":\"ObjectType\",\"name\":\"%s\",\"plural\":\"%s\","
                 + "\"attributes\":[],\"characteristics\":[]}").formatted(name, mv);
     }
 
@@ -97,7 +97,7 @@ class InstanceUnionPopulationWitnessTest {
             + branch("Vondst", "vondstaanmelding", "aangemelde vondst") + ","
             + branch("Kavel", "kaveltoewijzing", "duinkavel")
             + "],\"source\":{\"snippet\":\"de unie\"}}],\"type\":" + WHOLE + ",\"source\":{\"snippet\":\"het aantal …\"}},"
-            + "\"initialisation\":false,\"presentation\":\"calculation\"}]}],"
+            + "\"kind\":\"attribute\",\"presentation\":\"calculation\"}]}],"
             + "\"dayKindDefinitions\":[],\"objectCreations\":[],\"allocations\":[],\"consistencies\":[],"
             + "\"uniquenesses\":[],\"factCreations\":[],\"startPointDeterminations\":[],"
             + "\"ruleGroups\":[]},\"diagnostics\":[]}");

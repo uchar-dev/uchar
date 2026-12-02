@@ -116,7 +116,7 @@ class CreationOrderWitnessTest {
         String netto = "{\"node\":\"Rule\",\"name\":\"nettogewicht\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},\"target\":"
                 + "{\"node\":\"AttributeReference\",\"attribute\":\"nettogewicht\",\"subjectType\":\"Vondst\",\"source\":{\"snippet\":"
                 + "\"Het nettogewicht van een Vondst\"}},\"value\":" + binary("minus", own("gewicht", "Vondst"), number(1))
-                + ",\"initialisation\":false,\"presentation\":\"calculation\"}]}";
+                + ",\"kind\":\"attribute\",\"presentation\":\"calculation\"}]}";
         String ir = document(List.of(creation(fold("sum", "nettogewicht", null))), List.of(READ_BACK, netto), List.of(), List.of());
         assertNull(play(ir, caseDocument(situation(), count("8", null, "-1", "8"))), "een som over een lid uit een latere regel");
     }
@@ -137,7 +137,7 @@ class CreationOrderWitnessTest {
     private static String objectType(String name, String plural, boolean animate, List<String> characteristics, String... members) {
         List<String> a = new ArrayList<>();
         for (String l : members) a.add(attribute(l));
-        return "{\"node\":\"ObjectType\",\"name\":\"" + name + "\",\"animate\":" + animate + ",\"plural\":\"" + plural
+        return "{\"node\":\"ObjectType\",\"name\":\"" + name + "\"" + (animate ? ",\"animate\":true" : "") + ",\"plural\":\"" + plural
                 + "\",\"attributes\":[" + String.join(",", a) + "],\"characteristics\":[" + String.join(",", characteristics) + "]}";
     }
 
@@ -203,7 +203,7 @@ class CreationOrderWitnessTest {
             + "{\"node\":\"Validity\"},\"target\":{\"node\":\"AttributeReference\",\"attribute\":\"telling\",\"subjectType\":\"Jutter\","
             + "\"source\":{\"snippet\":\"De telling van een Jutter\"}},\"value\":{\"node\":\"AttributeReference\",\"attribute\":"
             + "\"telling\",\"subjectType\":\"Afrekening\",\"source\":{\"snippet\":\"de telling van de afrekening van de Jutter\"},"
-            + "\"path\":[" + roleBinding("JutterHeeftAfrekening", "afrekening") + "]},\"initialisation\":false,\"presentation\":"
+            + "\"path\":[" + roleBinding("JutterHeeftAfrekening", "afrekening") + "]},\"kind\":\"attribute\",\"presentation\":"
             + "\"calculation\"}]}";
 
     /** "Een Vondst is &lt;kenmerk&gt; indien &lt;voorwaarde&gt;." */
@@ -211,7 +211,7 @@ class CreationOrderWitnessTest {
         return "{\"node\":\"Rule\",\"name\":\"" + characteristic + "\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},\"target\":"
                 + "{\"node\":\"AttributeReference\",\"attribute\":\"" + characteristic + "\",\"subjectType\":\"Vondst\",\"source\":{\"snippet\":"
                 + "\"Een Vondst is " + characteristic + "\"}},\"value\":{\"node\":\"Literal\",\"value\":{\"boolean\":true},\"type\":{\"node\":"
-                + "\"Boolean\"},\"source\":{\"snippet\":\"waar\"}},\"condition\":" + condition + ",\"initialisation\":false}]}";
+                + "\"Boolean\"},\"source\":{\"snippet\":\"waar\"}},\"condition\":" + condition + ",\"kind\":\"characteristic\"}]}";
     }
 
     /** A defaults group on {@code member} of {@code type}: the opgave where it is filled, else {@code base}. */

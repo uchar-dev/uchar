@@ -111,7 +111,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -242,7 +241,7 @@
                 "snippet": "zijn taxatie groter is dan 1000"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -292,7 +291,7 @@
                 "snippet": "de som van het gewicht van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -372,7 +371,7 @@
                 "snippet": "de som van het gewicht van alle vondsten van de Jutter die groter zijn dan 10"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -422,7 +421,7 @@
                 "snippet": "de minimale waarde van het gewicht van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -472,7 +471,7 @@
                 "snippet": "de maximale waarde van het gewicht van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -562,7 +561,7 @@
                 "snippet": "het aantal vondsten van de Jutter die aan de volgende voorwaarde voldoen: zijn gewicht is groter dan 10"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -612,7 +611,7 @@
                 "snippet": "het aantal vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -677,7 +676,7 @@
                 "snippet": "de som van het gewicht van alle vondsten van de Jutter of 0 als die er niet zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -771,7 +770,7 @@
                 "snippet": "de maximale waarde van (de som van het gewicht van alle vondsten van de Jutter) en (de minimale waarde van het gewicht van alle vondsten van de Jutter)"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -821,7 +820,7 @@
                 "snippet": "de som van het vindloon van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -905,7 +904,7 @@
                 "snippet": "de som van het vindloon van alle vondsten van de Jutter groter is dan 5"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

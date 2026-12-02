@@ -29,7 +29,6 @@
       {
         "node": "ObjectType",
         "name": "Ploeg",
-        "animate": false,
         "plural": "Ploegen",
         "attributes": [
           {
@@ -194,7 +193,7 @@
                 "snippet": "het aantal jutters van de Ploeg die aan de volgende voorwaarde voldoen: (het totaal van de ploegvergoeding per maand van de Ploeg zelf) is groter dan 10"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

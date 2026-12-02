@@ -385,7 +385,7 @@ RGS-108.table-row	a row of 'beslistabel' '{table}', member
 RGS-109	{head}: an exception block is not allowed in the dialect within the reach of a rule group, nor with a group member as base rule — it stands directly after the last member of rule group '{groupBefore}', where the group silently ends, so that the block and every rule after it would fall outside the group. A rule group exists only to mark recursion (§9.10) and contains only rules and decision tables; a defaults block (dialect §4) does not belong in it. Place the block{carrierPart} outside every rule group: before the first rule group heading of the document ('Regelgroep {firstGroup}'), or after a definition that closes the group
 RGS-109.and-base	 and its base rule
 RGS-109.and-carrier	 and its carrier
-RGS-110	rule target '{written}': target '{attribute}' names both an attribute and a characteristic of '{objectType}': which member a rule writes decides its kind, and this name decides nothing
+RGS-110	rule target '{written}': target '{attribute}' names both an attribute and a characteristic of '{objectType}': a rule target MUST resolve unambiguously to one member
 RGS-111	the target navigates via '{subjectSource}': a rule writes a member of its own universal subject; write the rule on the object type that carries the member ('De <attribuut> van een <Objecttype> …')
 RGS-112	the target is a navigated read: '{attribute}' is not a member of {objectType} — the name swallowed the navigation. A rule writes a member of its own universal subject; write the rule on the object type that carries the member ('De <attribuut> van een <Objecttype> …')
 RGS-113	'{attribute}' is not a declared member of {objectType}

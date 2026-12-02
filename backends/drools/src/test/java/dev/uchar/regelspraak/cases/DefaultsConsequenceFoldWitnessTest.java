@@ -228,7 +228,7 @@ class DefaultsConsequenceFoldWitnessTest {
                 + "\"aan de volgende voorwaarde voldoen: zijn uiterste bergdag is later dan 05-03-2026\"}}";
         String init = "{\"node\":\"Rule\",\"name\":\"registratie\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},"
                 + "\"target\":" + target("uiterste bergdag", "Vondst") + ",\"value\":" + own("bergdag", "Vondst")
-                + ",\"initialisation\":true}]}";
+                + ",\"kind\":\"initialisation\"}]}";
         String input = rule("opgave", "Vondst", "uiterste bergdag", own("meldingsdag", "Vondst"),
                 filled(own("meldingsdag", "Vondst")), "equation");
         String ir = document(false, List.of(init, input), closingDayGroup("sluitdag",
@@ -321,7 +321,7 @@ class DefaultsConsequenceFoldWitnessTest {
     }
 
     private static String objectType(String name, String plural, List<String> attributes, List<String> characteristics) {
-        return "{\"node\":\"ObjectType\",\"name\":\"" + name + "\",\"animate\":false,\"plural\":\"" + plural
+        return "{\"node\":\"ObjectType\",\"name\":\"" + name + "\",\"plural\":\"" + plural
                 + "\",\"attributes\":[" + String.join(",", attributes) + "],\"characteristics\":[" + String.join(",", characteristics) + "]}";
     }
 
@@ -451,7 +451,7 @@ class DefaultsConsequenceFoldWitnessTest {
             + "{\"node\":\"Comparison\",\"op\":\"notEqual\",\"left\":" + own("opgegeven sluitdag", "Berging") + ",\"right\":"
             + own("berekende sluitdag", "Berging") + ",\"source\":{\"snippet\":\"zijn opgegeven sluitdag is ongelijk aan zijn"
             + " berekende sluitdag\"}}],\"source\":{\"snippet\":\"hij aan alle volgende voorwaarden voldoet\"}},"
-            + "\"initialisation\":false}]}";
+            + "\"kind\":\"characteristic\"}]}";
 
     /** The consistency the opgave marker generates: no afwijkende opgave. */
     private static final String CHECK_INPUT = "{\"node\":\"Consistency\",\"name\":\"controle opgave sluitdag\",\"versions\":[{"
@@ -463,7 +463,7 @@ class DefaultsConsequenceFoldWitnessTest {
     private static String rule(String name, String type, String target, String value, String condition, String presentation) {
         return "{\"node\":\"Rule\",\"name\":\"" + name + "\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},\"target\":"
                 + target(target, type) + ",\"value\":" + value + (condition == null ? "" : ",\"condition\":" + condition)
-                + ",\"initialisation\":false,\"presentation\":\"" + presentation + "\"}]}";
+                + ",\"kind\":\"attribute\",\"presentation\":\"" + presentation + "\"}]}";
     }
 
     private static String rules(List<String> rules, List<String> groups) {

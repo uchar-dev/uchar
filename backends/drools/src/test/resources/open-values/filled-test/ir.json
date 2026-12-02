@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -159,7 +158,7 @@
                 "snippet": "zijn taxatie gevuld is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -208,7 +207,7 @@
                 "snippet": "zijn taxatie leeg is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -297,7 +296,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - zijn taxatie is gevuld - zijn taxatie is groter dan 1000"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -340,7 +339,7 @@
                 "snippet": "hij niet kostbaar is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -414,7 +413,7 @@
                 "snippet": "zijn gewicht gedeeld door zijn getuigen leeg is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -488,7 +487,7 @@
                 "snippet": "zijn gewicht plus zijn schade gevuld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -548,7 +547,7 @@
                 "snippet": "hij aan geen van de volgende voorwaarden voldoet: - zijn taxatie is gevuld"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

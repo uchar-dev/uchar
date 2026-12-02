@@ -177,15 +177,15 @@ class QuantifierConditionOperandWitnessTest {
             + "\"target\":{\"node\":\"AttributeReference\",\"attribute\":\"bergdag\",\"subjectType\":\"Vondst\",\"source\":{\"snippet\":"
             + "\"De bergdag van een Vondst\"}},\"value\":" + plus(attribute("vinddag", "Vondst"), number("1"))
             + ",\"condition\":" + predicate("filled", attribute("vinddag", "Vondst"))
-            + ",\"initialisation\":false,\"presentation\":\"calculation\"}]}";
+            + ",\"kind\":\"attribute\",\"presentation\":\"calculation\"}]}";
     /** "De laatste bergdag van een Berging moet berekend worden als de maximale waarde van de bergdag van alle vondsten
      *  van de Berging." */
     private static final String LAST_BERGDAG = rule("laatste bergdag", "laatste bergdag", bergdagMaximum(), null);
 
     private static String model(String vondstCharacteristic) {
-        return "{\"objectTypes\":[{\"node\":\"ObjectType\",\"name\":\"Berging\",\"animate\":false,\"plural\":\"Bergingen\","
+        return "{\"objectTypes\":[{\"node\":\"ObjectType\",\"name\":\"Berging\",\"plural\":\"Bergingen\","
                 + "\"attributes\":[" + field("laatste bergdag") + "," + field("gemelde dag") + "," + field("openingsdag") + ","
-                + field("sluitdag") + "],\"characteristics\":[]},{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"animate\":false,"
+                + field("sluitdag") + "],\"characteristics\":[]},{\"node\":\"ObjectType\",\"name\":\"Vondst\","
                 + "\"plural\":\"Vondsten\",\"attributes\":[" + field("vinddag") + "," + field("bergdag") + "],\"characteristics\":["
                 + vondstCharacteristic + "]}],\"factTypes\":[" + FEITTYPE + "],\"parameters\":[],\"domains\":[],\"unitSystems\":[],"
                 + "\"dimensions\":[],\"timelines\":[],\"dayKinds\":[]}";
@@ -252,7 +252,7 @@ class QuantifierConditionOperandWitnessTest {
         return "{\"node\":\"Rule\",\"name\":\"" + name + "\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},"
                 + "\"target\":{\"node\":\"AttributeReference\",\"attribute\":\"" + target + "\",\"subjectType\":\"Berging\","
                 + "\"source\":{\"snippet\":\"De " + target + " van een Berging\"}},\"value\":" + value
-                + (condition == null ? "" : ",\"condition\":" + condition) + ",\"initialisation\":false,\"presentation\":\"calculation\"}]}";
+                + (condition == null ? "" : ",\"condition\":" + condition) + ",\"kind\":\"attribute\",\"presentation\":\"calculation\"}]}";
     }
 
     private static String sluitdag(String value, String condition) { return rule("sluitdag", "sluitdag", value, condition); }

@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -187,7 +186,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - zijn gewicht is groter dan 100 - zijn schatting is groter dan 1000"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -289,7 +288,7 @@
                 "snippet": "hij aan ten minste \u00e9\u00e9n van de volgende voorwaarden voldoet: - zijn gewicht is groter dan 100 - zijn schatting is groter dan 1000"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -391,7 +390,7 @@
                 "snippet": "hij aan geen van de volgende voorwaarden voldoet: - zijn gewicht is groter dan 100 - zijn schatting is groter dan 1000"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -463,7 +462,7 @@
                 "snippet": "hij aan geen van de volgende voorwaarden voldoet: - zijn gewicht is groter dan 100"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -595,7 +594,7 @@
                 "snippet": "hij aan ten minste twee van de volgende voorwaarden voldoet: - zijn gewicht is groter dan 100 - zijn schatting is groter dan 1000 - zijn lengte is groter dan 2"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -727,7 +726,7 @@
                 "snippet": "hij aan ten hoogste \u00e9\u00e9n van de volgende voorwaarden voldoet: - zijn gewicht is groter dan 100 - zijn schatting is groter dan 1000 - zijn lengte is groter dan 2"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -859,7 +858,7 @@
                 "snippet": "hij aan precies \u00e9\u00e9n van de volgende voorwaarden voldoet: - zijn gewicht is groter dan 100 - zijn schatting is groter dan 1000 - zijn lengte is groter dan 2"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

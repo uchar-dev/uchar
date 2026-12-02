@@ -312,7 +312,7 @@ class RoleFieldReaderWitnessTest {
         // "de Werf heeft een schuit": the subject Werf fills `werf` in ligplaats
         rule.putObject("condition").put("node", "RoleMembership").put("factType", "ligplaats")
              .put("role", "werf").put("negated", false).set("source", IrPath.sourceReference("de Werf een schuit heeft"));
-        rule.put("initialisation", false).put("presentation", "equation");
+        rule.put("kind", "attribute").put("presentation", "equation");
         return model("verre-rolcheck-zonder-veld", ir);
     }
 
@@ -327,7 +327,7 @@ class RoleFieldReaderWitnessTest {
         IrPath.addAttribute(IrPath.objectType(ir, "Schuit"), "werf", number());
         keepRules(ir, Set.of("toeslag van een schuit"));
         ObjectNode rule = IrPath.version(ir, "rules", 0, 0);
-        rule.put("initialisation", false).put("presentation", "equation");
+        rule.put("kind", "attribute").put("presentation", "equation");
         ObjectNode own = JSON.createObjectNode();
         own.put("node", "AttributeReference").put("attribute", "lengte").put("subjectType", "Schuit")
              .set("source", IrPath.sourceReference("de lengte van de Schuit"));

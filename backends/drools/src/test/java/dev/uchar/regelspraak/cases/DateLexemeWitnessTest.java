@@ -184,7 +184,7 @@ class DateLexemeWitnessTest {
                       "target": { "node": "AttributeReference", "attribute": "peildag", "subjectType": "Vondst",
                       "source": { "snippet": "De peildag van een Vondst" } },
                       "value": { "node": "Literal", "value": { "date": "%s" }, "type": { "node": "Date", "precision": "day" }, "source": { "snippet": "20-01-2024" } },
-                      "initialisation": false,
+                      "kind": "attribute",
                       "presentation": "equation" } ] } ],
                   "dayKindDefinitions": [],
                 """.formatted(lexeme) + MODEL_TAIL;
@@ -204,7 +204,7 @@ class DateLexemeWitnessTest {
                         "source": { "snippet": "zijn vondstdag" } },
                       "dayKind": "peildag", "negated": false, "digits": 0,
                       "source": { "snippet": "zijn vondstdag is een peildag" } },
-                      "initialisation": false } ] } ],
+                      "kind": "characteristic" } ] } ],
                   "dayKindDefinitions": [ { "node": "DayKindDefinition", "dayKind": "peildag",
                     "condition": { "node": "Comparison", "op": "equal",
                       "left": { "node": "BoundDay", "type": { "node": "Date", "precision": "day" }, "source": { "snippet": "de dag" } },
@@ -217,7 +217,7 @@ class DateLexemeWitnessTest {
     private static final String MODEL_HEAD = """
             { "format": "uchar-ir-v1",
               "model": {
-                "objectTypes": [ { "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+                "objectTypes": [ { "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
                   "attributes": [ %s ],
                   "characteristics": [ { "node": "Characteristic", "name": "verjaard", "kind": "adjectival" } ] } ],
                 "factTypes": [], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [],
@@ -285,7 +285,7 @@ class DateLexemeWitnessTest {
         return """
                 { "format": "uchar-ir-v1",
                   "model": {
-                    "objectTypes": [ { "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+                    "objectTypes": [ { "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
                       "attributes": [ { "node": "Attribute", "name": "vondstdag", "datatype": { "node": "Date", "precision": "day" } } ],
                       "characteristics": [ { "node": "Characteristic", "name": "verjaard", "kind": "adjectival" } ] } ],
                     "factTypes": [], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [],
@@ -301,7 +301,7 @@ class DateLexemeWitnessTest {
                         "source": { "snippet": "zijn vondstdag" } },
                       "right": { "node": "Literal", "value": { "date": "%s" }, "type": { "node": "Date", "precision": "day" }, "source": { "snippet": "31-01-2024" } },
                       "source": { "snippet": "zijn vondstdag eerder is dan 31-01-2024" } },
-                      "initialisation": false } ] } ],
+                      "kind": "characteristic" } ] } ],
                   "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [],
                   "uniquenesses": [], "factCreations": [], "startPointDeterminations": [],
                   "ruleGroups": [] },

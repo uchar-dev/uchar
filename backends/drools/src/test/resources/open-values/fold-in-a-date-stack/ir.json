@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Schuit",
-        "animate": false,
         "plural": "Schuiten",
         "attributes": [
           {
@@ -89,7 +88,6 @@
       {
         "node": "ObjectType",
         "name": "Lading in-een-maand",
-        "animate": false,
         "plural": "Ladingen in-een-maand",
         "attributes": [
           {
@@ -243,7 +241,7 @@
                 "snippet": "zijn gewicht groter is dan 100"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -301,7 +299,7 @@
                 "snippet": "zijn klachten groter zijn dan 0"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

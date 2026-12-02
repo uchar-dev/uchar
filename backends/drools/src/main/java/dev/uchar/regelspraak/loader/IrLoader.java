@@ -1038,15 +1038,16 @@ public final class IrLoader {
      *  and the one reader of these tables, {@code Timelines.morePeriodic}, takes an absent entry and an explicit
      *  1 for the same single-period facet, so keeping the 1 moves no outcome; what it adds is that a regression to
      *  a presence test fails on every temporal golden instead of on none ({@code MorePeriodicGateWitnessTest}).
-     *  A characteristic's kind is required on the wire since M1; the emitter writes nominal for an untagged one
-     *  (ch. 2.2: untagged = nominal). */
+     *  {@code ObjectType.animate} (true or absent) and {@code Characteristic.kind} (absent when omitted) are optional
+     *  presentation fields (ch. 2.2, ch. 10). */
     private ObjectType objectType(String path, JsonNode n) {
-        fields(n, path, "ObjectType", List.of("node", "name", "animate", "attributes", "characteristics"),
-                List.of("supertype", "plural", "origin", "designations"));
+        boolean animate = animate(n, path);
+        fields(n, path, "ObjectType", List.of("node", "name", "attributes", "characteristics"),
+                List.of("supertype", "animate", "plural", "origin", "designations"));
         ObjectType ot = new ObjectType(name(n, path, "name"));
         origin(n, path, RegelSpraakModel.Designatable.objectType(ot.name));
         designations(n, path, RegelSpraakModel.Designatable.objectType(ot.name));
-        ot.animate = truth(n, path, "animate");
+        ot.animate = animate;
         ot.plural = optText(n, path, "plural");
         supertypeName.put(ot, optText(n, path, "supertype"));   // resolved after every declaration is read
         supertypePath.put(ot, path + "/supertype");
@@ -1089,8 +1090,8 @@ public final class IrLoader {
         });
         list(n, path, "characteristics", (cp, c) -> {
             boolean complete = complete(c, cp);
-            fields(c, cp, "Characteristic", List.of("node", "name", "kind"),
-                    List.of("timeline", "complete", "origin", "designations"));
+            fields(c, cp, "Characteristic", List.of("node", "name"),
+                    List.of("kind", "timeline", "complete", "origin", "designations"));
             String member = name(c, cp, "name");
             origin(c, cp, RegelSpraakModel.Designatable.characteristic(ot.name, member));
             designations(c, cp, RegelSpraakModel.Designatable.characteristic(ot.name, member));
@@ -1098,8 +1099,10 @@ public final class IrLoader {
             String earlier = collision(ot.characteristics, member);
             if (earlier != null) throw new DocumentError(cp + "/name", duplicate(member, earlier));
             ot.characteristics.add(member);
-            ot.characteristicKinds.put(member, enumValue(Spelling.CHARACTERISTIC_KIND, "Characteristic.kind",
-                    textAt(c, cp, "kind"), cp + "/kind"));
+            String kind = optText(c, cp, "kind");
+            if (kind != null)
+                ot.characteristicKinds.put(member, enumValue(Spelling.CHARACTERISTIC_KIND, "Characteristic.kind",
+                        kind, cp + "/kind"));
             if (c.has("timeline")) {
                 String tp = cp + "/timeline";
                 JsonNode tl = c.get("timeline");
@@ -1115,6 +1118,18 @@ public final class IrLoader {
             if (complete) ot.completeCharacteristics.add(member);
         });
         return ot;
+    }
+
+    /** An object type's presentation flag {@code animate} (IR-SPEC ch. 2.2, ch. 10): written {@code true} or not at
+     *  all, refused in the OCaml loader's sentence otherwise. Read before the node's key set, so that {@code null}
+     *  or {@code false} is named in that sentence as well, matching {@link #complete} and {@link #inferFromEmpty}. */
+    private static boolean animate(JsonNode ot, String path) {
+        JsonNode v = ot.get("animate");
+        if (v == null) return false;
+        if (!v.isBoolean() || !v.booleanValue())
+            throw new DocumentError(path + "/animate",
+                    "expected true, the one spelling of an animate object type, got " + v);
+        return true;
     }
 
     /** A member's statement that its input is complete, {@code complete} (IR-SPEC ch. 2.2): written {@code true} or
@@ -2555,27 +2570,31 @@ public final class IrLoader {
     }
 
     /**
-     * A rule version's kind is read, never looked up (IR-SPEC ch. 3.1; delta B20): a presentation tag is the kind
-     * it spells, initialisation true is an initialisation, and a version with neither assigns a characteristic;
-     * initialisation true beside a presentation is no kind at all. The target is an attribute reference, and which
-     * member it names is the declaration's, crossed here against the kind as the verifier crosses it (WF-022): a
-     * version with a tag or an initialisation writes an attribute, a version with neither a characteristic, and a
-     * name that is both decides nothing. Without the cross a version without a tag that names a Booleaan attribute
-     * would be carried out as a characteristic of that name.
+     * A rule version declares its core kind explicitly ({@code attribute}, {@code characteristic},
+     * {@code initialisation}; IR-SPEC ch. 3.1) and carries an optional presentation tag ({@code equation},
+     * {@code calculation}; layer: presentation, ch. 10) on {@code attribute} versions alone. A presentation tag on
+     * {@code characteristic} or {@code initialisation} is refused in WF-022's sentence. The target is an attribute
+     * reference or a cell over one, crossed against {@code kind} as the verifier crosses it (WF-022): an
+     * {@code attribute} or {@code initialisation} version writes an attribute, a {@code characteristic} version a
+     * characteristic, and a name that is both is refused.
      */
     private ResolvedRule ruleVersion(Version version, List<String> annotations) {
         JsonNode n = version.jsonNode();
         String path = version.path();
-        versionFields(n, path, "RuleVersion", List.of("validity", "target", "value", "initialisation"),
+        versionFields(n, path, "RuleVersion", List.of("validity", "target", "value", "kind"),
                 List.of("condition", "presentation"));
-        boolean initialisation = truth(n, path, "initialisation");
+        String kindText = textAt(n, path, "kind");
+        Spelling.RuleKind wireKind = enumValue(Spelling.RULE_KIND, "RuleVersion.kind", kindText, path + "/kind");
         String presentation = optText(n, path, "presentation");
         ResolvedRule.Kind tagged = presentation == null ? null : enumValue(Spelling.PRESENTATION,
                 "RuleVersion.presentation", presentation, path + "/presentation");
-        if (initialisation && presentation != null)
-            throw new DocumentError(path + "/presentation", PRESENTATION_AT_INITIALISATION);
-        ResolvedRule.Kind ruleKind = initialisation ? ResolvedRule.Kind.INITIALISATIE
-                : tagged == null ? ResolvedRule.Kind.KENMERKTOEKENNING : tagged;
+        if (wireKind != Spelling.RuleKind.ATTRIBUTE && presentation != null)
+            throw new DocumentError(path + "/presentation", presentationNotAttribute(kindText));
+        ResolvedRule.Kind ruleKind = switch (wireKind) {
+            case ATTRIBUTE -> tagged == null ? ResolvedRule.Kind.BEREKENING : tagged;
+            case INITIALISATION -> ResolvedRule.Kind.INITIALISATIE;
+            case CHARACTERISTIC -> ResolvedRule.Kind.KENMERKTOEKENNING;
+        };
         JsonNode t = n.get("target");
         // IR-SPEC ch. 3.1: a version writes an attribute or characteristic, or one cell of a dimensioned attribute,
         // named by the attribute reference under it; the model carries the cell, and the build refuses it
@@ -2585,7 +2604,7 @@ public final class IrLoader {
             throw new DocumentError(path + "/target", TARGET_ATTRIBUTE_REFERENCE);
         Expr target = expr(t);
         Expr.AttributeReference written = target instanceof Expr.DimensionCellRead c ? c.attribute() : (Expr.AttributeReference) target;
-        checkMembersKind(written, text(reference, "subjectType"), ruleKind, path + (cell ? "/target/attribute" : "/target"));
+        checkMembersKind(written, text(reference, "subjectType"), ruleKind, kindText, path + (cell ? "/target/attribute" : "/target"));
         ResolvedRule r = new ResolvedRule(version.name(), ruleKind, target, expr(jsonNode(n, path, "value")),
                 condition(nodeField(n, "condition")), validity(n, path), annotations);
         positions.version(r, path);
@@ -2603,16 +2622,17 @@ public final class IrLoader {
         return r;
     }
 
-    /** The shared loader's sentences for a rule version's kind and target. */
-    static final String PRESENTATION_AT_INITIALISATION = "presentation beside initialisation true: a presentation tags"
-            + " a computing version, never an initialisation";
+    /** The shared loader's sentences for a rule version's presentation and target. */
+    static String presentationNotAttribute(String kind) {
+        return "presentation on a '" + kind + "' rule version: a presentation tag stands only on an 'attribute' rule version";
+    }
     static final String TARGET_ATTRIBUTE_REFERENCE = "the target of a rule version is an AttributeReference or a"
             + " DimensionCellRead";
 
     /** WF-022, the member-kind arm and the name that is both (IR-SPEC ch. 3.1): the verifier's sentences, which
      *  name the member and the type as the target writes them. A target whose type or member does not resolve is
      *  left to the rule that reports it. */
-    private void checkMembersKind(Expr.AttributeReference target, String typeName, ResolvedRule.Kind ruleKind, String site) {
+    private void checkMembersKind(Expr.AttributeReference target, String typeName, ResolvedRule.Kind ruleKind, String kindText, String site) {
         ObjectType ot = target.objectType();
         String name = target.attribute();
         if (ot == null || name == null) return;
@@ -2625,21 +2645,21 @@ public final class IrLoader {
         if (ruleKind == ResolvedRule.Kind.KENMERKTOEKENNING && attribute)
             throw new DocumentError(site, characteristicTarget(name, typeName));
         if (ruleKind != ResolvedRule.Kind.KENMERKTOEKENNING && characteristic)
-            throw new DocumentError(site, attributeTarget(name, typeName));
+            throw new DocumentError(site, attributeTarget(name, typeName, kindText));
     }
 
     /** WF-022's two member-kind sentences and the one for a name that is both. */
     static String characteristicTarget(String name, String type) {
-        return "a version without a presentation and without initialisation attributes a characteristic, so its"
-                + " target MUST name one, and '" + name + "' is an attribute of '" + type + "'";
+        return "a rule version of kind 'characteristic' attributes a characteristic, so its target MUST name one, and '"
+                + name + "' is an attribute of '" + type + "'";
     }
-    static String attributeTarget(String name, String type) {
-        return "a version with a presentation or with initialisation true writes an attribute, so its target MUST"
-                + " name one, and '" + name + "' is a characteristic of '" + type + "'";
+    static String attributeTarget(String name, String type, String kind) {
+        return "a rule version of kind '" + kind + "' writes an attribute, so its target MUST name one, and '"
+                + name + "' is a characteristic of '" + type + "'";
     }
     static String targetTwofold(String name, String type) {
-        return "target '" + name + "' names both an attribute and a characteristic of '" + type + "': which member a"
-                + " rule writes decides its kind, and this name decides nothing";
+        return "target '" + name + "' names both an attribute and a characteristic of '" + type + "': a rule target"
+                + " MUST resolve unambiguously to one member";
     }
 
     /** IR-SPEC ch. 3.3: an object creation and its versions; the back-link is optional. */

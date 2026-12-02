@@ -141,7 +141,8 @@ class RuleAndExpressionLayerRefusalWitnessTest {
         Map<String[], List<String>> rows = new LinkedHashMap<>();
         rows.put(new String[] { PENNINGDREMPEL, REGEL, "Rule" }, List.of("naam", "bronAnnotaties"));
         rows.put(new String[] { PENNINGDREMPEL, VERSION, "RuleVersion" },
-                List.of("node", "naam", "soort", "doel", "waarde", "voorwaarde", "geldigheid", "bronAnnotaties"));
+                List.of("node", "naam", "soort", "doel", "waarde", "voorwaarde", "geldigheid", "bronAnnotaties",
+                        "initialisation"));
         rows.put(new String[] { BERGING, "/rules/allocations/0/versions/0", "AllocationVersion" },
                 List.of("node", "bronType", "bronAttribuut", "doelType", "doelAttribuut", "methode", "ratoAttribuut",
                         "maximumAttribuut", "afrondingDecimalen", "restantAttribuut", "groepeerAttribuut", "afnemend",
@@ -192,6 +193,13 @@ class RuleAndExpressionLayerRefusalWitnessTest {
         ((ObjectNode) ir.at(VERSION)).put("presentation", "KENMERKTOEKENNING");
         assertTrue(refuses(ir, VERSION + "/presentation").getMessage()
                 .endsWith(": unknown presentation value \"KENMERKTOEKENNING\""));
+        ir = golden(PREMIEVENSTER);
+        ((ObjectNode) ir.at(VERSION)).put("kind", "calculation");
+        assertTrue(refuses(ir, VERSION + "/kind").getMessage()
+                .endsWith(": unknown kind value \"calculation\""));
+        ir = golden(PREMIEVENSTER);
+        ((ObjectNode) ir.at(VERSION)).remove("kind");
+        assertTrue(refuses(ir, VERSION).getMessage().contains("missing field 'kind'"));
         // a kind of the other function node is as unknown as a kind of none
         String[][] kinds = { { BOOTBERGING, "squareRoot" }, { BOOTBERGING, "GEMIDDELDE" }, { PACHTVENSTER, "sum" },
                 { PACHTVENSTER, "filledCount" } };
@@ -454,6 +462,7 @@ class RuleAndExpressionLayerRefusalWitnessTest {
     @Test void an_optional_field_is_whole_or_absent() throws Exception {
         String sentence = "an optional field is written whole or not at all, and null is neither";
         String[][] rows = { { PREMIEVENSTER, VERSION, "condition" }, { PREMIEVENSTER, VERSION, "presentation" },
+                { PENNINGDREMPEL, "/model/objectTypes/0/characteristics/0", "kind" },
                 { PREMIEVENSTER, REGEL, "statuteAnnotations" },
                 { BERGING, "/rules/allocations/0/versions/0", "ratioAttribute" },
                 { WACHTERSKETEN, "/rules/objectCreations/0/versions/0", "connectingRole" },
@@ -480,55 +489,81 @@ class RuleAndExpressionLayerRefusalWitnessTest {
         }
     }
 
-    @Test void a_tag_is_not_beside_an_initialisation() throws Exception {
-        String sentence = ": presentation beside initialisation true: a presentation tags a computing version, never an"
-                + " initialisation";
+    @Test void a_tag_stands_only_on_an_attribute_version() throws Exception {
         ObjectNode ir = golden(WAARDERING);
         ((ObjectNode) ir.at("/rules/rules/1/versions/0")).put("presentation", "calculation");
-        assertTrue(refuses(ir, "/rules/rules/1/versions/0/presentation").getMessage().endsWith(sentence));
+        assertTrue(refuses(ir, "/rules/rules/1/versions/0/presentation").getMessage()
+                .endsWith(": " + IrLoader.presentationNotAttribute("initialisation")));
         ir = golden(PREMIEVENSTER);
-        ((ObjectNode) ir.at(VERSION)).put("initialisation", true);
-        assertTrue(refuses(ir, VERSION + "/presentation").getMessage().endsWith(sentence));
+        ((ObjectNode) ir.at(VERSION)).put("kind", "initialisation");
+        assertTrue(refuses(ir, VERSION + "/presentation").getMessage()
+                .endsWith(": " + IrLoader.presentationNotAttribute("initialisation")));
+        ir = golden(PENNINGDREMPEL);
+        ((ObjectNode) ir.at(VERSION)).put("presentation", "equation");
+        assertTrue(refuses(ir, VERSION + "/presentation").getMessage()
+                .endsWith(": " + IrLoader.presentationNotAttribute("characteristic")));
     }
 
-    /** WF-022, the verifier's sentences: the version's fields say which kind of member it writes, the declaration
-     *  says which member the target names, and a name that is both decides nothing. */
+    /** WF-022, the verifier's sentences: the version's kind says which kind of member it writes, the declaration
+     *  says which member the target names, and a name that is both is refused. */
     @Test void the_target_names_the_member_that_the_version_writes() throws Exception {
-        // a computing version whose tag is dropped attributes a characteristic, and basispremie is an attribute
+        // an attribute version changed to kind characteristic on an attribute target basispremie
         ObjectNode ir = golden(PREMIEVENSTER);
         ((ObjectNode) ir.at(VERSION)).remove("presentation");
-        assertTrue(refuses(ir, VERSION + "/target").getMessage().endsWith(": a version without a presentation and"
-                + " without initialisation attributes a characteristic, so its target MUST name one, and 'basispremie'"
-                + " is an attribute of 'Vondst'"));
-        // a characteristic attribution given a tag, or made an initialisation, writes an attribute
+        ((ObjectNode) ir.at(VERSION)).put("kind", "characteristic");
+        assertTrue(refuses(ir, VERSION + "/target").getMessage().endsWith(": a rule version of kind 'characteristic'"
+                + " attributes a characteristic, so its target MUST name one, and 'basispremie' is an attribute of"
+                + " 'Vondst'"));
+        // a characteristic attribution changed to kind attribute (without presentation) or initialisation
         ir = golden(PENNINGDREMPEL);
-        ((ObjectNode) ir.at(VERSION)).put("presentation", "equation");
-        String sentence = ": a version with a presentation or with initialisation true writes an attribute, so its target"
-                + " MUST name one, and 'penninggerechtigd' is a characteristic of 'Jutter'";
-        assertTrue(refuses(ir, VERSION + "/target").getMessage().endsWith(sentence));
+        ((ObjectNode) ir.at(VERSION)).put("kind", "attribute");
+        assertTrue(refuses(ir, VERSION + "/target").getMessage().endsWith(": a rule version of kind 'attribute' writes"
+                + " an attribute, so its target MUST name one, and 'penninggerechtigd' is a characteristic of 'Jutter'"));
         ir = golden(PENNINGDREMPEL);
-        ((ObjectNode) ir.at(VERSION)).put("initialisation", true);
-        assertTrue(refuses(ir, VERSION + "/target").getMessage().endsWith(sentence));
+        ((ObjectNode) ir.at(VERSION)).put("kind", "initialisation");
+        assertTrue(refuses(ir, VERSION + "/target").getMessage().endsWith(": a rule version of kind 'initialisation'"
+                + " writes an attribute, so its target MUST name one, and 'penninggerechtigd' is a characteristic of"
+                + " 'Jutter'"));
         // the name of the target as the target writes it
         ir = golden(PENNINGDREMPEL);
-        ((ObjectNode) ir.at(VERSION)).put("presentation", "equation");
+        ((ObjectNode) ir.at(VERSION)).put("kind", "attribute");
         ((ObjectNode) ir.at(VERSION + "/target")).put("attribute", "Penninggerechtigd").put("subjectType", "jutter");
-        assertTrue(refuses(ir, VERSION + "/target").getMessage().endsWith(": a version with a presentation or with"
-                + " initialisation true writes an attribute, so its target MUST name one, and 'Penninggerechtigd' is a"
-                + " characteristic of 'jutter'"));
+        assertTrue(refuses(ir, VERSION + "/target").getMessage().endsWith(": a rule version of kind 'attribute' writes"
+                + " an attribute, so its target MUST name one, and 'Penninggerechtigd' is a characteristic of 'jutter'"));
         // a name that is an attribute and a characteristic of the subject type, whatever the version's kind
-        for (boolean tag : new boolean[] { false, true }) {
+        for (String kind : new String[] { "characteristic", "attribute" }) {
             ir = golden(TOELAGEGRONDEN);
             ObjectNode rule = (ObjectNode) JSON.readTree(golden(PENNINGDREMPEL).at(REGEL).toString());
             ObjectNode v = (ObjectNode) rule.at("/versions/0");
             ((ObjectNode) v.get("target")).put("attribute", "toelage").put("subjectType", "Jutter");
             v.remove("condition");
-            if (tag) v.put("presentation", "equation");
+            v.put("kind", kind);
+            if ("attribute".equals(kind)) v.put("presentation", "equation");
             IrPath.rulesList(ir, "rules").add(rule);
             assertTrue(refuses(ir, VERSION + "/target").getMessage().endsWith(": target 'toelage' names both an"
-                    + " attribute and a characteristic of 'Jutter': which member a rule writes decides its kind, and"
-                    + " this name decides nothing"), "tag " + tag);
+                    + " attribute and a characteristic of 'Jutter': a rule target MUST resolve unambiguously to one"
+                    + " member"), "kind " + kind);
         }
+    }
+
+    @Test void animate_and_characteristic_kind_are_optional_presentation_fields() throws Exception {
+        // ObjectType.animate: true or absent; false, null and strings are load errors in the shared loader's sentence
+        ObjectNode ir = golden(PENNINGDREMPEL);
+        assertTrue(IrLoader.load(ir).objectTypes.get("Jutter").animate);
+        IrPath.objectType(ir, "Jutter").remove("animate");
+        assertEquals(false, IrLoader.load(ir).objectTypes.get("Jutter").animate);
+        for (String bad : List.of("false", "null", "\"true\"")) {
+            ir = golden(PENNINGDREMPEL);
+            set(ir, "/model/objectTypes/0/animate", bad);
+            assertTrue(refuses(ir, "/model/objectTypes/0/animate").getMessage()
+                    .endsWith(": expected true, the one spelling of an animate object type, got " + bad), bad);
+        }
+        // Characteristic.kind: optional; omitting it leaves characteristicKinds empty
+        ir = golden(PENNINGDREMPEL);
+        ((ObjectNode) ir.at("/model/objectTypes/0/characteristics/0")).remove("kind");
+        RegelSpraakModel loaded = IrLoader.load(ir);
+        assertTrue(loaded.objectTypes.get("Jutter").characteristics.contains("penninggerechtigd"));
+        assertTrue(loaded.objectTypes.get("Jutter").characteristicKinds.isEmpty());
     }
 
     /** WF-028's sentences: the target type of a fact creation is the declared filler of its target role, and a role
@@ -587,10 +622,13 @@ class RuleAndExpressionLayerRefusalWitnessTest {
         assertEquals(ResolvedRule.Kind.KENMERKTOEKENNING,
                 IrLoader.load(golden(PENNINGDREMPEL)).resolvedRules.get(0).kind());
         assertEquals(ResolvedRule.Kind.INITIALISATIE, IrLoader.load(golden(WAARDERING)).resolvedRules.get(1).kind());
-        // the tag is read as written: equation on the same version is the other computing kind
+        // the tag is optional on attribute versions: equation is GELIJKSTELLING, absent or calculation is BEREKENING
         ObjectNode ir = golden(PREMIEVENSTER);
         ((ObjectNode) ir.at(VERSION)).put("presentation", "equation");
         assertEquals(ResolvedRule.Kind.GELIJKSTELLING, IrLoader.load(ir).resolvedRules.get(0).kind());
+        ir = golden(PREMIEVENSTER);
+        ((ObjectNode) ir.at(VERSION)).remove("presentation");
+        assertEquals(ResolvedRule.Kind.BEREKENING, IrLoader.load(ir).resolvedRules.get(0).kind());
     }
 
     @Test void a_fact_creation_reads_its_target_kind_and_its_path() throws Exception {

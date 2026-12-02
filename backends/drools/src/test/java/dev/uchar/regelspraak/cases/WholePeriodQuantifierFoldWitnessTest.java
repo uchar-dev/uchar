@@ -617,7 +617,7 @@ class WholePeriodQuantifierFoldWitnessTest {
                   "source": { "snippet": "die al hun stukken gekeurd hebben" } }""";
         ObjectNode doc = (ObjectNode) JSON.readTree(ir(foldNode("all", nested, SOURCE_ROLE)));
         IrPath.modelList(doc, "objectTypes").add(JSON.readTree("""
-                { "node": "ObjectType", "name": "Uitrusting", "animate": false, "plural": "Uitrustingen",
+                { "node": "ObjectType", "name": "Uitrusting", "plural": "Uitrustingen",
                   "attributes": [],
                   "characteristics": [ { "node": "Characteristic", "name": "gekeurd", "kind": "adjectival" } ] }"""));
         IrPath.modelList(doc, "factTypes").add(JSON.readTree("""
@@ -682,10 +682,10 @@ class WholePeriodQuantifierFoldWitnessTest {
                 { "format": "uchar-ir-v1",
                   "model": {
                     "objectTypes": [
-                      { "node": "ObjectType", "name": "Vloot", "animate": false, "plural": "Vloten",
+                      { "node": "ObjectType", "name": "Vloot", "plural": "Vloten",
                         "attributes": [],
                         "characteristics": [ { "node": "Characteristic", "name": "zeewaardig", "kind": "adjectival" } ] },
-                      { "node": "ObjectType", "name": "Schuit", "animate": false, "plural": "Schuiten",
+                      { "node": "ObjectType", "name": "Schuit", "plural": "Schuiten",
                         "attributes": [
                           { "node": "Attribute", "name": "wachtwaarde", "datatype": %s,
                             "timeline": { "node": "TimelineFacet", "granularity": "month", "count": 1 } } ],
@@ -705,7 +705,7 @@ class WholePeriodQuantifierFoldWitnessTest {
                                   "source": { "snippet": "Een Vloot is zeewaardig" } },
                           "value": { "node": "Literal", "value": { "boolean": true }, "type": { "node": "Boolean" }, "source": { "snippet": "waar" } },
                           "condition": %s,
-                          "initialisation": false } ] } ],
+                          "kind": "characteristic" } ] } ],
                     "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [],
                     "uniquenesses": [], "factCreations": [], "startPointDeterminations": [],
                     "ruleGroups": [] },

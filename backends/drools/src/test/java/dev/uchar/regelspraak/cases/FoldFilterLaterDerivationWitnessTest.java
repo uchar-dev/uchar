@@ -140,7 +140,7 @@ class FoldFilterLaterDerivationWitnessTest {
                 + "\"target\":{\"node\":\"AttributeReference\",\"attribute\":\"zwaar\",\"subjectType\":\"Berging\","
                 + "\"source\":{\"snippet\":\"Een Berging is zwaar\"}},\"value\":{\"node\":\"Literal\",\"value\":{\"boolean\":"
                 + "true},\"type\":{\"node\":\"Boolean\"},\"source\":{\"snippet\":\"zwaar\"}},\"condition\":"
-                + comparison("greater", attribute("zwaarste gewicht", "Berging"), number("15")) + ",\"initialisation\":false}]}";
+                + comparison("greater", attribute("zwaarste gewicht", "Berging"), number("15")) + ",\"kind\":\"characteristic\"}]}";
         String ir = document(rules(zwaarste("Berging", maximum(subselection(predicate("empty", own("afgeleide dag"))),
                 ROLE)), zwaar, DERIVED), "");
         assertNull(play(ir, caseDocument(STRAND, value("B", "zwaarste gewicht", "10") + ", {\"kind\":\"characteristicAbsent\","
@@ -222,11 +222,11 @@ class FoldFilterLaterDerivationWitnessTest {
 
     /** Vondst (vinddag, opgegeven dag, afgeleide dag, gewicht, zwaarste gewicht, lichtklasse; kenmerk gedateerd),
      *  Berging (zwaarste gewicht, lichtklasse, openingsdag; kenmerk zwaar), one berging betreft meerdere vondsten. */
-    private static final String MODEL = "{\"objectTypes\":[{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"animate\":false,"
+    private static final String MODEL = "{\"objectTypes\":[{\"node\":\"ObjectType\",\"name\":\"Vondst\","
             + "\"plural\":\"Vondsten\",\"attributes\":[" + field("vinddag", DAG) + "," + field("opgegeven dag", DAG) + ","
             + field("afgeleide dag", DAG) + "," + field("gewicht", WHOLE) + "," + field("zwaarste gewicht", WHOLE) + ","
             + field("lichtklasse", WHOLE) + "],\"characteristics\":[{\"node\":\"Characteristic\",\"name\":\"gedateerd\","
-            + "\"kind\":\"adjectival\"}]},{\"node\":\"ObjectType\",\"name\":\"Berging\",\"animate\":false,\"plural\":"
+            + "\"kind\":\"adjectival\"}]},{\"node\":\"ObjectType\",\"name\":\"Berging\",\"plural\":"
             + "\"Bergingen\",\"attributes\":[" + field("zwaarste gewicht", WHOLE) + "," + field("lichtklasse", WHOLE) + ","
             + field("openingsdag", DAG) + "],\"characteristics\":[{\"node\":\"Characteristic\",\"name\":\"zwaar\","
             + "\"kind\":\"adjectival\"}]}],\"factTypes\":[{\"node\":\"FactType\",\"name\":"
@@ -250,7 +250,7 @@ class FoldFilterLaterDerivationWitnessTest {
     private static final String INITIALISATION = "{\"node\":\"Rule\",\"name\":\"afgeleid\",\"versions\":[{\"validity\":"
             + "{\"node\":\"Validity\"},\"target\":{\"node\":\"AttributeReference\",\"attribute\":\"afgeleide dag\","
             + "\"subjectType\":\"Vondst\",\"source\":{\"snippet\":\"De afgeleide dag van een Vondst\"}},\"value\":"
-            + own("vinddag") + ",\"initialisation\":true}]}";
+            + own("vinddag") + ",\"kind\":\"initialisation\"}]}";
 
     /** "De afgeleide dag van een Vondst moet gesteld worden op zijn opgegeven dag indien zijn opgegeven dag gevuld is." */
     private static final String INPUT = rule("opgave", "Vondst", "afgeleide dag", own("opgegeven dag"),
@@ -261,7 +261,7 @@ class FoldFilterLaterDerivationWitnessTest {
             + "\"Validity\"},\"target\":{\"node\":\"AttributeReference\",\"attribute\":\"gedateerd\",\"subjectType\":\"Vondst\","
             + "\"source\":{\"snippet\":\"Een Vondst is gedateerd\"}},\"value\":{\"node\":\"Literal\",\"value\":{\"boolean\":true},"
             + "\"type\":{\"node\":\"Boolean\"},\"source\":{\"snippet\":\"gedateerd\"}},\"condition\":"
-            + predicate("filled", own("vinddag")) + ",\"initialisation\":false}]}";
+            + predicate("filled", own("vinddag")) + ",\"kind\":\"characteristic\"}]}";
 
     /** "Regel afgeleid" with "Afwijking van afgeleid: opgave gaat voor ... op zijn opgegeven dag indien zijn opgegeven dag
      *  gevuld is": one defaults group on the afgeleide dag, the exception first. */
@@ -338,7 +338,7 @@ class FoldFilterLaterDerivationWitnessTest {
         return "{\"node\":\"Rule\",\"name\":\"" + name + "\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},"
                 + "\"target\":{\"node\":\"AttributeReference\",\"attribute\":\"" + target + "\",\"subjectType\":\"" + type
                 + "\",\"source\":{\"snippet\":\"De " + target + " van een " + type + "\"}},\"value\":" + value
-                + (condition == null ? "" : ",\"condition\":" + condition) + ",\"initialisation\":false,\"presentation\":\""
+                + (condition == null ? "" : ",\"condition\":" + condition) + ",\"kind\":\"attribute\",\"presentation\":\""
                 + presentation + "\"}]}";
     }
 

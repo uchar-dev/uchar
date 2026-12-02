@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -101,7 +100,6 @@
       {
         "node": "ObjectType",
         "name": "Loods",
-        "animate": false,
         "plural": "Loodsen",
         "attributes": [
           {
@@ -226,7 +224,7 @@
                 "sign": "nonNegative"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -267,7 +265,7 @@
                 "sign": "unspecified"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -309,7 +307,7 @@
                 "role": "keurmeester"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -351,7 +349,7 @@
                 "role": "keurmeester"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -398,7 +396,7 @@
                 "sign": "nonNegative"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -446,7 +444,7 @@
                 "sign": "unspecified"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -511,7 +509,7 @@
                 }
               ]
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -576,7 +574,7 @@
                 }
               ]
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

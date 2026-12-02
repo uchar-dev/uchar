@@ -47,7 +47,7 @@ class GridSentenceWitnessTest {
                 + "\"name\":\"t\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},\"target\":{\"node\":"
                 + "\"AttributeReference\",\"attribute\":\"t\",\"subjectType\":\"Jutter\",\"source\":{\"snippet\":\"t\"}},"
                 + "\"value\":{\"node\":\"Literal\",\"value\":{\"number\":\"7\"},\"type\":" + GETAL + ",\"source\":"
-                + "{\"snippet\":\"7\"}},\"initialisation\":false,\"presentation\":\"calculation\"}]}],"
+                + "{\"snippet\":\"7\"}},\"kind\":\"attribute\",\"presentation\":\"calculation\"}]}],"
                 + "\"dayKindDefinitions\":[],\"objectCreations\":[],\"allocations\":[],\"consistencies\":[],"
                 + "\"uniquenesses\":[],\"factCreations\":[],\"startPointDeterminations\":[" + provisions + "],"
                 + "\"ruleGroups\":[]},\"diagnostics\":[]}";

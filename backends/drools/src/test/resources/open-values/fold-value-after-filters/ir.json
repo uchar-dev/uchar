@@ -56,7 +56,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -159,7 +158,7 @@
                   "attribute": "gewicht",
                   "subjectType": "Vondst",
                   "source": {
-                    "snippet": "het gewicht van alle vondsten van de Jutter die aan ten minste één van de volgende voorwaarden voldoen: - hij is gemerkt - zijn getuigen is groter dan de keurgrens"
+                    "snippet": "het gewicht van alle vondsten van de Jutter die aan ten minste \u00e9\u00e9n van de volgende voorwaarden voldoen: - hij is gemerkt - zijn getuigen is groter dan de keurgrens"
                   }
                 }
               ],
@@ -201,7 +200,7 @@
                   }
                 ],
                 "source": {
-                  "snippet": "aan ten minste één van de volgende voorwaarden voldoen: - hij is gemerkt - zijn getuigen is groter dan de keurgrens"
+                  "snippet": "aan ten minste \u00e9\u00e9n van de volgende voorwaarden voldoen: - hij is gemerkt - zijn getuigen is groter dan de keurgrens"
                 }
               },
               "sourceRole": {
@@ -216,10 +215,10 @@
                 "sign": "unspecified"
               },
               "source": {
-                "snippet": "de som van het gewicht van alle vondsten van de Jutter die aan ten minste één van de volgende voorwaarden voldoen: - hij is gemerkt - zijn getuigen is groter dan de keurgrens"
+                "snippet": "de som van het gewicht van alle vondsten van de Jutter die aan ten minste \u00e9\u00e9n van de volgende voorwaarden voldoen: - hij is gemerkt - zijn getuigen is groter dan de keurgrens"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

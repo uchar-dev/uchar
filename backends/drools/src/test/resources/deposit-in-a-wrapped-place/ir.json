@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -288,7 +287,7 @@
                 "snippet": "vanaf zijn vinddatum plus (zijn wachttijd gedeeld door zijn geschatte gewicht richting nul afgerond op 0 decimalen)"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -378,7 +377,7 @@
                 "snippet": "zijn toeslaggrond gedeeld door zijn geschatte gewicht rekenkundig afgerond op 2 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -419,7 +418,7 @@
                 "snippet": "regelversie taxatie is inconsistent"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -64,7 +63,6 @@
         "node": "ObjectType",
         "name": "Strandvondst",
         "supertype": "Vondst",
-        "animate": false,
         "plural": "Strandvondsten",
         "attributes": [],
         "characteristics": []
@@ -125,7 +123,7 @@
                 "snippet": "zijn vindloon plus zijn bergloon"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -169,7 +167,7 @@
                 "snippet": "hij niet drijfhout is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

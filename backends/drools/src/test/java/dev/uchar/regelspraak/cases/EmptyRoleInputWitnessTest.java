@@ -289,7 +289,7 @@ class EmptyRoleInputWitnessTest {
                   "inferFromEmpty": false,
                   "model": {
                     "objectTypes": [
-                      { "node": "ObjectType", "name": "Ploeg", "animate": false, "plural": "Ploegen",
+                      { "node": "ObjectType", "name": "Ploeg", "plural": "Ploegen",
                         "attributes": [], "characteristics": [] },
                       { "node": "ObjectType", "name": "Jutter", "animate": true, "plural": "Jutters",
                         "attributes": [], "characteristics": [] },
@@ -698,7 +698,6 @@ class EmptyRoleInputWitnessTest {
                       {
                         "node": "ObjectType",
                         "name": "Vergunning",
-                        "animate": false,
                         "plural": "Vergunningen",
                         "attributes": [],
                         "characteristics": []

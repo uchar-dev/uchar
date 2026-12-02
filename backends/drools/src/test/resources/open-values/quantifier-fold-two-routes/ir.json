@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Strand",
-        "animate": false,
         "plural": "Stranden",
         "attributes": [],
         "characteristics": [
@@ -59,7 +58,6 @@
       {
         "node": "ObjectType",
         "name": "Club",
-        "animate": false,
         "plural": "Clubs",
         "attributes": [
           {
@@ -238,7 +236,7 @@
                 }
               ]
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -329,7 +327,7 @@
                 }
               ]
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -419,7 +417,7 @@
                 }
               ]
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -531,7 +529,7 @@
                 }
               ]
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -643,7 +641,7 @@
                 }
               ]
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Vergunning",
-        "animate": false,
         "plural": "Vergunningen",
         "attributes": [
           {
@@ -235,7 +234,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - zijn stopdag is gevuld - zijn einddag is gevuld - zijn stopdag is eerder dan zijn einddag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -314,7 +313,7 @@
                 "snippet": "het restant van de vorige vergunning van de Vergunning gevuld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -367,7 +366,7 @@
                 "snippet": "het restant van de vorige vergunning van de Vergunning leeg is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

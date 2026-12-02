@@ -72,7 +72,7 @@ class FixedStartPointWitnessTest {
                 + "\"characteristic\":\"borgplichtig\",\"negated\":false,\"source\":{\"snippet\":\"gedurende de tijd "
                 + "dat hij borgplichtig is\"}},\"granularity\":\"month\",\"type\":{\"node\":\"Number\",\"whole\":false,"
                 + "\"decimals\":2,\"sign\":\"unspecified\"},\"source\":{\"snippet\":\"het tijdsevenredig deel per maand "
-                + "van zijn borgtarief gedurende de tijd dat hij borgplichtig is\"}},\"initialisation\":false,"
+                + "van zijn borgtarief gedurende de tijd dat hij borgplichtig is\"}},\"kind\":\"attribute\","
                 + "\"presentation\":\"calculation\"}]}],\"dayKindDefinitions\":[],\"objectCreations\":[],\"allocations\":[],"
                 + "\"consistencies\":[],\"uniquenesses\":[],\"factCreations\":[],\"startPointDeterminations\":[],"
                 + "\"ruleGroups\":[]},\"diagnostics\":[]}");

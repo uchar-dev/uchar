@@ -445,7 +445,7 @@ class StorageDirectionWitnessTest {
     private static Path nameSharingChain(int step) throws Exception {
         ObjectNode ir = (ObjectNode) JSON.readTree(Files.readString(ir(NAVIGATION_PREMIE)));
         ObjectNode haven = IrPath.modelList(ir, "objectTypes").addObject();
-        haven.put("node", "ObjectType").put("name", "Haven").put("animate", false);
+        haven.put("node", "ObjectType").put("name", "Haven");
         haven.putArray("attributes");
         haven.putArray("characteristics");
         IrPath.addAttribute(haven, "havengeld", number());
@@ -488,7 +488,7 @@ class StorageDirectionWitnessTest {
         own.put("node", "AttributeReference").put("attribute", "lengte").put("subjectType", "Schuit");
         own.set("source", IrPath.sourceReference("de lengte van de Schuit"));
         rule.set("value", own);
-        rule.put("initialisation", false).put("presentation", "equation");
+        rule.put("kind", "attribute").put("presentation", "equation");
         return temporary("schuit-naamdeling-vergelijking", ir);
     }
 
@@ -509,7 +509,7 @@ class StorageDirectionWitnessTest {
         own.put("node", "AttributeReference").put("attribute", "lengte").put("subjectType", "Schuit");
         own.set("source", IrPath.sourceReference("de lengte van de Schuit"));
         rule.set("value", own);
-        rule.put("initialisation", false).put("presentation", "equation");
+        rule.put("kind", "attribute").put("presentation", "equation");
         return temporary("schuit-naamdeling-rolcheck", ir);
     }
 

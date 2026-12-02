@@ -106,7 +106,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -201,7 +200,7 @@
                 "snippet": "het aantal gevulde waarden van het gewicht van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -278,7 +277,7 @@
                 "snippet": "de som van het gewicht van alle vondsten van de Jutter die aan de volgende voorwaarde voldoen: zijn gewicht is gevuld"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -355,7 +354,7 @@
                 "snippet": "het aantal vondsten van de Jutter die aan de volgende voorwaarde voldoen: zijn gewicht is gevuld"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -474,7 +473,7 @@
                 "snippet": "(de som van het gewicht van alle vondsten van de Jutter die aan de volgende voorwaarde voldoen: zijn gewicht is gevuld) gedeeld door (het aantal gevulde waarden van het gewicht van alle vondsten van de Jutter)"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -545,7 +544,7 @@
                 "snippet": "zijn bonus gedeeld door (het aantal gevulde waarden van het gewicht van alle vondsten van de Jutter)"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -632,7 +631,7 @@
                 "snippet": "het aantal gevulde waarden van het gewicht van alle vondsten van de Jutter groter is dan 1"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -716,7 +715,7 @@
                 "snippet": "het aantal gevulde waarden van het gewicht van alle vondsten van de Jutter gelijk is aan 3"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -799,7 +798,7 @@
                 "snippet": "het aantal gevulde waarden van het gewicht van alle vondsten van de Jutter groter is dan 1"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -896,7 +895,7 @@
                 "snippet": "de som van het gewicht van alle vondsten van de Jutter die aan de volgende voorwaarde voldoen: zijn gewicht is gevuld leeg is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -936,7 +935,7 @@
                 "snippet": "hij niet ongewogen is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

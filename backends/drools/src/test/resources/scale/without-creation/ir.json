@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Kustwacht",
-        "animate": false,
         "plural": "Kustwachten",
         "attributes": [
           {
@@ -63,7 +62,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -226,7 +224,7 @@
                 "snippet": "het gewicht van de Vondst maal de vondstfactor"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -291,7 +289,7 @@
                 "snippet": "de som van de beloning van alle vondsten van de Wachter of 0 als die er niet zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -341,7 +339,7 @@
                 "snippet": "de maximale waarde van de beloning van alle vondsten van de Wachter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -391,7 +389,7 @@
                 "snippet": "de som van de wachtsom van alle wachters van de Kustwacht"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -123,7 +123,7 @@ class ZeroDivisorConsumerWitnessTest {
 
     /** The rule "verhouding": "zijn gewogen gewicht gedeeld door zijn geschatte gewicht", without a condition. */
     private static Path document() throws Exception {
-        String model = "{\"objectTypes\":[{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"animate\":false,\"plural\":\"Vondsten\","
+        String model = "{\"objectTypes\":[{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"plural\":\"Vondsten\","
                 + "\"attributes\":[" + attribute("geschatte gewicht") + "," + attribute("gewogen gewicht") + ","
                 + attribute("verhouding") + "],\"characteristics\":[]}],\"factTypes\":[],\"parameters\":[],\"domains\":[],"
                 + "\"unitSystems\":[],\"dimensions\":[],\"timelines\":[],\"dayKinds\":[]}";
@@ -132,7 +132,7 @@ class ZeroDivisorConsumerWitnessTest {
                 + " gedeeld door zijn geschatte gewicht\"}}";
         String rule = "{\"node\":\"Rule\",\"name\":\"verhouding\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},\"target\":"
                 + "{\"node\":\"AttributeReference\",\"attribute\":\"verhouding\",\"subjectType\":\"Vondst\",\"source\":"
-                + "{\"snippet\":\"De verhouding van een Vondst\"}},\"value\":" + division + ",\"initialisation\":false,"
+                + "{\"snippet\":\"De verhouding van een Vondst\"}},\"value\":" + division + ",\"kind\":\"attribute\","
                 + "\"presentation\":\"calculation\"}]}";
         String ir = "{\"format\":\"uchar-ir-v1\",\"model\":" + model + ",\"rules\":{\"rules\":[" + rule + "],"
                 + "\"dayKindDefinitions\":[],\"objectCreations\":[],\"allocations\":[],\"consistencies\":[],\"uniquenesses\":[],"

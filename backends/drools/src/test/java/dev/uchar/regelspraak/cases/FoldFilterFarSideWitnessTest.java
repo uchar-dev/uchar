@@ -346,7 +346,7 @@ class FoldFilterFarSideWitnessTest {
     }
 
     private static String objectType(String name, String plural, boolean animate, String characteristics, String attributes) {
-        return "{\"node\":\"ObjectType\",\"name\":\"" + name + "\",\"animate\":" + animate + ",\"plural\":\"" + plural
+        return "{\"node\":\"ObjectType\",\"name\":\"" + name + "\"" + (animate ? ",\"animate\":true" : "") + ",\"plural\":\"" + plural
                 + "\",\"attributes\":[" + attributes + "],\"characteristics\":[" + characteristics + "]}";
     }
 
@@ -500,7 +500,7 @@ class FoldFilterFarSideWitnessTest {
         return "{\"node\":\"Rule\",\"name\":\"" + name + "\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},"
                 + "\"target\":{\"node\":\"AttributeReference\",\"attribute\":\"" + target + "\",\"subjectType\":\"" + type + "\","
                 + "\"source\":{\"snippet\":\"De " + target + "\"}},\"value\":" + value
-                + (condition == null ? "" : ",\"condition\":" + condition) + ",\"initialisation\":false,\"presentation\":\"equation\"}]}";
+                + (condition == null ? "" : ",\"condition\":" + condition) + ",\"kind\":\"attribute\",\"presentation\":\"equation\"}]}";
     }
 
     /** "Een &lt;type&gt; is &lt;kenmerk&gt; indien &lt;voorwaarde&gt;." */
@@ -509,7 +509,7 @@ class FoldFilterFarSideWitnessTest {
                 + "{\"node\":\"AttributeReference\",\"attribute\":\"" + characteristic + "\",\"subjectType\":\"" + type + "\",\"source\":"
                 + "{\"snippet\":\"Een " + type + " is " + characteristic + "\"}},\"value\":{\"node\":\"Literal\",\"value\":{\"boolean\":true},"
                 + "\"type\":{\"node\":\"Boolean\"},\"source\":{\"snippet\":\"waar\"}},\"condition\":" + condition
-                + ",\"initialisation\":false}]}";
+                + ",\"kind\":\"characteristic\"}]}";
     }
 
     /** "De sluitdag van een Jutter moet gesteld worden op zijn startdag." */

@@ -720,8 +720,8 @@ class CreationPlanWitnessTest {
                 + " \"attribute\": \"vlaghoogte\", \"subjectType\": \"Baken\", \"source\": {\"snippet\": \"zijn"
                 + " vlaghoogte\"}}, \"right\": {\"node\": \"Literal\", \"value\": {\"number\": \"2\"}, \"type\": {\"node\":"
                 + " \"Number\", \"whole\": true, \"decimals\": 0, \"sign\": \"unspecified\"}, \"source\": {\"snippet\":"
-                + " \"2\"}}, \"source\": {\"snippet\": \"zijn vlaghoogte groter is dan 2\"}}, \"initialisation\":"
-                + " false}]}"));
+                + " \"2\"}}, \"source\": {\"snippet\": \"zijn vlaghoogte groter is dan 2\"}}, \"kind\":"
+                + " \"characteristic\"}]}"));
         return d;
     }
 

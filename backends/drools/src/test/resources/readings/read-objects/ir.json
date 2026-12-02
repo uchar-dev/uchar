@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Kustvak",
-        "animate": false,
         "plural": "Kustvakken",
         "attributes": [
           {
@@ -30,7 +29,6 @@
       {
         "node": "ObjectType",
         "name": "Post",
-        "animate": false,
         "plural": "Posten",
         "attributes": [
           {
@@ -251,7 +249,7 @@
                 "snippet": "zijn diensttijd plus 1"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -321,7 +319,7 @@
                 "snippet": "de hoogte van zijn post groter is dan 10"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -361,7 +359,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -407,7 +405,7 @@
                 "role": "kustvak"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -452,7 +450,7 @@
                 "role": "post"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -523,7 +521,7 @@
                 "snippet": "hij ervaren is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -559,7 +557,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

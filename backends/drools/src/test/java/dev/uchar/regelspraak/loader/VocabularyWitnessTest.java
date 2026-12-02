@@ -85,7 +85,7 @@ class VocabularyWitnessTest {
     @Test void an_inherited_member_is_found_from_the_subtype() throws Exception {
         JsonNode ir = golden();
         ObjectNode sub = JSON.createObjectNode();
-        sub.put("node", "ObjectType").put("name", "Zware vondst").put("supertype", "Vondst").put("animate", false);
+        sub.put("node", "ObjectType").put("name", "Zware vondst").put("supertype", "Vondst");
         sub.putArray("attributes");
         sub.putArray("characteristics");
         IrPath.modelList(ir, "objectTypes").add(sub);

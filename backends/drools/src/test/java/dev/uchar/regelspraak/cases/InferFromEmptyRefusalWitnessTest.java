@@ -310,7 +310,7 @@ class InferFromEmptyRefusalWitnessTest {
             attributes.append(attributes.isEmpty() ? "" : ",")
                     .append("{\"node\":\"Attribute\",\"name\":\"" + a + "\",\"datatype\":" + NUMBER + "}");
         return (ObjectNode) JSON.readTree("{\"format\":\"uchar-ir-v1\",\"inferFromEmpty\":false,\"model\":{\"objectTypes\":["
-                + "{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"animate\":false,\"plural\":\"Vondsten\",\"attributes\":[" + attributes
+                + "{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"plural\":\"Vondsten\",\"attributes\":[" + attributes
                 + "],\"characteristics\":[{\"node\":\"Characteristic\",\"name\":\"beloond\",\"kind\":\"adjectival\"}]}],"
                 + "\"factTypes\":[],\"parameters\":[],\"domains\":[],\"unitSystems\":[],\"dimensions\":[],\"timelines\":[],"
                 + "\"dayKinds\":[]},\"rules\":{\"rules\":["
@@ -320,9 +320,10 @@ class InferFromEmptyRefusalWitnessTest {
     }
 
     private static String rule(String member, String value, String condition, String presentation) {
+        String kind = presentation.isEmpty() ? "characteristic" : "attribute";
         return "{\"node\":\"Rule\",\"name\":\"" + member + "\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},\"target\":"
                 + attribute(member) + ",\"value\":" + value + (condition == null ? "" : ",\"condition\":" + condition)
-                + ",\"initialisation\":false" + presentation + "}]}";
+                + ",\"kind\":\"" + kind + "\"" + presentation + "}]}";
     }
 
     private static String attribute(String name) {

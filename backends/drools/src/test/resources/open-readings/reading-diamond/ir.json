@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Strand",
-        "animate": false,
         "plural": "Stranden",
         "attributes": [
           {
@@ -80,7 +79,6 @@
       {
         "node": "ObjectType",
         "name": "Club",
-        "animate": false,
         "plural": "Clubs",
         "attributes": [
           {
@@ -229,7 +227,7 @@
                 "snippet": "de som van de contributie van alle clubs van alle jutters van het Strand"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -326,7 +324,7 @@
                 "snippet": "het aantal gevulde waarden van de contributie van alle clubs van alle jutters van het Strand die aan de volgende voorwaarde voldoen: hij is groot"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -409,7 +407,7 @@
                 }
               ]
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -539,7 +537,7 @@
                 "snippet": "de som van de contributie van alle clubs van alle jutters van het Strand die aan de volgende voorwaarde voldoen: hij is groot groter is dan 10"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

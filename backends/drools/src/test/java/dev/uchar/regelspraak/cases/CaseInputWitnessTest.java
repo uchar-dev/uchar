@@ -158,7 +158,7 @@ class CaseInputWitnessTest {
         // reader refuses that at load, before any bean field is asked
         ObjectNode ir = (ObjectNode) JSON.readTree(Files.readString(ir(KETENBAND)));
         IrPath.modelList(ir, "objectTypes").addObject().put("node", "ObjectType").put("name", "Post")
-                .put("animate", false).put("plural", "Posten").putArray("attributes");
+                .put("plural", "Posten").putArray("attributes");
         IrPath.objectType(ir, "Post").putArray("characteristics");
         ObjectNode postband = IrPath.modelList(ir, "factTypes").addObject().put("node", "FactType").put("name", "postband")
                 .put("reciprocal", false);

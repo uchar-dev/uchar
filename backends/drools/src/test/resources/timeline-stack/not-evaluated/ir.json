@@ -76,7 +76,7 @@
                 "snippet": "zijn kustloon"
               }
             },
-            "initialisation": true
+            "kind": "initialisation"
           }
         ]
       }

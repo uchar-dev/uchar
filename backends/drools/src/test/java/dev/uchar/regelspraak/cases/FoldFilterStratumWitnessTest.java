@@ -72,7 +72,6 @@ class FoldFilterStratumWitnessTest {
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -221,7 +220,7 @@ class FoldFilterStratumWitnessTest {
 
           "source": { "snippet": "het aantal ongemerkte vondsten groter is dan 0" }
         },
-          "initialisation": false } ] },
+          "kind": "characteristic" } ] },
       { "node": "Rule", "name": "gemerkt bij gewicht", "versions": [ {
           "validity": {
           "node": "Validity"
@@ -254,7 +253,7 @@ class FoldFilterStratumWitnessTest {
 
           "source": { "snippet": "het gewicht van de Vondst groter is dan 5" }
         },
-          "initialisation": false } ] }
+          "kind": "characteristic" } ] }
     ],
     "dayKindDefinitions": [],
     "objectCreations": [],
@@ -291,7 +290,6 @@ class FoldFilterStratumWitnessTest {
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -416,7 +414,7 @@ class FoldFilterStratumWitnessTest {
 
           "source": { "snippet": "het aantal ongemerkte vondsten groter is dan 0" }
         },
-          "initialisation": false } ] },
+          "kind": "characteristic" } ] },
       { "node": "Rule", "name": "gemerkt bij gewicht", "versions": [ {
           "validity": {
           "node": "Validity"
@@ -449,7 +447,7 @@ class FoldFilterStratumWitnessTest {
 
           "source": { "snippet": "het gewicht van de Vondst groter is dan 5" }
         },
-          "initialisation": false } ] }
+          "kind": "characteristic" } ] }
     ],
     "dayKindDefinitions": [],
     "objectCreations": [],

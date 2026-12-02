@@ -88,7 +88,7 @@ class ZeroDivisorWitnessTest {
 
     private static final String TWO_DECIMALS = "{\"node\":\"Number\",\"whole\":false,\"decimals\":2,\"sign\":\"unspecified\"}";
 
-    private static final String MODEL = "{\"objectTypes\":[{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"animate\":false,"
+    private static final String MODEL = "{\"objectTypes\":[{\"node\":\"ObjectType\",\"name\":\"Vondst\","
             + "\"plural\":\"Vondsten\",\"attributes\":[" + attribute("geschatte gewicht") + "," + attribute("gewogen gewicht") + ","
             + attribute("verhouding") + "],\"characteristics\":[]}],\"factTypes\":[],\"parameters\":[],\"domains\":[],"
             + "\"unitSystems\":[],\"dimensions\":[],\"timelines\":[],\"dayKinds\":[]}";
@@ -135,7 +135,7 @@ class ZeroDivisorWitnessTest {
     private static String rule(String value) {
         return "{\"node\":\"Rule\",\"name\":\"verhouding\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},\"target\":"
                 + "{\"node\":\"AttributeReference\",\"attribute\":\"verhouding\",\"subjectType\":\"Vondst\",\"source\":"
-                + "{\"snippet\":\"De verhouding van een Vondst\"}},\"value\":" + value + ",\"initialisation\":false,"
+                + "{\"snippet\":\"De verhouding van een Vondst\"}},\"value\":" + value + ",\"kind\":\"attribute\","
                 + "\"presentation\":\"calculation\"}]}";
     }
 

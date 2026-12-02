@@ -35,7 +35,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -54,7 +53,6 @@
       {
         "node": "ObjectType",
         "name": "Klacht",
-        "animate": false,
         "plural": "Klachten",
         "attributes": [
           {
@@ -209,7 +207,7 @@
                 "snippet": "het aantal vondsten van de Jutter die aan de volgende voorwaarde voldoen: zijn gewicht is groter dan 10"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -299,7 +297,7 @@
                 "snippet": "het aantal klachten van de Jutter die aan de volgende voorwaarde voldoen: zijn gewicht is groter dan 10"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

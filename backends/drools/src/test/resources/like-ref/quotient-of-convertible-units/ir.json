@@ -154,7 +154,7 @@
                 "snippet": "zijn zoekduur gedeeld door zijn seizoensduur"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

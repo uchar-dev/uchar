@@ -180,7 +180,7 @@
                 "snippet": "zijn lengte maal zijn breedte"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

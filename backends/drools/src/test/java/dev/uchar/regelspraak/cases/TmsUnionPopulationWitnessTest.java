@@ -39,7 +39,7 @@ class TmsUnionPopulationWitnessTest {
     static ObjectNode twoPopulations() throws Exception {
         ObjectNode ir = (ObjectNode) TmsDocuments.JSON.readTree(Files.readString(GOLDEN.resolve("ir.json")));
         ((ArrayNode) ir.get("model").get("objectTypes")).add(TmsDocuments.JSON.readTree(
-                "{\"node\":\"ObjectType\",\"name\":\"Kavel\",\"animate\":false,\"plural\":\"Kavels\",\"attributes\":[],"
+                "{\"node\":\"ObjectType\",\"name\":\"Kavel\",\"plural\":\"Kavels\",\"attributes\":[],"
                         + "\"characteristics\":[]}"));
         ((ArrayNode) ir.get("model").get("factTypes")).add(TmsDocuments.JSON.readTree(
                 "{\"node\":\"FactType\",\"name\":\"kavelberging\",\"reciprocal\":false,\"roles\":[{\"node\":\"Role\","

@@ -169,7 +169,7 @@ class FoldCompanionWitnessTest {
             + "{\"node\":\"ObjectType\",\"name\":\"Jutter\",\"animate\":true,\"plural\":\"Jutters\",\"attributes\":["
             + attribute("heffing", TWO_DECIMALS) + "," + attribute("basis", WHOLE) + "," + attribute("deler", WHOLE) + ","
             + attribute("drempel", WHOLE) + "],\"characteristics\":[]},"
-            + "{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"animate\":false,\"plural\":\"Vondsten\",\"attributes\":["
+            + "{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"plural\":\"Vondsten\",\"attributes\":["
             + attribute("vinddag", DATE) + "," + attribute("gewicht", WHOLE) + "],\"characteristics\":[]}"
             + "],\"factTypes\":[{\"node\":\"FactType\",\"name\":\"JutterHeeftVondst\",\"reciprocal\":false,\"roles\":["
             + "{\"node\":\"Role\",\"name\":\"jutter\",\"objectType\":\"Jutter\",\"many\":false},"
@@ -221,7 +221,7 @@ class FoldCompanionWitnessTest {
         return "{\"node\":\"Rule\",\"name\":\"heffing\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},\"target\":"
                 + "{\"node\":\"AttributeReference\",\"attribute\":\"heffing\",\"subjectType\":\"Jutter\",\"source\":{\"snippet\":"
                 + "\"De heffing van een Jutter\"}},\"value\":" + value + (condition == null ? "" : ",\"condition\":" + condition)
-                + ",\"initialisation\":false,\"presentation\":\"calculation\"}]}";
+                + ",\"kind\":\"attribute\",\"presentation\":\"calculation\"}]}";
     }
 
     private static String document(String rule) {

@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -182,7 +181,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - zijn gewicht is groter dan 10 - het Rekenjaar is groter dan 2025 - zijn taxatie is groter dan 1000"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

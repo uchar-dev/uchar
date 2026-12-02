@@ -25,9 +25,9 @@ import java.util.Set;
  *
  * <p>The families of {@link #FAMILIES}, their places and their rows mirror the section {@code waarden} of
  * {@code spec/proposals/v1-naamtabel.json}, which the migration script's own table is held to as well; a JUnit
- * test reads that section and holds this table equal to it. The two families of the origin field (IR-SPEC
- * ch. 2.13), {@link #ORIGIN_FORM} and {@link #ORIGIN_KIND}, came after the L5 landing and have no v0 value, so that
- * section, which records the renaming from v0, does not list them and they stand outside {@link #FAMILIES}.
+ * test reads that section and holds this table equal to it. Families added after the L5 landing that have no v0
+ * value — the two families of the origin field (IR-SPEC ch. 2.13), {@link #ORIGIN_FORM} and {@link #ORIGIN_KIND},
+ * and {@link #RULE_KIND} (IR-SPEC ch. 3.1) — stand outside {@link #FAMILIES}.
  */
 public final class Spelling {
 
@@ -192,9 +192,27 @@ public final class Spelling {
             .row(ResolvedRule.Kind.GELIJKSTELLING, "equation")
             .row(ResolvedRule.Kind.BEREKENING, "calculation")
             .unwritten(ResolvedRule.Kind.INITIALISATIE,
-                    "an initialisation writes initialisation true and no presentation tag (IR-SPEC ch. 3.1)")
+                    "an initialisation writes kind 'initialisation' and no presentation tag (IR-SPEC ch. 3.1)")
             .unwritten(ResolvedRule.Kind.KENMERKTOEKENNING,
-                    "a characteristic attribution writes neither the flag nor a presentation tag (IR-SPEC ch. 3.1)");
+                    "a characteristic attribution writes kind 'characteristic' and no presentation tag (IR-SPEC ch. 3.1)");
+
+    /** The core kind of a rule version on the wire (IR-SPEC ch. 3.1). Added after L5 without a v0 spelling, so it
+     *  stands outside {@link #FAMILIES}. */
+    public enum RuleKind { ATTRIBUTE, CHARACTERISTIC, INITIALISATION }
+
+    public static final Family<RuleKind> RULE_KIND = new Family<RuleKind>("RuleVersion.kind", "RuleVersion.kind")
+            .row(RuleKind.ATTRIBUTE, "attribute")
+            .row(RuleKind.CHARACTERISTIC, "characteristic")
+            .row(RuleKind.INITIALISATION, "initialisation");
+
+    /** The wire spelling of {@code RuleVersion.kind} for an in-memory rule kind. */
+    public static String ruleKind(ResolvedRule.Kind kind) {
+        return switch (kind) {
+            case GELIJKSTELLING, BEREKENING -> RULE_KIND.spelling(RuleKind.ATTRIBUTE);
+            case KENMERKTOEKENNING -> RULE_KIND.spelling(RuleKind.CHARACTERISTIC);
+            case INITIALISATIE -> RULE_KIND.spelling(RuleKind.INITIALISATION);
+        };
+    }
 
     public static final Family<ResolvedAllocation.Method> METHOD = new Family<ResolvedAllocation.Method>(
             "AllocationVersion.method", "AllocationVersion.method")

@@ -464,7 +464,7 @@ class ObjectCreationWitnessTest {
         Path map = Path.of("src", "test", "resources", "object-creation", "rejection-after-the-decision");
         var ir = (com.fasterxml.jackson.databind.node.ObjectNode) JSON.readTree(Files.readString(map.resolve("ir.json")));
         IrPath.modelList(ir, "objectTypes").add(JSON.readTree("""
-                { "node": "ObjectType", "name": "Jaarbesluit", "supertype": "Penningbesluit", "animate": false,
+                { "node": "ObjectType", "name": "Jaarbesluit", "supertype": "Penningbesluit",
                   "plural": "Jaarbesluiten", "attributes": [], "characteristics": [] }"""));
         IrPath.version(ir, "objectCreations", "stel het penningbesluit vast").put("createdType", "Jaarbesluit");
         assertNull(play(write(ir, "afwijzing-jaarbesluit"), JSON.readTree(Files.readString(map.resolve("case.json")))),
@@ -778,7 +778,7 @@ class ObjectCreationWitnessTest {
     private static Path jaarbesluit() throws Exception {
         var ir = (com.fasterxml.jackson.databind.node.ObjectNode) JSON.readTree(Files.readString(ir(PENNINGBESLUIT)));
         IrPath.modelList(ir, "objectTypes").add(JSON.readTree("""
-                { "node": "ObjectType", "name": "Jaarbesluit", "supertype": "Penningbesluit", "animate": false,
+                { "node": "ObjectType", "name": "Jaarbesluit", "supertype": "Penningbesluit",
                   "plural": "Jaarbesluiten", "attributes": [], "characteristics": [] }"""));
         IrPath.version(ir, "objectCreations", 0, 0).put("createdType", "Jaarbesluit");
         return write(ir, "jaarbesluit");

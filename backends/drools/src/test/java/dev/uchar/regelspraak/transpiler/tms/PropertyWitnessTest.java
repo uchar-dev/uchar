@@ -354,12 +354,12 @@ class PropertyWitnessTest {
         StringBuilder characteristicType = new StringBuilder();
         for (String k : characteristics)
             characteristicType.append(characteristicType.isEmpty() ? ", {\"node\": \"ObjectType\", \"name\": \"Kenmerkproef\","
-                    + " \"animate\": false, \"plural\": \"Kenmerkproeven\", \"attributes\": [], \"characteristics\": ["
+                    + " \"plural\": \"Kenmerkproeven\", \"attributes\": [], \"characteristics\": ["
                     : ", ").append("{\"node\": \"Characteristic\", \"name\": ").append(Namen.drlString(k))
                     .append(", \"kind\": \"adjectival\"}");
         if (!characteristicType.isEmpty()) characteristicType.append("]}");
         return "{\"format\": \"uchar-ir-v1\", \"model\":"
-                + " {\"objectTypes\": [{\"node\": \"ObjectType\", \"name\": \"Proef\", \"animate\": false,"
+                + " {\"objectTypes\": [{\"node\": \"ObjectType\", \"name\": \"Proef\","
                 + " \"plural\": \"Proeven\", \"attributes\": [" + attributes + "], \"characteristics\": []}"
                 + characteristicType + "],"
                 + " \"factTypes\": [], \"parameters\": [], \"domains\": [], \"unitSystems\": [], \"dimensions\": [],"

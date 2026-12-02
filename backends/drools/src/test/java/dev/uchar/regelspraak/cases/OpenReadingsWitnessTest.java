@@ -174,7 +174,7 @@ class OpenReadingsWitnessTest {
                      {"node": "ObjectType", "name": "Jutter", "animate": true, "plural": "Jutters",
                       "attributes": [{"node": "Attribute", "name": "bonus", "datatype": {"node": "Number", "whole": true, "decimals": 0, "sign": "unspecified"}}],
                       "characteristics": [{"node": "Characteristic", "name": "ervaren", "kind": "adjectival"}]},
-                     {"node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+                     {"node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
                       "attributes": [{"node": "Attribute", "name": "premie", "datatype": {"node": "Number", "whole": true, "decimals": 0, "sign": "unspecified"}}],
                       "characteristics": [
                         {"node": "Characteristic", "name": "deskundig", "kind": "adjectival"},
@@ -192,20 +192,20 @@ class OpenReadingsWitnessTest {
                        "target": {"node": "AttributeReference", "attribute": "premie", "subjectType": "Vondst"},
                        "value": {"node": "AttributeReference", "attribute": "bonus", "subjectType": "Jutter",
                                  "path": [{"node": "RoleBinding", "factType": "vangst", "role": "vinder"}]},
-                       "initialisation": false, "presentation": "calculation"}]},
+                       "kind": "attribute", "presentation": "calculation"}]},
                      {"node": "Rule", "name": "deskundig", "versions": [{
                        "validity": {"node": "Validity"},
                        "target": {"node": "AttributeReference", "attribute": "deskundig", "subjectType": "Vondst"},
                        "value": {"node": "Literal", "value": {"boolean": true}, "type": {"node": "Boolean"}},
                        "condition": {"node": "CharacteristicCheck", "characteristic": "ervaren", "negated": false,
                                      "navigation": {"node": "RoleBinding", "factType": "vangst", "role": "vinder"}},
-                       "initialisation": false}]},
+                       "kind": "characteristic"}]},
                      {"node": "Rule", "name": "toegewezen", "versions": [{
                        "validity": {"node": "Validity"},
                        "target": {"node": "AttributeReference", "attribute": "toegewezen", "subjectType": "Vondst"},
                        "value": {"node": "Literal", "value": {"boolean": true}, "type": {"node": "Boolean"}},
                        "condition": {"node": "RoleMembership", "factType": "vangst", "role": "vondst", "negated": false},
-                       "initialisation": false}]},
+                       "kind": "characteristic"}]},
                      {"node": "Rule", "name": "alle ervaren", "versions": [{
                        "validity": {"node": "Validity"},
                        "target": {"node": "AttributeReference", "attribute": "alle ervaren", "subjectType": "Vondst"},
@@ -213,7 +213,7 @@ class OpenReadingsWitnessTest {
                        "condition": {"node": "QuantifierFold", "quantifier": "all", "elementType": "Jutter",
                                      "test": {"node": "CharacteristicCheck", "characteristic": "ervaren", "negated": false},
                                      "sourceRole": {"node": "RoleBinding", "factType": "vangst", "role": "vinder"}},
-                       "initialisation": false}]}],
+                       "kind": "characteristic"}]}],
                    "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [],
                    "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": []},
                  "diagnostics": []}

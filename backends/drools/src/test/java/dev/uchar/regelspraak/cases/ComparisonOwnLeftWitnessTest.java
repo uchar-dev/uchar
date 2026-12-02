@@ -79,7 +79,7 @@ class ComparisonOwnLeftWitnessTest {
         String rule = "{\"node\":\"Rule\",\"name\":\"aantal zware vondsten\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},"
                 + "\"target\":{\"node\":\"AttributeReference\",\"attribute\":\"aantal zware vondsten\",\"subjectType\":\"Jutter\","
                 + "\"source\":{\"snippet\":\"Het aantal zware vondsten van een Jutter\"}},\"value\":" + count
-                + ",\"initialisation\":false,\"presentation\":\"calculation\"}]}";
+                + ",\"kind\":\"attribute\",\"presentation\":\"calculation\"}]}";
         assertNull(play(document(rule), caseDocument(counter("J1", 2) + "," + counter("J2", 0) + "," + counter("J3", 0))),
                 "in een subselectie");
     }
@@ -111,12 +111,12 @@ class ComparisonOwnLeftWitnessTest {
     /** Haven (diepte, afgeleide diepte), Jutter (drempel, afgeleide drempel, aantal zware vondsten) and Vondst (gewicht,
      *  uitkomst, kenmerk zwaar). A Vondst has one jutter, a Jutter one haven. */
     private static final String MODEL = "{\"objectTypes\":["
-            + "{\"node\":\"ObjectType\",\"name\":\"Haven\",\"animate\":false,\"plural\":\"Havens\",\"attributes\":["
+            + "{\"node\":\"ObjectType\",\"name\":\"Haven\",\"plural\":\"Havens\",\"attributes\":["
             + attribute("diepte") + "," + attribute("afgeleide diepte") + "],\"characteristics\":[]},"
             + "{\"node\":\"ObjectType\",\"name\":\"Jutter\",\"animate\":true,\"plural\":\"Jutters\",\"attributes\":["
             + attribute("drempel") + "," + attribute("afgeleide drempel") + "," + attribute("aantal zware vondsten")
             + "],\"characteristics\":[]},"
-            + "{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"animate\":false,\"plural\":\"Vondsten\",\"attributes\":["
+            + "{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"plural\":\"Vondsten\",\"attributes\":["
             + attribute("gewicht") + "," + attribute("uitkomst") + "],\"characteristics\":[{\"node\":\"Characteristic\","
             + "\"name\":\"zwaar\",\"kind\":\"adjectival\"}]}],\"factTypes\":["
             + "{\"node\":\"FactType\",\"name\":\"JutterHeeftVondst\",\"reciprocal\":false,\"roles\":[{\"node\":\"Role\","
@@ -156,7 +156,7 @@ class ComparisonOwnLeftWitnessTest {
         return "{\"node\":\"Rule\",\"name\":\"zwaar\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},\"target\":"
                 + "{\"node\":\"AttributeReference\",\"attribute\":\"zwaar\",\"subjectType\":\"Vondst\",\"source\":{\"snippet\":"
                 + "\"Een Vondst is zwaar\"}},\"value\":{\"node\":\"Literal\",\"value\":{\"boolean\":true},\"type\":{\"node\":"
-                + "\"Boolean\"},\"source\":{\"snippet\":\"waar\"}},\"condition\":" + condition + ",\"initialisation\":false}]}";
+                + "\"Boolean\"},\"source\":{\"snippet\":\"waar\"}},\"condition\":" + condition + ",\"kind\":\"characteristic\"}]}";
     }
 
     /** "De uitkomst van een Vondst moet gesteld worden op zijn gewicht indien &lt;voorwaarde&gt;." */
@@ -164,7 +164,7 @@ class ComparisonOwnLeftWitnessTest {
         return "{\"node\":\"Rule\",\"name\":\"uitkomst\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},\"target\":"
                 + "{\"node\":\"AttributeReference\",\"attribute\":\"uitkomst\",\"subjectType\":\"Vondst\",\"source\":{\"snippet\":"
                 + "\"De uitkomst van een Vondst\"}},\"value\":" + own("gewicht") + ",\"condition\":" + condition
-                + ",\"initialisation\":false,\"presentation\":\"equation\"}]}";
+                + ",\"kind\":\"attribute\",\"presentation\":\"equation\"}]}";
     }
 
     /** The reader {@code reader} before the two rules that derive the far values from the input. */
@@ -172,13 +172,13 @@ class ComparisonOwnLeftWitnessTest {
         String depth = "{\"node\":\"Rule\",\"name\":\"afgeleide diepte\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},"
                 + "\"target\":{\"node\":\"AttributeReference\",\"attribute\":\"afgeleide diepte\",\"subjectType\":\"Haven\",\"source\":"
                 + "{\"snippet\":\"De afgeleide diepte van een Haven\"}},\"value\":{\"node\":\"AttributeReference\",\"attribute\":"
-                + "\"diepte\",\"subjectType\":\"Haven\",\"source\":{\"snippet\":\"zijn diepte\"}},\"initialisation\":false,"
+                + "\"diepte\",\"subjectType\":\"Haven\",\"source\":{\"snippet\":\"zijn diepte\"}},\"kind\":\"attribute\","
                 + "\"presentation\":\"equation\"}]}";
         String threshold = "{\"node\":\"Rule\",\"name\":\"afgeleide drempel\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},"
                 + "\"target\":{\"node\":\"AttributeReference\",\"attribute\":\"afgeleide drempel\",\"subjectType\":\"Jutter\","
                 + "\"source\":{\"snippet\":\"De afgeleide drempel van een Jutter\"}},\"value\":{\"node\":\"AttributeReference\","
                 + "\"attribute\":\"drempel\",\"subjectType\":\"Jutter\",\"source\":{\"snippet\":\"zijn drempel\"}},"
-                + "\"initialisation\":false,\"presentation\":\"equation\"}]}";
+                + "\"kind\":\"attribute\",\"presentation\":\"equation\"}]}";
         return "{\"format\":\"uchar-ir-v1\",\"model\":" + MODEL + ",\"rules\":{\"rules\":[" + String.join(",", List.of(reader, depth, threshold))
                 + "],\"dayKindDefinitions\":[],\"objectCreations\":[],\"allocations\":[],\"consistencies\":[],\"uniquenesses\":[],"
                 + "\"factCreations\":[],\"startPointDeterminations\":[],\"ruleGroups\":[],\"prioritizedDefaults\":[]},\"diagnostics\":[]}";

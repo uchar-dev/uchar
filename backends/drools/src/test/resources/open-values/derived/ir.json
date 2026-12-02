@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -155,7 +154,7 @@
                 "snippet": "zijn vindloon groter is dan 5"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -221,7 +220,7 @@
                 "snippet": "zijn taxatie groter is dan 1000"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -271,7 +270,7 @@
                 "snippet": "zijn vindloon plus zijn bergloon"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -334,7 +333,7 @@
                 "snippet": "zijn vindloon ongelijk is aan 5"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -396,7 +395,7 @@
                 "snippet": "zijn taxatie groter is dan 1000"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -439,7 +438,7 @@
                 "snippet": "hij niet kostbaar is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

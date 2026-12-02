@@ -198,7 +198,7 @@ class LetReportSiteWitnessTest {
                 + "\"timelines\":[],\"dayKinds\":[]},"
                 + "\"rules\":{\"rules\":[{\"node\":\"Rule\",\"name\":\"%s\",\"versions\":[{"
                 + "\"validity\":{\"node\":\"Validity\"},"
-                + "\"target\":%s,\"value\":%s,\"initialisation\":false,\"presentation\":\"calculation\"}]}],"
+                + "\"target\":%s,\"value\":%s,\"kind\":\"attribute\",\"presentation\":\"calculation\"}]}],"
                 + "\"dayKindDefinitions\":[],\"objectCreations\":[],\"allocations\":[],\"consistencies\":[],"
                 + "\"uniquenesses\":[],\"factCreations\":[],\"startPointDeterminations\":[],"
                 + "\"ruleGroups\":[]},\"diagnostics\":[]}")

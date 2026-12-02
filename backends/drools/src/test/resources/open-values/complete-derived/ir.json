@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -37,7 +36,6 @@
         "node": "ObjectType",
         "name": "Strandvondst",
         "supertype": "Vondst",
-        "animate": false,
         "plural": "Strandvondsten",
         "attributes": [],
         "characteristics": []
@@ -114,7 +112,7 @@
                 "snippet": "zijn taxatie groter is dan 1000"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

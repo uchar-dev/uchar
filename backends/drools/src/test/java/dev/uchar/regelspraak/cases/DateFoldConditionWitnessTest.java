@@ -77,7 +77,7 @@ class DateFoldConditionWitnessTest {
         // meldplicht indien de laatste van de meldingsdag … leeg is": J1, J3 and J5.
         String meldingsdag = "{\"node\":\"Rule\",\"name\":\"meldingsdag\",\"versions\":[{\"validity\":{\"node\":"
                 + "\"Validity\"},\"target\":" + own("meldingsdag", "Vondst") + ",\"value\":" + own("bergdag", "Vondst")
-                + ",\"initialisation\":false,\"presentation\":\"equation\"}]}";
+                + ",\"kind\":\"attribute\",\"presentation\":\"equation\"}]}";
         String later = compare("later", fold("last", "meldingsdag"), MELDTERMIJN);
         assertNull(play(rules(List.of(characteristicRule("late melding", later), meldingsdag)),
                 caseDocument(characteristics("late melding", true, false, false, false, false))), "later is dan");
@@ -133,7 +133,7 @@ class DateFoldConditionWitnessTest {
         // dan zijn meldtermijn": J1 10-03-2026; J4 holds but has no vinddag.
         String rule = "{\"node\":\"Rule\",\"name\":\"uitkomst\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},"
                 + "\"target\":" + own("uitkomst", "Jutter") + ",\"value\":" + own("vinddag", "Jutter") + ",\"condition\":"
-                + compare("later", plusDays(fold("last"), 14), MELDTERMIJN) + ",\"initialisation\":false,"
+                + compare("later", plusDays(fold("last"), 14), MELDTERMIJN) + ",\"kind\":\"attribute\","
                 + "\"presentation\":\"equation\"}]}";
         assertNull(play(document(rule), caseDocument(outcomes("2026-03-10", null, null, null, null))));
     }
@@ -143,7 +143,7 @@ class DateFoldConditionWitnessTest {
         // Kustwacht later is dan zijn sluitdag": K1 (20-04-2026); K3 watches nobody, K4 has no sluitdag.
         assertNull(play(document("{\"node\":\"Rule\",\"name\":\"late post\",\"versions\":[{\"validity\":{\"node\":"
                 + "\"Validity\"},\"target\":" + own("late post", "Kustwacht") + ",\"value\":" + WAAR + ",\"condition\":"
-                + compare("later", kustFold("last"), own("sluitdag", "Kustwacht")) + ",\"initialisation\":false}]}"),
+                + compare("later", kustFold("last"), own("sluitdag", "Kustwacht")) + ",\"kind\":\"characteristic\"}]}"),
                 caseDocument(kustwachten("late post", true, false, false, false))));
     }
 
@@ -254,7 +254,7 @@ class DateFoldConditionWitnessTest {
     private static String characteristicRule(String characteristic, String condition) {
         return "{\"node\":\"Rule\",\"name\":\"" + characteristic + "\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},"
                 + "\"target\":" + own(characteristic, "Jutter") + ",\"value\":" + WAAR + ",\"condition\":" + condition
-                + ",\"initialisation\":false}]}";
+                + ",\"kind\":\"characteristic\"}]}";
     }
 
     private static String defaultEntry(String justification, String consequence) {
@@ -297,12 +297,12 @@ class DateFoldConditionWitnessTest {
      *  peildatum. */
     private static String rules(List<String> rules, String... groups) {
         String model = "{\"objectTypes\":["
-                + "{\"node\":\"ObjectType\",\"name\":\"Kustwacht\",\"animate\":false,\"plural\":\"Kustwachten\",\"attributes\":["
+                + "{\"node\":\"ObjectType\",\"name\":\"Kustwacht\",\"plural\":\"Kustwachten\",\"attributes\":["
                 + attribute("sluitdag", DATE) + "],\"characteristics\":[" + characteristic("late post") + "," + characteristic("open post") + "]},"
                 + "{\"node\":\"ObjectType\",\"name\":\"Jutter\",\"animate\":true,\"plural\":\"Jutters\",\"attributes\":["
                 + attribute("vinddag", DATE) + "," + attribute("meldtermijn", DATE) + "," + attribute("uitkomst", DATE)
                 + "],\"characteristics\":[" + characteristic("late melding") + "," + characteristic("meldplicht") + "]},"
-                + "{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"animate\":false,\"plural\":\"Vondsten\",\"attributes\":["
+                + "{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"plural\":\"Vondsten\",\"attributes\":["
                 + attribute("soort", "{\"node\":\"Text\"}") + "," + attribute("bergdag", DATE) + ","
                 + attribute("meldingsdag", DATE) + "],\"characteristics\":[]}],"
                 + "\"factTypes\":[{\"node\":\"FactType\",\"name\":\"KustwachtBewaaktJutter\",\"reciprocal\":false,\"roles\":["

@@ -219,7 +219,6 @@ class AbsentCharacteristicNameWitnessTest {
         Map<String, Object> type = new java.util.LinkedHashMap<>();
         type.put("node", "ObjectType");
         type.put("name", "Kenmerkproef");
-        type.put("animate", false);
         type.put("plural", "Kenmerkproeven");
         type.put("attributes", List.of());
         type.put("characteristics", characteristics);

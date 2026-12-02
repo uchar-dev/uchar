@@ -138,7 +138,7 @@ class InstanceUnionWitnessTest {
         String jutter = ("{\"node\":\"ObjectType\",\"name\":\"Jutter\",\"animate\":true,\"plural\":\"Jutters\","
                 + "\"attributes\":[{\"node\":\"Attribute\",\"name\":\"aantal strandvondsten\",\"datatype\":%s}],"
                 + "\"characteristics\":[]}").formatted(whole);
-        String vondst = "{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"animate\":false,\"plural\":\"Vondsten\","
+        String vondst = "{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"plural\":\"Vondsten\","
                 + "\"attributes\":[],"
                 + "\"characteristics\":[{\"node\":\"Characteristic\",\"name\":\"gemerkt\",\"kind\":\"adjectival\"}]}";
         String ftVondstaanmelding = "{\"node\":\"FactType\",\"name\":\"vondstaanmelding\","

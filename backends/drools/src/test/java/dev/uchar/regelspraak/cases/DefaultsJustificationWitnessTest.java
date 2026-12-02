@@ -407,7 +407,7 @@ class DefaultsJustificationWitnessTest {
     private static String objectType(String name, String plural, boolean animate, List<String> attributes, List<String> characteristics) {
         List<String> k = new ArrayList<>();
         for (String n : characteristics) k.add("{\"node\":\"Characteristic\",\"name\":\"" + n + "\",\"kind\":\"adjectival\"}");
-        return "{\"node\":\"ObjectType\",\"name\":\"" + name + "\",\"animate\":" + animate + ",\"plural\":\"" + plural
+        return "{\"node\":\"ObjectType\",\"name\":\"" + name + "\"" + (animate ? ",\"animate\":true" : "") + ",\"plural\":\"" + plural
                 + "\",\"attributes\":[" + String.join(",", attributes) + "],\"characteristics\":[" + String.join(",", k) + "]}";
     }
 
@@ -495,10 +495,11 @@ class DefaultsJustificationWitnessTest {
     /** An ordinary rule with one version; {@code condition} null for none, {@code presentation} null on a
      *  characteristic assignment ("calculation" for "berekend worden als", "equation" for "gesteld worden op"). */
     private static String rule(String name, String type, String target, String value, String condition, String presentation) {
+        String kind = presentation == null ? "characteristic" : "attribute";
         return "{\"node\":\"Rule\",\"name\":\"" + name + "\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},"
                 + "\"target\":{\"node\":\"AttributeReference\",\"attribute\":\"" + target + "\",\"subjectType\":\"" + type + "\","
                 + "\"source\":{\"snippet\":\"de " + target + "\"}},\"value\":" + value
-                + (condition == null ? "" : ",\"condition\":" + condition) + ",\"initialisation\":false"
+                + (condition == null ? "" : ",\"condition\":" + condition) + ",\"kind\":\"" + kind + "\""
                 + (presentation == null ? "" : ",\"presentation\":\"" + presentation + "\"") + "}]}";
     }
 

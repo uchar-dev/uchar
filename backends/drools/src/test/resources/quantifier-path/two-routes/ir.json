@@ -19,7 +19,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [],
         "characteristics": []
@@ -27,7 +26,6 @@
       {
         "node": "ObjectType",
         "name": "Kist",
-        "animate": false,
         "plural": "Kisten",
         "attributes": [
           {
@@ -208,7 +206,7 @@
                 }
               ]
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

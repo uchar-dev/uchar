@@ -13,7 +13,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -32,7 +31,6 @@
       {
         "node": "ObjectType",
         "name": "Melding",
-        "animate": false,
         "plural": "Meldingen",
         "attributes": [],
         "characteristics": [
@@ -207,7 +205,7 @@
                 }
               ]
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

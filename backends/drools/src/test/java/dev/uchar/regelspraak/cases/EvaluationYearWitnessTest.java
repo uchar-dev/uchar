@@ -65,7 +65,7 @@ class EvaluationYearWitnessTest {
     /** One object type and one rule, as the RegelSpraak frontend emits the source of each row. */
     private static final String DOCUMENT = """
         { "format": "uchar-ir-v1",
-          "model": { "objectTypes": [ { "node": "ObjectType", "name": "Vondst", "animate": false,
+          "model": { "objectTypes": [ { "node": "ObjectType", "name": "Vondst",
               "attributes": [
                 { "node": "Attribute", "name": "meldjaar", "datatype": %1$s },
                 { "node": "Attribute", "name": "ouderdom", "datatype": %1$s },

@@ -89,7 +89,7 @@ class NavigatedConditionWitnessTest {
     @Test void a_fired_condition_is_refused_at_load() throws Exception {
         // "Een Vondst is afgehandeld indien regelversie uitkomst is gevuurd", over the reproduction's rule. "is gevuurd"
         // has no norm and no wire form: the loader refuses a Regelversie with inconsistent false at the field.
-        String model = "{\"objectTypes\":[" + JUTTER_DATES + ",{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"animate\":false,"
+        String model = "{\"objectTypes\":[" + JUTTER_DATES + ",{\"node\":\"ObjectType\",\"name\":\"Vondst\","
                 + "\"plural\":\"Vondsten\",\"attributes\":[" + VONDST_OUTCOME + "],\"characteristics\":[{\"node\":"
                 + "\"Characteristic\",\"name\":\"afgehandeld\",\"kind\":\"adjectival\"}]}],\"factTypes\":[" + JUTTER_VONDST
                 + "],\"parameters\":[],\"domains\":[],\"unitSystems\":[],\"dimensions\":[],\"timelines\":[],\"dayKinds\":[]}";
@@ -98,7 +98,7 @@ class NavigatedConditionWitnessTest {
                 + "\"source\":{\"snippet\":\"Een Vondst is afgehandeld\"}},\"value\":{\"node\":\"Literal\",\"value\":{\"boolean\":true},"
                 + "\"type\":{\"node\":\"Boolean\"},\"source\":{\"snippet\":\"waar\"}},\"condition\":{\"node\":\"Regelversie\","
                 + "\"regel\":\"uitkomst\",\"inconsistent\":false,\"source\":{\"snippet\":\"regelversie uitkomst is gevuurd\"}},"
-                + "\"initialisation\":false}]}";
+                + "\"kind\":\"characteristic\"}]}";
         String ir = document(model, rules(DERIVED, rule("uitkomst", "Vondst", "uitkomst", viaJutter("meldingsdatum"),
                 filled(viaJutter("afgeleide datum"))), afgehandeld), "", "");
         dev.uchar.regelspraak.loader.IrLoader.DocumentError e = assertThrows(
@@ -119,7 +119,7 @@ class NavigatedConditionWitnessTest {
                                 + "\"roles\":[{\"node\":\"Role\",\"name\":\"gemelde vondst\",\"objectType\":\"Vondst\",\"many\":false},"
                                 + "{\"node\":\"Role\",\"name\":\"melding\",\"objectType\":\"Melding\",\"plural\":\"meldingen\","
                                 + "\"many\":true}]}"),
-                        ",{\"node\":\"ObjectType\",\"name\":\"Melding\",\"animate\":false,\"plural\":\"Meldingen\","
+                        ",{\"node\":\"ObjectType\",\"name\":\"Melding\",\"plural\":\"Meldingen\","
                                 + "\"attributes\":[" + attribute("meldingsuitkomst", DATE) + "],\"characteristics\":[]}"),
                 rules(rule("meldingaantal", "Vondst", "meldingaantal", "{\"node\":\"Aggregation\",\"kind\":\"count\","
                                 + "\"arguments\":[" + own("meldingen", "Vondst") + "],\"elementType\":\"Melding\","
@@ -147,7 +147,7 @@ class NavigatedConditionWitnessTest {
                 + "],\"characteristics\":[]}";
         String jutter = "{\"node\":\"ObjectType\",\"name\":\"Jutter\",\"animate\":true,\"plural\":\"Jutters\",\"attributes\":["
                 + attribute("meldingaantal", WHOLE) + "],\"characteristics\":[]}";
-        String vondst = "{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"animate\":false,\"plural\":\"Vondsten\",\"attributes\":["
+        String vondst = "{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"plural\":\"Vondsten\",\"attributes\":["
                 + attribute("vinddag", DATE) + "],\"characteristics\":[]}";
         String factTypes = factType("Toezicht", "strandvoogd", "Strandvoogd", "jutter", "jutters", "Jutter") + ","
                 + factType("JutterHeeftVondst", "vinder", "Jutter", "vondst", "vondsten", "Vondst") + ","
@@ -252,7 +252,7 @@ class NavigatedConditionWitnessTest {
     /** The Jutter type given, a Vondst with {@code vondstAttributes}, the fact types, and {@code moreTypes} (a leading
      *  comma and further object types, or empty). */
     private static String model(String jutter, List<String> vondstAttributes, List<String> factTypes, String moreTypes) {
-        return "{\"objectTypes\":[" + jutter + ",{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"animate\":false,"
+        return "{\"objectTypes\":[" + jutter + ",{\"node\":\"ObjectType\",\"name\":\"Vondst\","
                 + "\"plural\":\"Vondsten\",\"attributes\":[" + String.join(",", vondstAttributes) + "],\"characteristics\":[]}"
                 + moreTypes + "],\"factTypes\":[" + String.join(",", factTypes) + "],\"parameters\":[],\"domains\":[],"
                 + "\"unitSystems\":[],\"dimensions\":[],\"timelines\":[],\"dayKinds\":[]}";
@@ -288,7 +288,7 @@ class NavigatedConditionWitnessTest {
         return "{\"node\":\"Rule\",\"name\":\"" + name + "\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},"
                 + "\"target\":{\"node\":\"AttributeReference\",\"attribute\":\"" + target + "\",\"subjectType\":\"" + type + "\","
                 + "\"source\":{\"snippet\":\"De " + target + "\"}},\"value\":" + value
-                + (condition == null ? "" : ",\"condition\":" + condition) + ",\"initialisation\":false,\"presentation\":\"equation\"}]}";
+                + (condition == null ? "" : ",\"condition\":" + condition) + ",\"kind\":\"attribute\",\"presentation\":\"equation\"}]}";
     }
 
     private static String rules(String... rules) { return String.join(",", rules); }

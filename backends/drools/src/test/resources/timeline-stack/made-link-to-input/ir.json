@@ -29,7 +29,6 @@
       {
         "node": "ObjectType",
         "name": "Melding",
-        "animate": false,
         "plural": "Meldingen",
         "attributes": [
           {
@@ -138,7 +137,7 @@
                 "snippet": "de som van het loon van alle melders van de Melding"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

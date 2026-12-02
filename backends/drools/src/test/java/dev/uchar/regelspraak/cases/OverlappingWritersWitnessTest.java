@@ -234,7 +234,7 @@ class OverlappingWritersWitnessTest {
 
     private static String objectType(String name, String plural, String supertype, String characteristics, String... attributes) {
         return "{\"node\":\"ObjectType\",\"name\":\"" + name + "\"" + (supertype == null ? "" : ",\"supertype\":\"" + supertype + "\"")
-                + ",\"animate\":false,\"plural\":\"" + plural + "\",\"attributes\":[" + String.join(",", attributes)
+                + ",\"plural\":\"" + plural + "\",\"attributes\":[" + String.join(",", attributes)
                 + "],\"characteristics\":[" + characteristics + "]}";
     }
 
@@ -259,7 +259,7 @@ class OverlappingWritersWitnessTest {
                 + "{\"node\":\"AttributeReference\",\"attribute\":\"" + target + "\",\"subjectType\":\"" + type + "\",\"source\":"
                 + "{\"snippet\":\"De " + target + " van een " + type + "\"}},\"value\":" + value
                 + (condition == null ? "" : ",\"condition\":" + condition)
-                + ",\"initialisation\":false,\"presentation\":\"" + presentation + "\"}]}";
+                + ",\"kind\":\"attribute\",\"presentation\":\"" + presentation + "\"}]}";
     }
 
     /** "De meldingsdatum van een &lt;type&gt; moet gesteld worden op zijn &lt;bron&gt; indien zijn &lt;bron&gt; gevuld is." */
@@ -272,7 +272,7 @@ class OverlappingWritersWitnessTest {
                 + "{\"node\":\"AttributeReference\",\"attribute\":\"" + characteristic + "\",\"subjectType\":\"" + type + "\",\"source\":"
                 + "{\"snippet\":\"Een " + type + " is " + characteristic + "\"}},\"value\":{\"node\":\"Literal\",\"value\":{\"boolean\":true},"
                 + "\"type\":{\"node\":\"Boolean\"},\"source\":{\"snippet\":\"waar\"}},\"condition\":" + condition
-                + ",\"initialisation\":false}]}";
+                + ",\"kind\":\"characteristic\"}]}";
     }
 
     private static String document(String objectTypes, String... rules) {

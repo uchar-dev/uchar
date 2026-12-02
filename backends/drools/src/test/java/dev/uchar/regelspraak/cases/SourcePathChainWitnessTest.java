@@ -194,14 +194,14 @@ class SourcePathChainWitnessTest {
                                      "source": { "snippet": "de %s van alle %sen" } } ],
                     "elementType": "%s",%s
                     "sourcePath": [ %s ], "type": %s, "source": { "snippet": "de vouw over het pad" } },
-                  "initialisation": false, "presentation": "calculation" } ] }"""
+                  "kind": "attribute", "presentation": "calculation" } ] }"""
                 .formatted(name, attribute, attribute, kind, arg, element, arg, element, element,
                         emptyFallback.equals("null") ? "" : " \"emptyFallback\": " + emptyFallback + ",", path, NUM2);
     }
 
     private static String objectType(String name, String plural, String supertype, String attributes) {
         return """
-                { "node": "ObjectType", "name": "%s", %s"animate": false, "plural": "%s",
+                { "node": "ObjectType", "name": "%s", %s"plural": "%s",
                   "attributes": [ %s ],
                   "characteristics": [] }"""
                 .formatted(name, supertype == null ? "" : "\"supertype\": \"" + supertype + "\", ",

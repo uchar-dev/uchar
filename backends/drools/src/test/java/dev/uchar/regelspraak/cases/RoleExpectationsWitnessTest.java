@@ -349,11 +349,11 @@ class RoleExpectationsWitnessTest {
                         ] },
                       { "node": "ObjectType", "name": "Strandjutter", "supertype": "Jutter", "animate": true,
                         "plural": "Strandjutters", "attributes": [], "characteristics": [] },
-                      { "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+                      { "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
                         "attributes": [], "characteristics": [] },
-                      { "node": "ObjectType", "name": "Vreemd", "animate": false, "plural": "Vreemden",
+                      { "node": "ObjectType", "name": "Vreemd", "plural": "Vreemden",
                         "attributes": [], "characteristics": [] },
-                      { "node": "ObjectType", "name": "Derde", "animate": false, "plural": "Derden",
+                      { "node": "ObjectType", "name": "Derde", "plural": "Derden",
                         "attributes": [], "characteristics": [] }
                     ],
                     "factTypes": [
@@ -386,7 +386,7 @@ class RoleExpectationsWitnessTest {
                           "target": { "node": "AttributeReference", "attribute": "heeft vondsten", "subjectType": "Jutter" },
                           "value": { "node": "Literal", "value": { "boolean": true }, "type": { "node": "Boolean" } },
                           "condition": { "node": "RoleMembership", "factType": "vinding", "role": "vinder", "negated": false },
-                          "initialisation": false }
+                          "kind": "characteristic" }
                       ] }
                     ],
                     "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [],
@@ -413,13 +413,13 @@ class RoleExpectationsWitnessTest {
                         ] },
                       { "node": "ObjectType", "name": "Strandjutter", "supertype": "Jutter", "animate": true,
                         "plural": "Strandjutters", "attributes": [], "characteristics": [] },
-                      { "node": "ObjectType", "name": "Penningbesluit", "animate": false, "plural": "Penningbesluiten",
+                      { "node": "ObjectType", "name": "Penningbesluit", "plural": "Penningbesluiten",
                         "attributes": [], "characteristics": [] },
-                      { "node": "ObjectType", "name": "Oorkonde", "animate": false, "plural": "Oorkonden",
+                      { "node": "ObjectType", "name": "Oorkonde", "plural": "Oorkonden",
                         "attributes": [], "characteristics": [] },
-                      { "node": "ObjectType", "name": "Haven", "animate": false, "plural": "Havens",
+                      { "node": "ObjectType", "name": "Haven", "plural": "Havens",
                         "attributes": [], "characteristics": [] },
-                      { "node": "ObjectType", "name": "Vergunning", "animate": false, "plural": "Vergunningen",
+                      { "node": "ObjectType", "name": "Vergunning", "plural": "Vergunningen",
                         "attributes": [], "characteristics": [] }
                     ],
                     "factTypes": [

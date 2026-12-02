@@ -341,7 +341,7 @@ class BeanNameCollisionWitnessTest {
     /** A new object type appended to the document, with no members; {@code supertype} may be null. */
     private static ObjectNode objectType(ObjectNode ir, String name, String supertype) {
         ObjectNode ot = IrPath.modelList(ir, "objectTypes").addObject();
-        ot.put("node", "ObjectType").put("name", name).put("animate", false);
+        ot.put("node", "ObjectType").put("name", name);
         if (supertype != null) ot.put("supertype", supertype);
         ot.putArray("attributes");
         ot.putArray("characteristics");

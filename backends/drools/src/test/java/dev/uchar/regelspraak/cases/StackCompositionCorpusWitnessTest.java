@@ -288,7 +288,7 @@ class StackCompositionCorpusWitnessTest {
             } else if (r.matches()) {
                 JsonNode version = ir.at(e.pointer());
                 declarant = version.path("target").path("subjectType").asText(null);
-                initialisation = version.path("initialisation").asBoolean(false);
+                initialisation = "initialisation".equals(version.path("kind").asText());
             } else {
                 differences.add(where + ": aan de wortel een pointer van onbekende vorm: " + e.pointer());
                 return;
@@ -358,8 +358,13 @@ class StackCompositionCorpusWitnessTest {
         Set<String> out = new HashSet<>();
         for (List<StackComposition.Entry> chain : c.chains()) {
             int lowestOrdinary = -1;
-            for (int i = 0; i < chain.size(); i++)
-                if (!ir.at(chain.get(i).pointer()).path("initialisation").asBoolean(false)) lowestOrdinary = i;
+            for (int i = 0; i < chain.size(); i++) {
+                String ptr = chain.get(i).pointer();
+                boolean isInit = RULE_VERSION.matcher(ptr).matches()
+                        ? "initialisation".equals(ir.at(ptr).path("kind").asText())
+                        : ir.at(ptr).path("initialisation").asBoolean(false);
+                if (!isInit) lowestOrdinary = i;
+            }
             for (int i = 0; i < lowestOrdinary; i++) {
                 StackComposition.Entry e = chain.get(i);
                 Matcher d = ROOT_DEFAULT.matcher(e.pointer());

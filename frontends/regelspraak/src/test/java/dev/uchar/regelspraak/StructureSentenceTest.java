@@ -62,8 +62,8 @@ class StructureSentenceTest {
                 het nummer Numeriek (geheel getal);
 
             """;
-        String sentence = "doel 'gekeurd' noemt zowel een attribuut als een kenmerk van 'Schuit': welk lid een regel "
-                + "schrijft, bepaalt zijn soort, en deze naam bepaalt niets";
+        String sentence = "doel 'gekeurd' noemt zowel een attribuut als een kenmerk van 'Schuit': een regeldoel moet "
+                + "eenduidig naar één lid verwijzen";
         assertEquals(List.of("regeldoel 'De gekeurd van een Schuit': " + sentence), faults(model + """
                 Regel p
                     geldig altijd

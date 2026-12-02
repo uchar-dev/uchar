@@ -166,7 +166,7 @@ class SubtypeRoleFillerWitnessTest {
                  "value":{"node":"AttributeReference","attribute":"waarde","subjectType":"Vondst",
                           "source":{"snippet":"de waarde van de maat van de Vondst"},
                           "path":[{"node":"RoleBinding","factType":"vondstpaar","role":"maat"}]},
-                 "initialisation":false,"presentation":"equation"}]}"""));
+                 "kind": "attribute","presentation":"equation"}]}"""));
         JsonNode c = JSON.readTree("""
                 { "format": "uchar-case-v0", "asOfDate": null,
                   "input": { "instances": [
@@ -243,7 +243,7 @@ class SubtypeRoleFillerWitnessTest {
                           "sourceRole":{"node":"RoleBinding","factType":"aandacht","role":"aandachtsmelding"},
                           "type":{"node":"Number","whole":true,"decimals":0,"sign":"nonNegative"},
                           "source":{"snippet":"het aantal aandachtsmeldingen van de Vondst"}},
-                 "initialisation":false,"presentation":"calculation"}]}"""));
+                 "kind": "attribute","presentation":"calculation"}]}"""));
         IrPath.rulesList(ir, "factCreations").add(JSON.readTree("""
                 {"node":"FactCreation","name":"aandacht voor wrakken","versions":[{"factType":"aandacht",
                  "anchorRole":"aandachtsvondst","targetRole":"aandachtsmelding","anchor":"Wrakvondst",
@@ -305,7 +305,7 @@ class SubtypeRoleFillerWitnessTest {
         IrPath.addAttribute(IrPath.objectType(ir, "Melding"), "vondst", JSON.readTree(WHOLE));
         IrPath.addAttribute(IrPath.objectType(ir, "Vondst"), "bijlagengewicht", JSON.readTree(WHOLE));
         IrPath.modelList(ir, "objectTypes").add(JSON.readTree("""
-                {"node":"ObjectType","name":"Bijlage","animate":false,"plural":"Bijlagen",
+                {"node":"ObjectType","name":"Bijlage","plural":"Bijlagen",
                  "attributes":[{"node":"Attribute","name":"gewicht","datatype":%s}],"characteristics":[]}"""
                 .formatted(WHOLE)));
         IrPath.modelList(ir, "factTypes").add(JSON.readTree("""
@@ -327,7 +327,7 @@ class SubtypeRoleFillerWitnessTest {
                                         {"node":"RoleBinding","factType":"melding heeft bijlage","role":"bijlage"}],
                           "type":%s,
                           "source":{"snippet":"de som van het gewicht van alle bijlagen van alle meldingen van de Vondst"}},
-                 "initialisation":false,"presentation":"calculation"}]}""".formatted(WHOLE)));
+                 "kind": "attribute","presentation":"calculation"}]}""".formatted(WHOLE)));
         Path path = write(ir);
         JsonNode c = JSON.readTree("""
                 { "format": "uchar-case-v0", "asOfDate": null,

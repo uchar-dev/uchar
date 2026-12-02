@@ -355,14 +355,14 @@ class ClosedRoleInputWitnessTest {
                         "characteristics": [] },
                       { "node": "ObjectType", "name": "Strandjutter", "supertype": "Jutter", "animate": true,
                         "plural": "Strandjutters", "attributes": [], "characteristics": [] },
-                      { "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+                      { "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
                         "attributes": [],
                         "characteristics": [{ "node": "Characteristic", "name": "toegewezen", "kind": "adjectival" }] },
-                      { "node": "ObjectType", "name": "Melding", "animate": false, "plural": "Meldingen",
+                      { "node": "ObjectType", "name": "Melding", "plural": "Meldingen",
                         "attributes": [], "characteristics": [] },
-                      { "node": "ObjectType", "name": "Derde", "animate": false, "plural": "Derden",
+                      { "node": "ObjectType", "name": "Derde", "plural": "Derden",
                         "attributes": [], "characteristics": [] },
-                      { "node": "ObjectType", "name": "Vreemd", "animate": false, "plural": "Vreemden",
+                      { "node": "ObjectType", "name": "Vreemd", "plural": "Vreemden",
                         "attributes": [], "characteristics": [] }
                     ],
                     "factTypes": [
@@ -399,7 +399,7 @@ class ClosedRoleInputWitnessTest {
                         "target": { "node": "AttributeReference", "attribute": "toegewezen", "subjectType": "Vondst" },
                         "value": { "node": "Literal", "value": { "boolean": true }, "type": { "node": "Boolean" } },
                         "condition": { "node": "RoleMembership", "factType": "vinding", "role": "vondst", "negated": false },
-                        "initialisation": false
+                        "kind": "characteristic"
                       }]},
                       { "node": "Rule", "name": "vondstaantal", "versions": [{
                         "validity": { "node": "Validity" },
@@ -411,7 +411,7 @@ class ClosedRoleInputWitnessTest {
                           "sourceRole": { "node": "RoleBinding", "factType": "vinding", "role": "vondst" },
                           "type": { "node": "Number", "whole": true, "decimals": 0, "sign": "nonNegative" }
                         },
-                        "initialisation": false, "presentation": "calculation"
+                        "kind": "attribute", "presentation": "calculation"
                       }]}
                     ],
                     "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [],
@@ -441,7 +441,7 @@ class ClosedRoleInputWitnessTest {
                           { "node": "Characteristic", "name": "een gedekt", "kind": "adjectival" },
                           { "node": "Characteristic", "name": "samengesteld met filterdeponering", "kind": "adjectival" }
                         ] },
-                      { "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+                      { "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
                         "attributes": [
                           { "node": "Attribute", "name": "deler",
                             "datatype": { "node": "Number", "whole": true, "decimals": 0, "sign": "unspecified" } },
@@ -452,7 +452,7 @@ class ClosedRoleInputWitnessTest {
                           { "node": "Characteristic", "name": "actief", "kind": "adjectival" },
                           { "node": "Characteristic", "name": "vrijgesteld", "kind": "adjectival" }
                         ] },
-                      { "node": "ObjectType", "name": "ZwareVondst", "supertype": "Vondst", "animate": false,
+                      { "node": "ObjectType", "name": "ZwareVondst", "supertype": "Vondst",
                         "plural": "ZwareVondsten", "attributes": [], "characteristics": [] }
                     ],
                     "factTypes": [
@@ -474,7 +474,7 @@ class ClosedRoleInputWitnessTest {
                         "target": { "node": "AttributeReference", "attribute": "heeft vondst", "subjectType": "Jutter" },
                         "value": { "node": "Literal", "value": { "boolean": true }, "type": { "node": "Boolean" } },
                         "condition": { "node": "RoleMembership", "factType": "vinding", "role": "vinder", "negated": false },
-                        "initialisation": false
+                        "kind": "characteristic"
                       }]},
                       { "node": "Rule", "name": "heeft zware vondst", "versions": [{
                         "validity": { "node": "Validity" },
@@ -482,7 +482,7 @@ class ClosedRoleInputWitnessTest {
                         "value": { "node": "Literal", "value": { "boolean": true }, "type": { "node": "Boolean" } },
                         "condition": { "node": "RoleMembership", "factType": "vinding", "role": "vinder",
                                        "counterpartType": "ZwareVondst", "negated": false },
-                        "initialisation": false
+                        "kind": "characteristic"
                       }]},
                       { "node": "Rule", "name": "unie aantal", "versions": [{
                         "validity": { "node": "Validity" },
@@ -512,7 +512,7 @@ class ClosedRoleInputWitnessTest {
                           }],
                           "type": { "node": "Number", "whole": true, "decimals": 0, "sign": "nonNegative" }
                         },
-                        "initialisation": false, "presentation": "calculation"
+                        "kind": "attribute", "presentation": "calculation"
                       }]},
                       { "node": "Rule", "name": "alle veilig", "versions": [{
                         "validity": { "node": "Validity" },
@@ -537,7 +537,7 @@ class ClosedRoleInputWitnessTest {
                             ]
                           }
                         },
-                        "initialisation": false
+                        "kind": "characteristic"
                       }]},
                       { "node": "Rule", "name": "een gedekt", "versions": [{
                         "validity": { "node": "Validity" },
@@ -557,7 +557,7 @@ class ClosedRoleInputWitnessTest {
                             "right": { "node": "Literal", "value": { "number": "0" }, "type": { "node": "Number", "whole": true, "decimals": 0, "sign": "unspecified" } }
                           }
                         },
-                        "initialisation": false
+                        "kind": "characteristic"
                       }]},
                       { "node": "Rule", "name": "samengesteld met filterdeponering", "versions": [{
                         "validity": { "node": "Validity" },
@@ -588,7 +588,7 @@ class ClosedRoleInputWitnessTest {
                             { "node": "Compound", "quantifier": "all", "threshold": 0, "parts": [] }
                           ]
                         },
-                        "initialisation": false
+                        "kind": "characteristic"
                       }]}
                     ],
                     "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [],

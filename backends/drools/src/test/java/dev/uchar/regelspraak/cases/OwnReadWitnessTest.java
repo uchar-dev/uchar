@@ -82,7 +82,7 @@ class OwnReadWitnessTest {
              .set("source", IrPath.sourceReference("De muntwaarde van een Munt"));
         rule.putObject("value").put("node", "AttributeReference").put("attribute", "gewicht").put("subjectType", objectType)
              .set("source", IrPath.sourceReference("het gewicht"));
-        rule.put("initialisation", false).put("presentation", "calculation");
+        rule.put("kind", "attribute").put("presentation", "calculation");
         return ir;
     }
 

@@ -1149,7 +1149,7 @@ final class Dependencies {
                 if (labels != null) target = obj(target.get("attribute"));
                 String a = text(target, "attribute"), ot = text(target, "subjectType");
                 if (a == null || ot == null) continue;
-                boolean characteristic = !Boolean.TRUE.equals(v.irNode().get("initialisation")) && v.irNode().get("presentation") == null;
+                boolean characteristic = "characteristic".equals(v.irNode().get("kind"));
                 List<String> writes = memberWrites(ot, a, labels, characteristic, false);
                 // a rule writes per subject of its type: its reads carry their paths from the subject (ch. 5.3)
                 formSubject = ot;

@@ -370,7 +370,7 @@ class IrEmitterTest {
         // the rule version's own presentation is the dialect tag equation, a field of another node
         assertEquals(1, c.split("\"presentation\":\"percentage\"", -1).length - 1,
                 () -> "de presentatietag staat alleen op de declaratie:\n" + c);
-        assertTrue(c.contains("\"initialisation\":false,\"presentation\":\"equation\"}"),
+        assertTrue(c.contains("\"kind\":\"attribute\",\"presentation\":\"equation\"}"),
                 () -> "de regelversie draagt haar eigen presentatie:\n" + c);
         assertFalse(c.contains("\"number\":\"21%\""),
                 () -> "het %-teken mag niet in het literal-lexeme zitten:\n" + c);
@@ -1310,10 +1310,25 @@ class IrEmitterTest {
         return m;
     }
 
-    @Test void the_rule_kind_goes_on_the_wire_as_initialisation_and_presentation() {
-        // IR-SPEC ch. 3.1: a gelijkstelling and a berekening are initialisation false with their tag, an
-        // initialisation is initialisation true without one, and a characteristic attribution carries neither —
-        // that its target is a characteristic is the declaration's to say, and its value is the boolean true.
+    @Test void animate_is_written_only_when_true() {
+        // IR-SPEC ch. 2.2, ch. 10: animate is an optional single-value flag ("const": true), omitted for inanimate types.
+        String c = emitCompact("""
+            Objecttype de Jutter (mv: Jutters) (bezield)
+                de naam Tekst;
+            Objecttype de Vondst (mv: Vondsten)
+                de naam Tekst;
+            """);
+        assertTrue(c.contains("{\"node\":\"ObjectType\",\"name\":\"Jutter\",\"animate\":true,\"plural\":\"Jutters\""),
+                () -> "bezield objecttype draagt animate: true:\n" + c);
+        assertTrue(c.contains("{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"plural\":\"Vondsten\""),
+                () -> "onbezield objecttype laat animate weg:\n" + c);
+        assertFalse(c.contains("\"animate\":false"), () -> "animate: false hoort niet op de wire:\n" + c);
+    }
+
+    @Test void the_rule_kind_goes_on_the_wire_as_kind_and_optional_presentation() {
+        // IR-SPEC ch. 3.1: a gelijkstelling and a berekening carry kind "attribute" with their presentation tag,
+        // an initialisation carries kind "initialisation" without one, and a characteristic attribution carries
+        // kind "characteristic" without one.
         String c = emitCompact("""
             Objecttype de Vondst
                 de waarde Numeriek (geheel getal);
@@ -1334,15 +1349,16 @@ class IrEmitterTest {
                     Een Vondst is zwaar indien zijn gewicht groter is dan 10.
             """);
         assertTrue(c.contains("\"value\":{\"number\":\"1\"},\"type\":{\"node\":\"Number\",\"whole\":true,\"decimals\":0,"
-                        + "\"sign\":\"unspecified\"},\"source\":{\"snippet\":\"1\"}},\"initialisation\":false,\"presentation\":\"equation\"}"),
+                        + "\"sign\":\"unspecified\"},\"source\":{\"snippet\":\"1\"}},\"kind\":\"attribute\",\"presentation\":\"equation\"}"),
                 () -> "de gelijkstelling:\n" + c);
-        assertTrue(c.contains("\"initialisation\":false,\"presentation\":\"calculation\"}"), () -> "de berekening:\n" + c);
-        assertTrue(c.contains("\"source\":{\"snippet\":\"5\"}},\"initialisation\":true}"), () -> "de initialisatie, zonder tag:\n" + c);
+        assertTrue(c.contains("\"kind\":\"attribute\",\"presentation\":\"calculation\"}"), () -> "de berekening:\n" + c);
+        assertTrue(c.contains("\"source\":{\"snippet\":\"5\"}},\"kind\":\"initialisation\"}"), () -> "de initialisatie, zonder tag:\n" + c);
         assertTrue(c.contains("\"value\":{\"node\":\"Literal\",\"value\":{\"boolean\":true},\"type\":{\"node\":\"Boolean\"},"),
                 () -> "de kenmerktoekenning schrijft de booleaanse waarde waar:\n" + c);
-        assertTrue(c.contains("\"initialisation\":false}]}"), () -> "de kenmerktoekenning draagt geen tag:\n" + c);
-        assertFalse(c.contains("\"soort\"") || c.contains("KENMERKTOEKENNING") || c.contains("INITIALISATIE"),
-                () -> "de soort is structuur, geen veld:\n" + c);
+        assertTrue(c.contains("\"kind\":\"characteristic\"}]}"), () -> "de kenmerktoekenning draagt geen tag:\n" + c);
+        assertFalse(c.contains("\"soort\"") || c.contains("\"initialisation\"")
+                        || c.contains("KENMERKTOEKENNING") || c.contains("INITIALISATIE"),
+                () -> "geen v0-soort of verouderd initialisation-veld:\n" + c);
     }
 
     @Test void a_target_that_names_attribute_and_characteristic_is_refused() {

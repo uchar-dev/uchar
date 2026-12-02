@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Ploeg",
-        "animate": false,
         "plural": "Ploegen",
         "attributes": [
           {
@@ -33,7 +32,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -168,7 +166,7 @@
                 "snippet": "zijn waarde plus de toelage van de ploeg van de vinder van de Vondst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

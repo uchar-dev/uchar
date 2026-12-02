@@ -31,7 +31,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -153,7 +152,7 @@
                 "snippet": "zijn waarde plus de bonus van de vinder van de Vondst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -199,7 +198,7 @@
                 "role": "vinder"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -240,7 +239,7 @@
                 "snippet": "hij een vondst is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

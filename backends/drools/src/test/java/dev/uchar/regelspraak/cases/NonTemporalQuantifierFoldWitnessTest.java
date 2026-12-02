@@ -214,7 +214,7 @@ class NonTemporalQuantifierFoldWitnessTest {
                 "[ { \"node\": \"Characteristic\", \"name\": \"uitgerust\", \"kind\": \"adjectival\" } ]"));
         ploeg.set("attributes", JSON.readTree("[]"));
         IrPath.modelList(doc, "objectTypes").add(JSON.readTree("""
-                { "node": "ObjectType", "name": "Uitrusting", "animate": false, "plural": "Uitrustingen",
+                { "node": "ObjectType", "name": "Uitrusting", "plural": "Uitrustingen",
                   "attributes": [],
                   "characteristics": [ { "node": "Characteristic", "name": "gekeurd", "kind": "adjectival" } ] }"""));
         IrPath.modelList(doc, "factTypes").add(JSON.readTree("""
@@ -241,7 +241,7 @@ class NonTemporalQuantifierFoldWitnessTest {
                                               "role": "stuk" } },
                       "source": { "snippet": "alle wachten van de Schouwploeg alle stukken gekeurd hebben" },
                       "sourceRole": { "node": "RoleBinding", "factType": "schouwindeling", "role": "wacht" } },
-                      "initialisation": false } ] } ]"""));
+                      "kind": "characteristic" } ] } ]"""));
         Path p = tmp.resolve("genest-ir-" + (n++) + ".json");
         Files.writeString(p, doc.toPrettyString());
         return p;

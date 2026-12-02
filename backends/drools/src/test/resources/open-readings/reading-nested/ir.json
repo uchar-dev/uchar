@@ -166,7 +166,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -212,7 +211,6 @@
       {
         "node": "ObjectType",
         "name": "Keuring",
-        "animate": false,
         "plural": "Keuringen",
         "attributes": [
           {
@@ -248,7 +246,6 @@
       {
         "node": "ObjectType",
         "name": "Stempel",
-        "animate": false,
         "plural": "Stempels",
         "attributes": [
           {
@@ -457,7 +454,7 @@
                 "snippet": "de som van het gewicht van alle vondsten van de Jutter die aan de volgende voorwaarde voldoen: hij is kgevuld"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -568,7 +565,7 @@
                 "snippet": "het aantal vondsten van de Jutter die aan de volgende voorwaarde voldoen: hij is kgevuld"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -679,7 +676,7 @@
                 "snippet": "het aantal gevulde waarden van het gewicht van alle vondsten van de Jutter die aan de volgende voorwaarde voldoen: hij is kgevuld"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -824,7 +821,7 @@
                 "snippet": "het aantal vondsten van de Jutter die aan de volgende voorwaarde voldoen: hij is kgevuld groter is dan 0"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -934,7 +931,7 @@
                 "snippet": "de som van het gewicht van alle vondsten van de Jutter die aan de volgende voorwaarde voldoen: hij is ksom"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1045,7 +1042,7 @@
                 "snippet": "het aantal vondsten van de Jutter die aan de volgende voorwaarde voldoen: hij is ksom"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1156,7 +1153,7 @@
                 "snippet": "het aantal gevulde waarden van het gewicht van alle vondsten van de Jutter die aan de volgende voorwaarde voldoen: hij is ksom"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1301,7 +1298,7 @@
                 "snippet": "het aantal vondsten van de Jutter die aan de volgende voorwaarde voldoen: hij is ksom groter is dan 0"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -1443,7 +1440,7 @@
                 "snippet": "de som van het gewicht van alle vondsten van de Jutter die aan de volgende voorwaarde voldoen: hij is kgrens"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1586,7 +1583,7 @@
                 "snippet": "het aantal vondsten van de Jutter die aan de volgende voorwaarde voldoen: hij is kgrens"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1729,7 +1726,7 @@
                 "snippet": "het aantal gevulde waarden van het gewicht van alle vondsten van de Jutter die aan de volgende voorwaarde voldoen: hij is kgrens"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1906,7 +1903,7 @@
                 "snippet": "het aantal vondsten van de Jutter die aan de volgende voorwaarde voldoen: hij is kgrens groter is dan 0"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -2077,7 +2074,7 @@
                 "snippet": "de som van het gewicht van alle vondsten van de Jutter die aan de volgende voorwaarde voldoen: hij is kdiep"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -2249,7 +2246,7 @@
                 "snippet": "het aantal vondsten van de Jutter die aan de volgende voorwaarde voldoen: hij is kdiep"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -2421,7 +2418,7 @@
                 "snippet": "het aantal gevulde waarden van het gewicht van alle vondsten van de Jutter die aan de volgende voorwaarde voldoen: hij is kdiep"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -2627,7 +2624,7 @@
                 "snippet": "het aantal vondsten van de Jutter die aan de volgende voorwaarde voldoen: hij is kdiep groter is dan 0"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -2921,7 +2918,7 @@
                 "snippet": "het aantal vondsten van de Jutter die gekeurd zijn en vondsten van de Jutter die gemerkt zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

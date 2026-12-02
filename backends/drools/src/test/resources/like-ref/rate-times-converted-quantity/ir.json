@@ -210,7 +210,7 @@
                 "snippet": "zijn dagloon maal zijn werkduur"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -85,7 +85,7 @@ class BindingBeyondNineWitnessTest {
                 + "],\"type\":" + DATE + "}";
         String rule = "{\"node\":\"Rule\",\"name\":\"meldtermijn\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},"
                 + "\"target\":" + own("meldtermijn", "Jutter") + ",\"value\":" + value
-                + ",\"initialisation\":false,\"presentation\":\"calculation\"}]}";
+                + ",\"kind\":\"attribute\",\"presentation\":\"calculation\"}]}";
         String caseDocument = caseDocument(List.of(jutter("J", "Jutter", null), jutter("S", "Strandjutter", null),
                         jutter("T", "Strandjutter", null), jutter("X", "Strandjutter", null),
                         vondst("V1", "J", "wrakhout", null, 2), vondst("V2", "S", "lading", "2026-04-02", 3),
@@ -105,7 +105,7 @@ class BindingBeyondNineWitnessTest {
                 "Flesvondst", "Touwvondst", "Plankvondst");
         List<String> types = new ArrayList<>(), sources = new ArrayList<>();
         for (String t : kinds) {
-            types.add("{\"node\":\"ObjectType\",\"name\":\"" + t + "\",\"animate\":false,\"plural\":\"" + t + "en\","
+            types.add("{\"node\":\"ObjectType\",\"name\":\"" + t + "\",\"plural\":\"" + t + "en\","
                     + "\"attributes\":[" + attribute("vondstnummer", WHOLE) + "],\"characteristics\":[]}");
             sources.add("{\"node\":\"Source\",\"objectType\":\"" + t + "\",\"keys\":[\"vondstnummer\"]}");
         }
@@ -207,9 +207,9 @@ class BindingBeyondNineWitnessTest {
     private static String document(List<String> rules, String... groups) {
         String model = "{\"objectTypes\":[{\"node\":\"ObjectType\",\"name\":\"Jutter\",\"animate\":true,\"plural\":\"Jutters\","
                 + "\"attributes\":[" + attribute("vinddag", DATE) + "," + attribute("meldtermijn", DATE) + "],\"characteristics\":[]},"
-                + "{\"node\":\"ObjectType\",\"name\":\"Strandjutter\",\"supertype\":\"Jutter\",\"animate\":false,\"plural\":"
+                + "{\"node\":\"ObjectType\",\"name\":\"Strandjutter\",\"supertype\":\"Jutter\",\"plural\":"
                 + "\"Strandjutters\",\"attributes\":[" + attribute("vergunningseinde", DATE) + "],\"characteristics\":[]},"
-                + "{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"animate\":false,\"plural\":\"Vondsten\",\"attributes\":["
+                + "{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"plural\":\"Vondsten\",\"attributes\":["
                 + attribute("soort", "{\"node\":\"Text\"}") + "," + attribute("bergdag", DATE) + "," + attribute("gewicht", WHOLE)
                 + "],\"characteristics\":[]}],"
                 + "\"factTypes\":[{\"node\":\"FactType\",\"name\":\"JutterHeeftVondst\",\"reciprocal\":false,\"roles\":["

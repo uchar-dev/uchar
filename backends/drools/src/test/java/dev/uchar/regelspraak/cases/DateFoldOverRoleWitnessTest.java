@@ -257,7 +257,7 @@ class DateFoldOverRoleWitnessTest {
             + "],\"parameters\":[],\"domains\":[],\"unitSystems\":[],\"dimensions\":[],\"timelines\":[],\"dayKinds\":[]}";
 
     private static String objectType(String name, String plural, boolean animate, List<String> attributes, String characteristic) {
-        return "{\"node\":\"ObjectType\",\"name\":\"" + name + "\",\"animate\":" + animate + ",\"plural\":\"" + plural
+        return "{\"node\":\"ObjectType\",\"name\":\"" + name + "\"" + (animate ? ",\"animate\":true" : "") + ",\"plural\":\"" + plural
                 + "\",\"attributes\":[" + String.join(",", attributes) + "],\"characteristics\":[" + characteristic + "]}";
     }
 
@@ -358,9 +358,10 @@ class DateFoldOverRoleWitnessTest {
     /** One rule with one version: {@code presentation} a computing rule's tag, null for an initialisation, empty for a
      *  characteristic attribution. */
     private static String version(String name, String type, String target, String value, String condition, String presentation) {
+        String kind = presentation == null ? "initialisation" : presentation.isEmpty() ? "characteristic" : "attribute";
         return "{\"node\":\"Rule\",\"name\":\"" + name + "\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},\"target\":"
                 + own(target, type) + ",\"value\":" + value + (condition == null ? "" : ",\"condition\":" + condition)
-                + ",\"initialisation\":" + (presentation == null)
+                + ",\"kind\":\"" + kind + "\""
                 + (presentation == null || presentation.isEmpty() ? "" : ",\"presentation\":\"" + presentation + "\"") + "}]}";
     }
 

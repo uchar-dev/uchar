@@ -395,7 +395,6 @@ class EmptyAttributeInputWitnessTest {
         Map<String, Object> baseType = new LinkedHashMap<>();
         baseType.put("node", "ObjectType");
         baseType.put("name", "Attribuutproef");
-        baseType.put("animate", false);
         baseType.put("plural", "Attribuutproeven");
         baseType.put("attributes", attributes);
         baseType.put("characteristics", List.of());
@@ -404,7 +403,6 @@ class EmptyAttributeInputWitnessTest {
         subType.put("node", "ObjectType");
         subType.put("name", "Strandproef");
         subType.put("supertype", "Attribuutproef");
-        subType.put("animate", false);
         subType.put("plural", "Strandproeven");
         subType.put("attributes", List.of());
         subType.put("characteristics", List.of());
@@ -441,7 +439,6 @@ class EmptyAttributeInputWitnessTest {
                       {
                         "node": "ObjectType",
                         "name": "Vondst",
-                        "animate": false,
                         "plural": "Vondsten",
                         "attributes": [
                           {
@@ -508,7 +505,7 @@ class EmptyAttributeInputWitnessTest {
                               },
                               "source": { "snippet": "zijn vangst groter is dan 1" }
                             },
-                            "initialisation": true
+                            "kind": "initialisation"
                           }
                         ]
                       }

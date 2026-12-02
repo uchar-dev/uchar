@@ -423,7 +423,8 @@ public final class IrEmitter {
         // an extension field under the § Method's discipline — optional, never null, written WHOLE or not at
         // all, so a root type emits no key
         if (ot.supertype != null) w.key("supertype").value(ot.supertype.name);
-        w.key("animate").value(ot.animate);
+        // IR-SPEC ch. 2.2, ch. 10 (layer: presentation): written true or not at all
+        if (ot.animate) w.key("animate").value(true);
         if (ot.plural != null) w.key("plural").value(ot.plural);
         w.key("attributes").beginArray();
         for (var entry : ot.attributes.entrySet()) {
@@ -1522,15 +1523,14 @@ public final class IrEmitter {
         w.endObject();
     }
 
-    /** A rule version writes its kind as its structure: a version with a presentation tag is a gelijkstelling or a
-     *  berekening, an initialisation is initialisation true without a tag, and a version with neither writes a
-     *  characteristic — which member its target names is the declaration's (IR-SPEC ch. 3.1). The target is an
-     *  attribute reference or a cell over one, and a name that is both an attribute and a characteristic of the
-     *  subject type decides no member, so such a target is refused (WF-022). */
+    /** A rule version writes its core kind explicitly (`attribute`, `characteristic`, `initialisation`; IR-SPEC
+     *  ch. 3.1) and, on an `attribute` version, its optional surface presentation tag (`equation` or `calculation`,
+     *  layer: presentation, ch. 10). The target is an attribute reference or a cell over one, and a name that is both
+     *  an attribute and a characteristic of the subject type is refused (WF-022). */
     private void ruleVersion(ResolvedRule r) {
         if (r.kind() == null)
-            throw new IllegalStateException("IrEmitter: rule '" + r.name() + "' has no kind; the wire writes "
-                    + "a version as an initialisation or not, with or without a presentation");
+            throw new IllegalStateException("IrEmitter: rule '" + r.name() + "' has no kind; the wire requires "
+                    + "RuleVersion.kind");
         Expr.AttributeReference d = r.target() instanceof Expr.DimensionCellRead c ? c.attribute()
                 : r.target() instanceof Expr.AttributeReference a ? a : null;
         if (d == null)
@@ -1542,8 +1542,8 @@ public final class IrEmitter {
         if (d.objectType() != null && d.attribute() != null && isAttribute(d.objectType(), d.attribute())
                 && isCharacteristic(d.objectType(), d.attribute()))
             throw new IllegalStateException("IrEmitter: the target '" + d.attribute() + "' of rule '" + r.name()
-                    + "' names on '" + d.objectType().name + "' both an attribute and a characteristic; which member a "
-                    + "rule writes decides its kind, and this name decides nothing (WF-022)");
+                    + "' names on '" + d.objectType().name + "' both an attribute and a characteristic; a rule target "
+                    + "MUST resolve unambiguously to one member (WF-022)");
         // the target fixes the subject, so a navigation written on it has no carrier
         if (d.navigationRole() != null || (d.navigationPath() != null && !d.navigationPath().isEmpty()))
             throw new IllegalStateException("IrEmitter: the target of rule '" + r.name() + "' ('"
@@ -1553,7 +1553,7 @@ public final class IrEmitter {
         w.key("target"); expr(r.target());
         w.key("value"); expr(r.value());
         if (r.condition() != null) { w.key("condition"); condition(r.condition()); }
-        w.key("initialisation").value(r.kind() == ResolvedRule.Kind.INITIALISATIE);
+        w.key("kind").value(Spelling.ruleKind(r.kind()));
         if (r.kind() == ResolvedRule.Kind.GELIJKSTELLING || r.kind() == ResolvedRule.Kind.BEREKENING)
             w.key("presentation").value(Spelling.PRESENTATION.spelling(r.kind()));
         w.endObject();

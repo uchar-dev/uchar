@@ -213,9 +213,9 @@ class OpenableMembersWitnessTest {
                     "objectTypes": [
                       { "node": "ObjectType", "name": "Jutter", "animate": true, "plural": "Jutters",
                         "attributes": [], "characteristics": [] },
-                      { "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+                      { "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
                         "attributes": [], "characteristics": [] },
-                      { "node": "ObjectType", "name": "Melding", "animate": false, "plural": "Meldingen",
+                      { "node": "ObjectType", "name": "Melding", "plural": "Meldingen",
                         "attributes": [], "characteristics": [] }
                     ],
                     "factTypes": [

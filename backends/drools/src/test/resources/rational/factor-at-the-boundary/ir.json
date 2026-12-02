@@ -133,7 +133,7 @@
                 "snippet": "zijn begrensde opbrengst gedeeld door zijn volle opbrengst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -183,7 +183,7 @@
                 "snippet": "zijn strandinkomen maal zijn factor"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -260,7 +260,7 @@
                 "snippet": "zijn strandinkomen maal zijn factor groter is dan zijn vrijlatingsgrens"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

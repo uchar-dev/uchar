@@ -178,7 +178,7 @@ class WindowNestingWitnessTest {
     private Path withBrevet(Path ir) throws Exception {
         ObjectNode doc = (ObjectNode) JSON.readTree(Files.readString(ir));
         ObjectNode brevet = IrPath.objectType(doc, "Strandwacht").deepCopy();
-        brevet.put("name", "Brevet").put("animate", false).put("plural", "Brevetten");
+        brevet.put("name", "Brevet").put("plural", "Brevetten");
         brevet.set("attributes", JSON.readTree(
                 "[ { \"node\": \"Attribute\", \"name\": \"afgifte\", \"datatype\": " + DATE + " } ]"));
         brevet.set("characteristics", JSON.createArrayNode());

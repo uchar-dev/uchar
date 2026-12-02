@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -173,7 +172,7 @@
                 "snippet": "zijn taxatie groter is dan 1000"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -223,7 +222,7 @@
                 "snippet": "zijn gewicht gedeeld door zijn getuigen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -273,7 +272,7 @@
                 "snippet": "zijn vindloon gedeeld door zijn getuigen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -364,7 +363,7 @@
                 "snippet": "de vangst is zijn gewicht plus zijn schade"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -442,7 +441,7 @@
                 "snippet": "zijn gewicht gedeeld door 0 plus zijn schade"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

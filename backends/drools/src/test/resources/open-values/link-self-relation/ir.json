@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Vergunning",
-        "animate": false,
         "plural": "Vergunningen",
         "attributes": [
           {
@@ -110,7 +109,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -152,7 +151,7 @@
                 "snippet": "hij een volgende vergunning is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -193,7 +192,7 @@
                 "snippet": "hij geen volgende vergunning is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -234,7 +233,7 @@
                 "snippet": "hij een vorige vergunning is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -185,7 +184,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - zijn gewicht is groter dan 10 - zijn taxatie gedeeld door zijn getuigen is groter dan 3"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

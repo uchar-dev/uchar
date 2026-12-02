@@ -101,7 +101,7 @@ public class TestTermWitnessTest {
                "value":{"node":"Literal","value":{"boolean":true},"type":{"node":"Boolean"},"source":{"snippet":"waar"}},
                "condition":{"node":"Regelversie","regel":"controle saldo","inconsistent":true,
                 "source":{"snippet":"regelversie controle saldo is inconsistent"}},
-               "initialisation":false}]}],
+               "kind": "characteristic"}]}],
               "dayKindDefinitions":[],"objectCreations":[],"allocations":[],
               "consistencies":[{"node":"Consistency","name":"controle saldo","versions":[{"subject":"Rekeninghouder",
                 "assertion":{"node":"Comparison","op":"greaterOrEqual",

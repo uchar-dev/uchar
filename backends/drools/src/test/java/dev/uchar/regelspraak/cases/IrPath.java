@@ -123,10 +123,10 @@ public final class IrPath {
     public static String rule(String name, String category, String target, String value, String condition,
                                String validity) {
         String kindFields = switch (category) {
-            case "GELIJKSTELLING", "BEREKENING" -> "\"initialisation\":false,\"presentation\":\""
+            case "GELIJKSTELLING", "BEREKENING" -> "\"kind\":\"attribute\",\"presentation\":\""
                     + Spelling.PRESENTATION.spelling(ResolvedRule.Kind.valueOf(category)) + "\"";
-            case "INITIALISATIE" -> "\"initialisation\":true";
-            case "KENMERKTOEKENNING" -> "\"initialisation\":false";
+            case "INITIALISATIE" -> "\"kind\":\"initialisation\"";
+            case "KENMERKTOEKENNING" -> "\"kind\":\"characteristic\"";
             default -> throw new AssertionError("no rule kind: " + category);
         };
         return "{\"node\":\"Rule\",\"name\":\"" + name + "\",\"versions\":[{\"validity\":" + validity

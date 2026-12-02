@@ -385,7 +385,7 @@ RGS-108.table-row	een rij van beslistabel '{table}', lid
 RGS-109	{head}: een uitzonderingsblok is in het dialect niet toegestaan binnen de reikwijdte van een regelgroep, noch met een groepslid als basisregel — het staat direct na het laatste lid van regelgroep '{groupBefore}', waar de groep stil eindigt, zodat het blok en elke regel erna buiten de groep zouden vallen. Een regelgroep bestaat alleen om recursie te markeren (§9.10) en omvat alleen regels en beslistabellen; een defaults-blok (dialect §4) hoort er niet in. Plaats het blok{carrierPart} buiten elke regelgroep: vóór de eerste regelgroepkop van het document ('Regelgroep {firstGroup}'), of achter een definitie die de groep afsluit
 RGS-109.and-base	 en zijn basisregel
 RGS-109.and-carrier	 en zijn drager
-RGS-110	regeldoel '{written}': doel '{attribute}' noemt zowel een attribuut als een kenmerk van '{objectType}': welk lid een regel schrijft, bepaalt zijn soort, en deze naam bepaalt niets
+RGS-110	regeldoel '{written}': doel '{attribute}' noemt zowel een attribuut als een kenmerk van '{objectType}': een regeldoel moet eenduidig naar één lid verwijzen
 RGS-111	het doel navigeert via '{subjectSource}': een regel schrijft een attribuut van zijn eigen universele onderwerp; schrijf de regel op het objecttype dat het attribuut draagt ('De <attribuut> van een <Objecttype> …')
 RGS-112	het doel is een genavigeerde lezing: '{attribute}' is geen attribuut van {objectType} — de naam slokte de navigatie op. Een regel schrijft een attribuut van zijn eigen universele onderwerp; schrijf de regel op het objecttype dat het attribuut draagt ('De <attribuut> van een <Objecttype> …')
 RGS-113	'{attribute}' is geen gedeclareerd attribuut van {objectType}

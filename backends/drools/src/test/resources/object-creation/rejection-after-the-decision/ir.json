@@ -50,7 +50,6 @@
       {
         "node": "ObjectType",
         "name": "Penningbesluit",
-        "animate": false,
         "plural": "Penningbesluiten",
         "attributes": [
           {
@@ -81,7 +80,6 @@
       {
         "node": "ObjectType",
         "name": "Afwijzing",
-        "animate": false,
         "plural": "Afwijzingen",
         "attributes": [
           {
@@ -254,7 +252,7 @@
                 "snippet": "zijn aantal aangemelde vondsten groter of gelijk is aan de vondstdrempel"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -303,7 +301,7 @@
                 "snippet": "het aantal ontvangen afwijzingen van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -566,7 +566,7 @@ class RulePlanWitnessTest {
         for (String name : List.of("zwaar bergloon", "licht bergloon")) {
             ObjectNode r = initialisation.deepCopy();
             r.put("name", name);
-            ((ObjectNode) r.path("versions").get(0)).put("initialisation", false).put("presentation", "calculation");
+            ((ObjectNode) r.path("versions").get(0)).put("kind", "attribute").put("presentation", "calculation");
             rules.add(r);
         }
         return d;

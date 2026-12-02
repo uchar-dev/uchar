@@ -22,12 +22,12 @@
         "characteristics": [
           {
             "node": "Characteristic",
-            "name": "ışık",
+            "name": "\u0131\u015f\u0131k",
             "kind": "adjectival"
           },
           {
             "node": "Characteristic",
-            "name": "İç",
+            "name": "\u0130\u00e7",
             "kind": "adjectival"
           }
         ]
@@ -76,20 +76,20 @@
             },
             "condition": {
               "node": "CharacteristicCheck",
-              "characteristic": "ışık",
+              "characteristic": "\u0131\u015f\u0131k",
               "negated": false,
               "source": {
-                "snippet": "de Jutter ışık is"
+                "snippet": "de Jutter \u0131\u015f\u0131k is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
       },
       {
         "node": "Rule",
-        "name": "kenmerk İç van een jutter",
+        "name": "kenmerk \u0130\u00e7 van een jutter",
         "versions": [
           {
             "validity": {
@@ -97,10 +97,10 @@
             },
             "target": {
               "node": "AttributeReference",
-              "attribute": "İç",
+              "attribute": "\u0130\u00e7",
               "subjectType": "Jutter",
               "source": {
-                "snippet": "Een Jutter is İç"
+                "snippet": "Een Jutter is \u0130\u00e7"
               }
             },
             "value": {
@@ -117,13 +117,13 @@
             },
             "condition": {
               "node": "CharacteristicCheck",
-              "characteristic": "ışık",
+              "characteristic": "\u0131\u015f\u0131k",
               "negated": false,
               "source": {
-                "snippet": "hij ışık is"
+                "snippet": "hij \u0131\u015f\u0131k is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

@@ -250,7 +250,7 @@ class DateTimeLexemeWitnessTest {
     private static String model(String lexeme) {
         return """
                 { "format": "uchar-ir-v1",
-                  "model": { "objectTypes": [ { "node": "ObjectType", "name": "Vondst", "animate": false,
+                  "model": { "objectTypes": [ { "node": "ObjectType", "name": "Vondst",
                     "plural": "Vondsten",
                     "attributes": [ { "node": "Attribute", "name": "vondstmoment",
                                       "datatype": { "node": "Date", "precision": "millisecond" } } ],
@@ -267,7 +267,7 @@ class DateTimeLexemeWitnessTest {
                         "source": { "snippet": "zijn vondstmoment" } },
                       "right": { "node": "Literal", "value": { "dateTime": "%s" }, "type": { "node": "Date", "precision": "millisecond" }, "source": { "snippet": "31-01-2024 12:00:00" } },
                       "source": { "snippet": "zijn vondstmoment eerder is dan 31-01-2024 12:00:00" } },
-                      "initialisation": false } ] } ],
+                      "kind": "characteristic" } ] } ],
                   "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [],
                   "uniquenesses": [], "factCreations": [], "startPointDeterminations": [],
                   "ruleGroups": [] },

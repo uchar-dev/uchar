@@ -172,7 +172,7 @@ class ZeroDivisorConditionWitnessTest {
     private static final String MODEL = "{\"objectTypes\":[{\"node\":\"ObjectType\",\"name\":\"Jutter\",\"animate\":true,"
             + "\"plural\":\"Jutters\",\"attributes\":[" + attribute("verhouding", TWO_DECIMALS) + ","
             + attribute("aantal zware vondsten", WHOLE) + "],\"characteristics\":[" + characteristic("ijverig") + "]},"
-            + "{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"animate\":false,\"plural\":\"Vondsten\",\"attributes\":["
+            + "{\"node\":\"ObjectType\",\"name\":\"Vondst\",\"plural\":\"Vondsten\",\"attributes\":["
             + attribute("geschatte gewicht", TWO_DECIMALS) + "," + attribute("gewogen gewicht", TWO_DECIMALS) + ","
             + attribute("verhouding", TWO_DECIMALS) + "],\"characteristics\":[" + characteristic("zwaar") + "]}],"
             + "\"factTypes\":[{\"node\":\"FactType\",\"name\":\"JutterHeeftVondst\",\"reciprocal\":false,\"roles\":["
@@ -218,10 +218,11 @@ class ZeroDivisorConditionWitnessTest {
 
     private static String rule(String name, String type, String target, String targetSource, String value, String condition,
                                 String tail) {
+        String kind = tail.isEmpty() ? "characteristic" : "attribute";
         return "{\"node\":\"Rule\",\"name\":\"" + name + "\",\"versions\":[{\"validity\":{\"node\":\"Validity\"},\"target\":"
                 + "{\"node\":\"AttributeReference\",\"attribute\":\"" + target + "\",\"subjectType\":\"" + type + "\",\"source\":"
                 + "{\"snippet\":\"" + targetSource + "\"}},\"value\":" + value
-                + (condition == null ? "" : ",\"condition\":" + condition) + ",\"initialisation\":false" + tail + "}]}";
+                + (condition == null ? "" : ",\"condition\":" + condition) + ",\"kind\":\"" + kind + "\"" + tail + "}]}";
     }
 
     private static Path document(String rules) throws Exception {
