@@ -202,12 +202,15 @@ roles), parameters, domains, datatypes, units, dimensions, timelines, and
 day kinds. It contains no rules and no expressions; the rule and expression
 layers reference model-layer declarations by name.
 
-Layer marks: every node in this chapter is `layer: core`, with five
-presentation fields (`layer: presentation`, ch. 10) — the
+Layer marks: every node in this chapter is `layer: core`, with nine
+presentation fields (`layer: presentation`, ch. 10) — `ObjectType.animate`
+and `ObjectType.plural` (ch. 2.2), `Attribute.plural` (ch. 2.2), the
 `Characteristic.kind` tag (ch. 2.2), the percentage tag on a `Number`
-(ch. 2.4), the `Dimension.preposition` read-form tag (ch. 2.7), and the
+(ch. 2.4), `Dimension.plural` and `Dimension.preposition` (ch. 2.7), and the
 two side tables: the vocabularies with their designations (ch. 2.12) and
-the origin (ch. 2.13).
+the origin (ch. 2.13). `Role.plural` (ch. 2.6: case role keys, end-state
+and readings, WF-012) and `DayKind.plural` (ch. 2.9: duration-unit lookup,
+WF-017) are explicitly `layer: core`.
 
 A **document** is the root container (decision V3 (b); landed at M1,
 2026-09-23). Its structure:
@@ -471,8 +474,8 @@ An entity type: named, with attributes and characteristics.
 |---|---|---|
 | `name` | string | declared name |
 | `supertype` | string? | the single direct parent, by declared name; absent = a root type |
-| `animate` | boolean | v0 `bezield`; grammatical animacy, drives surface forms |
-| `plural` | string? | declared plural, if any |
+| `animate` | `true`? | v0 `bezield`; grammatical animacy (`layer: presentation`, ch. 10); written `true` or not at all — absent for inanimate types and for source languages without animacy; `false`, `null` and every other value are a load error at the field for every reader, the verifier included (as `complete: true` below) |
+| `plural` | string? | declared plural, if any (`layer: presentation`, ch. 10) |
 | `attributes` | list of Attribute | declaration order |
 | `characteristics` | list of Characteristic | declaration order |
 | `origin` | Origin? | extension field: the declaration a producer made this one from, and the form that made it (ch. 2.13); absent on a declaration the source declares |
@@ -663,7 +666,7 @@ default. The clause left the wire with the side-maps (ch. 4.6 (p), WF index).
 |---|---|---|
 | `name` | string | declared name |
 | `datatype` | Datatype | inline or resolved from a domain reference |
-| `plural` | string? | declared plural; absent = none declared |
+| `plural` | string? | declared plural; absent = none declared (`layer: presentation`, ch. 10) |
 | `dimensions` | list of dimension names | absent = scalar; when present non-empty (WF-004); order as declared, and that order is the order of a cell's labels (ch. 2.7) |
 | `timeline` | TimelineFacet? | absent = not time-dependent |
 | `complete` | `true`? | the input of the attribute is complete (below); written `true` or not at all |
@@ -675,7 +678,7 @@ default. The clause left the wire with the side-maps (ch. 4.6 (p), WF index).
 | Field | Type | Meaning |
 |---|---|---|
 | `name` | string | declared name |
-| `kind` | `adjectival` \| `possessive` \| `nominal` | presentation tag (below) |
+| `kind` | (`adjectival` \| `possessive` \| `nominal`)? | optional presentation tag (below; `layer: presentation`, ch. 10); absent where the source language does not distinguish grammatical forms |
 | `timeline` | TimelineFacet? | absent = not time-dependent |
 | `complete` | `true`? | the input of the characteristic is complete (below); written `true` or not at all |
 | `origin` | Origin? | extension field: the declaration a producer made this one from, and the form that made it (ch. 2.13); absent on a declaration the source declares |
@@ -684,12 +687,12 @@ default. The clause left the wire with the side-maps (ch. 4.6 (p), WF index).
 v0 values: `BIJVOEGLIJK` → `adjectival`, `BEZITTELIJK` → `possessive`,
 `ZELFSTANDIG` → `nominal`.
 
-`kind` (v0 `KenmerkSoort`; untagged defaults to `nominal`) is a
-**presentation tag**: all three kinds denote the
+`kind` (v0 `KenmerkSoort`; untagged defaulted to `nominal` in v0) is an
+optional **presentation tag**: all three kinds denote the
 same boolean membership; the tag only selects the predicate surface form
-(§3.5, §8.1.8). Layer: the tag is `layer: presentation`; the boolean
-membership is core. The schema requires the tag, so gate 13 tests it by
-exchanging its value, not by removing it (ch. 10).
+(§3.5, §8.1.8). Source languages without this grammatical distinction omit
+the field. Layer: the tag is `layer: presentation`; the boolean
+membership is core. Gate 13 tests it by stripping it (ch. 10).
 
 **complete** is the declaration's statement that the input of the member is
 complete, `layer: core`: it changes outcomes. In a document with
@@ -1943,11 +1946,11 @@ on every consumer.
 | Field | Type | Meaning |
 |---|---|---|
 | `name` | string | singular name |
-| `plural` | string? | plural name (used by aggregation-over-all forms) |
+| `plural` | string? | plural name (`layer: presentation`, ch. 10) |
 | `preposition` | string? | present = suffix read form (`<attr> <prep> <label>`); absent = prefix form (`<label> <attr>`) |
 | `labels` | list of string | ordered; the order is normative |
 
-v0 name: `Dimensie`. The `preposition` is `layer: presentation`
+v0 name: `Dimensie`. Both `plural` and `preposition` are `layer: presentation`
 (`CONSTRUCTS.md` row 28; ch. 10); the ordered label set is core — an
 aggregation over a label interval ranges over this order.
 
@@ -2672,11 +2675,11 @@ idempotence — is `RUNTIME-SEMANTICS.md` ch. 5. List order is preserved by
 serialization (WF-019) but carries no execution semantics: the evaluation
 model is order-independent, and nothing in this chapter introduces a
 priority. Layer marks: every node in this chapter is `layer: core`, with
-two presentation fields (`layer: presentation`, ch. 10) — the value of the
-`RuleVersion.presentation` tag, whose presence is core (ch. 3.1), and a
-RuleGroup whose `recursive` is false (ch. 3.9). Core with them: the rule
-kind a version's two fields spell (ch. 3.1), the membership of a creation
-form in a recursive group (ch. 3.9), and the cell forms — a
+three presentation items (`layer: presentation`, ch. 10) — the optional
+`RuleVersion.presentation` tag (ch. 3.1), `Rule.statuteAnnotations` (ch. 3.1)
+and a RuleGroup whose `recursive` is false (ch. 3.9). Core with them: the
+rule kind `RuleVersion.kind` in its three states (ch. 3.1), the membership of
+a creation form in a recursive group (ch. 3.9), and the cell forms — a
 `DimensionCellRead` as a version's `target` (ch. 3.1) and
 `MemberAssignment.labels` (ch. 3.3).
 
@@ -2737,8 +2740,8 @@ One node covers computing an attribute and attributing a characteristic
 | `target` | attribute reference, or a `DimensionCellRead` over one | the written member: an attribute, a characteristic, or one cell of a dimensioned attribute (ch. 2.7) — the cell spelled as a cell read is, its labels WF-040's |
 | `value` | expression | the computed value; for a characteristic target: the boolean constant true — v0 mirror, the emitter's only form (Phase 4 generalises this into the default model; the ch. 3.3 member assignment now generalises the characteristic value to a boolean-typed expression, WF-027 — the v1 relaxation the Catala frontend uses) |
 | `condition` | Condition? | absent = unconditional |
-| `initialisation` | boolean | write-only-if-empty (§9.6) — the defeasible default of `CONSTRUCTS.md` row 7; semantics in `RUNTIME-SEMANTICS.md` ch. 7 |
-| `presentation` | (`equation` \| `calculation`)? | its presence is core: the version computes an attribute (the rule kind, below). Its value is `layer: presentation` (ch. 10): which surface form (§13.4.4/.9) produced the version, with no difference in meaning. Written only on a computing version and never beside `initialisation` true. A producer whose source language does not tell the two apart SHOULD write `calculation`; the RegelSpraak frontend writes `equation` on three kinds of version that have no such surface form: the rows of a decision table, the rule of a fold with to-one steps after its set (origin `stepsAfterSet`, ch. 2.13) and the rule that writes the anchor of a start-point determination (ch. 3.8). v0 values: `GELIJKSTELLING` → `equation`, `BEREKENING` → `calculation` |
+| `kind` | `attribute` \| `characteristic` \| `initialisation` | required core rule kind (`layer: core`): `attribute` computes an attribute value; `characteristic` attributes a characteristic; `initialisation` writes an attribute only if empty (§9.6 — the defeasible default of `CONSTRUCTS.md` row 7; semantics in `RUNTIME-SEMANTICS.md` ch. 7) |
+| `presentation` | (`equation` \| `calculation`)? | optional presentation tag (`layer: presentation`, ch. 10): which surface form (§13.4.4/.9) produced an `attribute` version, with no difference in meaning. Admitted ONLY when `kind` is `attribute` (refused on `characteristic` and `initialisation` by the schema, by every executor at load and by WF-022). Producers whose source language does not tell the two apart omit the field; the RegelSpraak frontend writes `equation` or `calculation` (and `equation` on three kinds of version that have no such surface form: the rows of a decision table, the rule of a fold with to-one steps after its set — origin `stepsAfterSet`, ch. 2.13 — and the rule that writes the anchor of a start-point determination, ch. 3.8). v0 values: `GELIJKSTELLING` → `equation`, `BEREKENING` → `calculation` |
 
 v0 name: `ResolvedRegel` with `Soort` ∈ {GELIJKSTELLING, BEREKENING,
 INITIALISATIE, KENMERKTOEKENNING}. **Delta (tracked, `CONSTRUCTS.md`
@@ -2750,21 +2753,19 @@ creations, consistency, uniqueness alike) — not day-kind definitions, start
 points, or groups. *Migration (history):* the L4 migration grouped the v0
 entries of one list whose names were byte-equal after stripping the
 suffix, in the order of `i`; a single-version rule became one version.
-**Delta (row 2 / decision 4), landed at L4 (delta B20):** GELIJKSTELLING
-and BEREKENING collapse into the `presentation` tag (v0 distinguishes them
-only by which surface token was used); INITIALISATIE becomes the
-`initialisation` flag; KENMERKTOEKENNING becomes a version with neither,
-whose `target` names a characteristic — the "target-kind flag" of
-`CONSTRUCTS.md` row 2 is realised as the target's member kind: which
-member a version writes is its declaration's, and WF-022 crosses it
-against the version's own fields, needing no separate boolean; ch. 3.3's
-MemberAssignment keeps an explicit flag only because its member is a bare name.
-The wire writes no rule kind field: a reader reads the kind from the two
-fields alone, never from the model — a `presentation` tag is a computation,
-`initialisation` true an initialisation, and neither a characteristic
-attribution. That kind, in these three states, is core: every executor
-reads it, and WF-022 crosses it against the target. Only the value of the
-tag is presentation. (v0 marked the attribution with the tag, typed the target
+**Delta (row 2 / decision 4), landed at L4 (delta B20) and amended
+(2026-12-02, card `optional-presentation-wire`):** GELIJKSTELLING
+and BEREKENING both lower to `kind: "attribute"` with the optional
+presentation tag `presentation` (`equation` / `calculation`); INITIALISATIE
+becomes `kind: "initialisation"`; KENMERKTOEKENNING becomes
+`kind: "characteristic"`. Every executor reads the core field `kind` alone;
+`presentation` is pure `layer: presentation` and stripped in gate 13
+(ch. 10). *(History until 2026-12-02:)* L4 encoded the three states across
+`initialisation: boolean` and the presence of `presentation`, so the tag's
+presence was core and producers without the equation/calculation distinction
+still had to write `presentation: "calculation"`; replacing `initialisation`
+with `kind` separates the core rule kind from the optional surface tag.
+(v0 marked the attribution with the tag, typed the target
 boolean and fixed `value` to the literal true; the value is the typed
 literal `{"boolean": true}` since L4.)
 
@@ -2852,25 +2853,30 @@ literal `{"boolean": true}` since L4.)
   refuses the version. A cell target resolves
   through its `attribute`, the reference it holds, and names an attribute;
   that it names one label of each dimension is WF-040's, and that a
-  dimensioned attribute is written through a cell WF-125 (b)'s. **The member kind**
-  (since L4, delta B20): a version with a `presentation` tag or with
-  `initialisation` true writes an attribute, so its `target` MUST name an
-  attribute; a version with neither attributes a characteristic, so its
-  `target` MUST name a characteristic. A target name that is both an
+  dimensioned attribute is written through a cell WF-125 (b)'s. **The member kind
+  and `presentation`** (since L4, delta B20; updated 2026-12-02 for
+  `RuleVersion.kind`): a version of `kind` `attribute` or `initialisation`
+  writes an attribute, so its `target` MUST name an attribute; a version of
+  `kind` `characteristic` attributes a characteristic, so its `target` MUST
+  name a characteristic. `presentation` MUST NOT stand on a version of
+  `kind` `characteristic` or `initialisation` (`WF-022.presentation-not-attribute`,
+  also refused by the schema and by every executor at load in the rule's
+  sentence). A target name that is both an
   attribute and a characteristic of the subject type (its supertypes
-  included, under WF-001's identity) is ill-formed: which member a rule
-  writes decides its kind, and that name decides nothing. **Who refuses a
-  member-kind mismatch** (measured 2026-09-24): the verifier, and the Drools
+  included, under WF-001's identity) is ill-formed: a rule target MUST
+  resolve unambiguously to one member. **Who refuses a
+  member-kind mismatch**: the verifier, and the Drools
   loader, which reads the model, at load with the verifier's sentences; the
   shared OCaml loader of `ref` and the ASP backend does not consult the
   model and loads the document, as it does WF-009's duplicate abbreviation
-  (ch. 2.5). Below that loader both OCaml executors read the kind from the
-  version's fields and fail only where that reading breaks: a tag on a
+  (ch. 2.5), while refusing a misplaced `presentation` at load in the rule's
+  sentence. Below that loader both OCaml executors read `kind` from the
+  version and fail only where that reading breaks: `kind: "attribute"` on a
   characteristic target faults at evaluation as an unknown attribute
-  (`wf022-characteristic-target-with-presentation`), and a computed value without tag or
-  flag faults on the value clause above
-  (`wf022-attribute-target-without-presentation`). A version without tag or flag
-  that writes `{"boolean": true}` to a `Boolean` attribute is evaluated
+  (`wf022-characteristic-target-with-attribute-kind`), and a computed value
+  under `kind: "characteristic"` faults on the value clause above
+  (`wf022-attribute-target-with-characteristic-kind`). A `characteristic`
+  version that writes `{"boolean": true}` to a `Boolean` attribute is evaluated
   without any refusal as a characteristic attribution, and the attribute
   stays empty: measured on `jutterswet-borgvlag` with such a version on
   `Berging.geborgd`, both executors answer leeg where the case expects waar.
@@ -2997,9 +3003,8 @@ literal `{"boolean": true}` since L4.)
   refused it at case load only). **Delta (addition).**
 - **WF-079** A (type, attribute) target that carries no defaults MUST NOT
   be written by two **unconditional** computing versions of **different
-  forms** whose validities overlap. A computing version is one tagged
-  `presentation` `equation` or `calculation` (so its `initialisation` is
-  false, and WF-022 makes its target an attribute); unconditional means it
+  forms** whose validities overlap. A computing version is one of `kind`
+  `attribute` (so WF-022 makes its target an attribute); unconditional means it
   carries no `condition`; two versions belong to different forms when
   their forms' names differ under WF-020's comparison (a version of a
   nameless form, already WF-107's, pairs with every other version, those
@@ -3036,7 +3041,7 @@ literal `{"boolean": true}` since L4.)
   `RUNTIME-SEMANTICS.md` ch. 7.10 refuses in every executor. This is the chain-awareness ch. 6.1
   asks of the single-writer rules: whether two writers survive into one
   instance's effective stack. Characteristic
-  attributions (a version with neither tag nor flag) are exempt — many
+  attributions (`kind: "characteristic"`) are exempt — many
   grounds, one truth: the characteristic holds while one of them decides
   (`RUNTIME-SEMANTICS.md` ch. 5.3) — and a guarded case split (each writer carrying
   a `condition`) carries its own priority and stays outside the rule; only
@@ -3055,8 +3060,8 @@ literal `{"boolean": true}` since L4.)
   branches); WF-079 keeps refusing the unconditional pair ahead of
   evaluation. **The
   initialisation arm.** A (type, attribute) target that carries no defaults
-  MUST NOT be written by two **initialisation** versions (`initialisation`
-  true) of different forms whose validities overlap either — conditional or
+  MUST NOT be written by two **initialisation** versions (`kind: "initialisation"`)
+  of different forms whose validities overlap either — conditional or
   not, on one type or, outside the gate of `RUNTIME-SEMANTICS.md` ch. 7.10,
   on two types of one chain, reported at the lower type's version as above.
   A conditional pair has no case-split reading here: the initialisation's
@@ -3092,9 +3097,9 @@ literal `{"boolean": true}` since L4.)
   one.
 
 The corpus case `corpus/golden/jutterswet-penningdrempel/` instantiates
-this node: one rule with one version that carries neither a `presentation`
-tag nor `initialisation` true (a characteristic attribution), a
-characteristic target, the always-validity, a comparison condition.
+this node: one rule with one version of `kind: "characteristic"` (a
+characteristic attribution), a characteristic target, the always-validity,
+a comparison condition.
 
 ### 3.2 Allocation
 
@@ -10382,19 +10387,22 @@ the changed copy and must give the outcome of the untouched document.
 
 - **Strip**: the field is optional in the schema, so a copy without it is a
   document; the test removes it.
-- **Exchange**: the schema requires the field, or its presence is core, so
-  a copy without it is no document or another document; the test replaces
-  its value by another value the schema admits.
+- **Exchange**: the schema requires the field, so a copy without it is no
+  document; the test replaces its value by another value the schema admits.
 
 | Field | Chapter | Schema | Test |
 |---|---|---|---|
 | `diagnostics` | ch. 2 | required, may be empty | exchange: every entry keeps its place, its `message` gets a prefix and its `line` grows by one; the old message stays inside the new one, so every `Unresolved` it accounted for stays accounted for (WF-113 (b)) |
-| `Characteristic.kind` (`adjectival`, `possessive`, `nominal`) | ch. 2.2 | required | exchange: each value replaced by the next of the three, the last by the first |
+| `ObjectType.animate` | ch. 2.2 | optional, one value (`true`) | strip |
+| `ObjectType.plural` | ch. 2.2 | optional | strip |
+| `Attribute.plural` | ch. 2.2 | optional | strip |
+| `Characteristic.kind` (`adjectival`, `possessive`, `nominal`) | ch. 2.2 | optional | strip |
 | the percentage tag `presentation: "percentage"` on a `Number` | ch. 2.4 | optional, one value | strip |
+| `Dimension.plural` | ch. 2.7 | optional | strip |
 | `Dimension.preposition` | ch. 2.7 | optional | strip |
 | the vocabularies: `vocabularies`, `designations`, `valueDesignations` | ch. 2.12 | optional | strip, and exchange: the designations rotated within each scope of WF-118 and the vocabularies exchanged |
 | `origin` | ch. 2.13 | optional; `form` and `from` required inside it | strip the whole record |
-| the value of `RuleVersion.presentation` (`equation`, `calculation`) | ch. 3.1 | optional; its presence is core (the rule kind) | exchange: `equation` and `calculation` swapped |
+| `RuleVersion.presentation` (`equation`, `calculation`) | ch. 3.1 | optional (on `kind: "attribute"` only) | strip |
 | `Rule.statuteAnnotations` | ch. 3.1 | optional | strip |
 | a `RuleGroup` with `recursive` false | ch. 3.9 | the list `rules.ruleGroups` required, may be empty | strip the node from the list |
 | the source reference `source` | ch. 4 | optional on every node that carries it, required on an `Unresolved` (ch. 4.4) | strip; on an `Unresolved` exchange: the snippet loses its last character, which stays inside every diagnostic that accounted for the marker (WF-113 (b)) |
@@ -10407,7 +10415,9 @@ sentence that quotes the snippet of a node gives the same outcome when only
 that quotation follows the copy.
 
 What is core beside these fields, named because the source language spells
-it: the rule kind in its three states (ch. 3.1), the membership of a
+it: `Role.plural` (ch. 2.6: case role keys, end-state and readings, WF-012),
+`DayKind.plural` (ch. 2.9: duration-unit lookup, WF-017), `RuleVersion.kind`
+in its three states (ch. 3.1), the membership of a
 creation form in a recursive rule group (ch. 3.9), the cell forms of ch. 3
 and ch. 4 (ch. 2.7), the date builtins (ch. 4.3), the `dayKind` and
 `exactDigits` predicates (ch. 4.5), `dividedByAbs` (ch. 4.2), `filledCount` (ch. 4.3) and the
@@ -10454,8 +10464,8 @@ reports; a key the verifier composes at run time is not counted.
 | WF-019 | serialization preserves declaration order | `scripts/check-ir-schema.sh` (byte-identical round-trip) | `jutterswet-vondsttelling` (multi-element ordered lists round-trip) | OPEN (no data-shaped counterexample exists: the canonical re-emit is a serializer property, so a reordering fault lives in a consumer, never in admissible data — recorded) |
 | WF-020 | form names unique across all NAMED forms (ci) — the ch. 3 versioned rule forms and the ch. 6.1 defaults groups, one namespace. *Widened 2026-09-12* to the defaults groups: the sentence already said "across all rule forms" and only the list the check read was short, so this is an existing number reaching a form it always described, not a new rule. Deliberately NOT split off under its own number — one property, one number, or one collision would cite WF-020 between two rules and something else between a rule and a group. The widening also narrowed a false second report: the bare-versus-versioned arm needed a versioned member to mix with, since without one the entries are an exact duplicate the first arm already names. **Since L4** (delta B19) a form writes its name once, so the rule compares FORMS, and the bare-versus-versioned arm left with the v0 suffix: two forms of one name are a duplicate whatever number of versions each carries | gate 3 (over the forms; until L4 via the v0 " #i" strip-and-group reading) | `jutterswet-vondstnummer`; and every defaults golden, whose group names differ from every rule name — measured 2026-09-12 over the four zones (golden 184, red 26, negative 386, parity 30): 626 documents, 1107 named forms of which 69 are defaults groups, and not one collision outside this rule's own witnesses | `wf020-crossform-collision` (between two ch. 3 forms) + `wf020-defaults-group-collides-with-line` (a group against a rule) + `wf020-defaults-group-duplicate` (two groups) — the three fall independently: a check reading only the ch. 3 list refuses the first and passes the other two, and one that adds the groups to only the cross arm or only the within arm passes one of those two |
 | WF-021 | a named form's version validity windows do not overlap — a test performed on the RAW bound strings, which is calendar-correct only because WF-101 (ch. 4.1) demands the lexeme that makes lexicographic order calendar order | gate 3 | `anchor/jutterswet-jutheffing` (two dated versions of one rule name, and the replaying runtime witness: per-window absolute values through both executors, gates 5–6) | `wf021-version-overlap` + `wf021-creation-versions-overlap` (the `objectCreations` list, since 2026-09-25) |
-| WF-022 | rule target resolves; characteristic value is the constant true (`{"boolean": true}`); **since L4** (delta B20) the member kind: a version with a `presentation` or with `initialisation` true writes an attribute, one with neither attributes a characteristic, and the target MUST name that kind of member; a target name that is both an attribute and a characteristic of the subject type decides no kind and is ill-formed; a version without a `target` is a load error (schema and verifier loader), not this rule's | gate 3 | `corpus/golden/jutterswet-penningdrempel/` + `anchor/jutterswet-toelagegronden` (declares `Jutter.toelage` as an attribute and a characteristic, with no rule writing it: the golden of the name arm) | `wf022-target-unresolvable` (the target clause) + `wf022-characteristic-false` (the value clause: a flat attribution with `onwaar`, which forced through splits the executors — ref absent, the ASP backend a translation fault, the Drools exec branch present, the DRL-text branch absent) + `wf022-characteristic-target-with-presentation` and `wf022-attribute-target-without-presentation` (the member kind, one direction each) + `wf022-target-attribute-and-characteristic` (the name that decides no kind) + **OPEN** arms without a negative case: `WF-022.target-not-attribute`, `WF-022.undeclared-object-type` |
-| WF-023 | assignment typing (family, units, sign, keuzetype domain, precision gate) at every attribute write position: a rule target (a computing version or an initialisation — a `presentation` tag or `initialisation` true; a characteristic attribution, neither, is WF-022's), an object-creation attribute member, a defaults consequence (recursing into exception groups) | gate 3 (the shallow slice between the target's DECLARED datatype — until L2 its serialized type where the target has no declared attribute datatype: an unresolvable target, which WF-022 forbids, or a CHARACTERISTIC target, which WF-022 admits and whose value it already pins to the boolean constant true; since L2 the target carries no `type` of its own, B13 — and the value's static type (since L2 a reference's type is its declaration's): family (numeric kinds as one), unit compatibility with literal adoption, contradictory sign restrictions, and the keuzetype clause (same variant, same domain name, ci, through a `ListType` element; one-sided only within a family, where the family message would not already name the defect). The domain clause is **keuzetype-scoped** (ch. 2.4's family) and stays so: the struct-domain clause over these same three write positions is **WF-090**, its own rule (maintainer decision 2026-09-03), sharing this function's machinery under its own number. Until L2 the unknown sentinel deferred — WF-034 refused it at all three positions anyway; since L2 it is no datatype (B16). The precision gate crosses the bound of RUNTIME-SEMANTICS ch. 2.3 against the target's decimals at the three positions and at an allocation's share, per segment on a rule target with a timeline, the pro-rata write deferred) | `jutterswet-vondsttelling` (numeric assignments) + `jutterswet-keurstaat` (the enum assignment) + `jutterswet-penninguitgifte` (anchor: object-creation members) + every prioritizedDefaults golden — and a measured zero over-rejection across every golden and red document and, read-only, the parity zone | `wf023-text-into-numeric` + `wf023-literal-sign-against-target` (the sign clause: a literal typed `negative` written into a `nonNegative` target, one report since 2026-09-25) + `wf023-write-enum-domain` + `wf023-write-sum-domain` + `wf023-write-ghost-domain` (a ghost domain at a write) + `wf023-schrijf-doeltype-leugen` (target type and value type shared the lie: the cross is against the DECLARED datatype) — removed with reason at L2 (translation = `wf023-write-enum-domain`: the target lost its own `type`, B13) + `wf023-write-list-domain` + `wf023-write-list-none-domain-target` + `wf023-write-list-none-domain-value` (the two one-sided arms within the list family) + `wf023-object-creation-domain` + `wf023-object-creation-kind` + `wf023-defaults-domain` + `wf023-defaults-kind` (positions 2 and 3, domain and family) + `wf023-defaults-exception-group-domain` (the recursion into exception groups, which the two root-consequence cases do not pin) + `wf023-initialisation-domain` (the third rule kind at position 1, which the `equation`/`calculation` cases do not pin) + since L2 the translations of five removed reference-type witnesses that fall on this rule: `wf023-unitless-read-in-kg-target` and `wf023-kg-read-in-unitless-target` (the unit clause, both one-sided directions), `wf023-list-read-in-sum-type-target`, `wf023-number-read-in-text-target` and `wf023-enumeration-read-in-number-target` (the family clause) + the precision gate: `wf023-precision-quotient-by-attribute`, `-quotient-by-three`, `-quotient-by-four`, `-percentage-attribute`, `-percentage-literal`, `-maximum`, `-unit-factor`, `-time-proportional-part`, `-product`, `-sum`, `-unbounded-read`, `-power`, `-creation-member`, `-allocation-share`, and `wf023-initialisatie-past-niet`, `wf023-afwijking-past-niet` (each with `-omgekeerd`), `wf023-cel-schrijfgrens`, `wf023-halvering-past-niet`, `wf023-kopie-past-niet`, `wf023-vast-bergloon-past-niet`, `wf023-closed-nonexact-division`, `wf023-closed-runtime-nonexact-division`, `wf023-decimal-nonterminating`, `wf023-precision-timeline-target`, `wf023-precision-calendar-total` + **OPEN** arms without a negative case: `WF-023.share-precision-unbounded` |
+| WF-022 | rule target resolves; characteristic value is the constant true (`{"boolean": true}`); **since L4** (delta B20, amended 2026-12-02 for `RuleVersion.kind`) the member kind and `presentation`: a version of `kind` `attribute` or `initialisation` writes an attribute, one of `kind` `characteristic` attributes a characteristic, and the target MUST name that kind of member; `presentation` MUST NOT stand on `characteristic` or `initialisation` (also refused by the schema and by every executor at load); a target name that is both an attribute and a characteristic of the subject type is ill-formed; a version without a `target` is a load error (schema and verifier loader), not this rule's | gate 3 | `corpus/golden/jutterswet-penningdrempel/` + `anchor/jutterswet-toelagegronden` (declares `Jutter.toelage` as an attribute and a characteristic, with no rule writing it: the golden of the name arm) | `wf022-target-unresolvable` (the target clause) + `wf022-characteristic-false` (the value clause: a flat attribution with `onwaar`, which forced through splits the executors — ref absent, the ASP backend a translation fault, the Drools exec branch present, the DRL-text branch absent) + `wf022-characteristic-target-with-attribute-kind` and `wf022-attribute-target-with-characteristic-kind` (the member kind, one direction each) + `wf022-presentation-on-characteristic` and `wf022-presentation-on-initialisation` (the `presentation`-outside-`attribute` arm) + `wf022-target-attribute-and-characteristic` (the name that decides no kind) + **OPEN** arms without a negative case: `WF-022.target-not-attribute`, `WF-022.undeclared-object-type` |
+| WF-023 | assignment typing (family, units, sign, keuzetype domain, precision gate) at every attribute write position: a rule target (`kind` `attribute` or `initialisation`; `kind` `characteristic` is WF-022's), an object-creation attribute member, a defaults consequence (recursing into exception groups) | gate 3 (the shallow slice between the target's DECLARED datatype — until L2 its serialized type where the target has no declared attribute datatype: an unresolvable target, which WF-022 forbids, or a CHARACTERISTIC target, which WF-022 admits and whose value it already pins to the boolean constant true; since L2 the target carries no `type` of its own, B13 — and the value's static type (since L2 a reference's type is its declaration's): family (numeric kinds as one), unit compatibility with literal adoption, contradictory sign restrictions, and the keuzetype clause (same variant, same domain name, ci, through a `ListType` element; one-sided only within a family, where the family message would not already name the defect). The domain clause is **keuzetype-scoped** (ch. 2.4's family) and stays so: the struct-domain clause over these same three write positions is **WF-090**, its own rule (maintainer decision 2026-09-03), sharing this function's machinery under its own number. Until L2 the unknown sentinel deferred — WF-034 refused it at all three positions anyway; since L2 it is no datatype (B16). The precision gate crosses the bound of RUNTIME-SEMANTICS ch. 2.3 against the target's decimals at the three positions and at an allocation's share, per segment on a rule target with a timeline, the pro-rata write deferred) | `jutterswet-vondsttelling` (numeric assignments) + `jutterswet-keurstaat` (the enum assignment) + `jutterswet-penninguitgifte` (anchor: object-creation members) + every prioritizedDefaults golden — and a measured zero over-rejection across every golden and red document and, read-only, the parity zone | `wf023-text-into-numeric` + `wf023-literal-sign-against-target` (the sign clause: a literal typed `negative` written into a `nonNegative` target, one report since 2026-09-25) + `wf023-write-enum-domain` + `wf023-write-sum-domain` + `wf023-write-ghost-domain` (a ghost domain at a write) + `wf023-schrijf-doeltype-leugen` (target type and value type shared the lie: the cross is against the DECLARED datatype) — removed with reason at L2 (translation = `wf023-write-enum-domain`: the target lost its own `type`, B13) + `wf023-write-list-domain` + `wf023-write-list-none-domain-target` + `wf023-write-list-none-domain-value` (the two one-sided arms within the list family) + `wf023-object-creation-domain` + `wf023-object-creation-kind` + `wf023-defaults-domain` + `wf023-defaults-kind` (positions 2 and 3, domain and family) + `wf023-defaults-exception-group-domain` (the recursion into exception groups, which the two root-consequence cases do not pin) + `wf023-initialisation-domain` (the third rule kind at position 1, which the `equation`/`calculation` cases do not pin) + since L2 the translations of five removed reference-type witnesses that fall on this rule: `wf023-unitless-read-in-kg-target` and `wf023-kg-read-in-unitless-target` (the unit clause, both one-sided directions), `wf023-list-read-in-sum-type-target`, `wf023-number-read-in-text-target` and `wf023-enumeration-read-in-number-target` (the family clause) + the precision gate: `wf023-precision-quotient-by-attribute`, `-quotient-by-three`, `-quotient-by-four`, `-percentage-attribute`, `-percentage-literal`, `-maximum`, `-unit-factor`, `-time-proportional-part`, `-product`, `-sum`, `-unbounded-read`, `-power`, `-creation-member`, `-allocation-share`, and `wf023-initialisatie-past-niet`, `wf023-afwijking-past-niet` (each with `-omgekeerd`), `wf023-cel-schrijfgrens`, `wf023-halvering-past-niet`, `wf023-kopie-past-niet`, `wf023-vast-bergloon-past-niet`, `wf023-closed-nonexact-division`, `wf023-closed-runtime-nonexact-division`, `wf023-decimal-nonterminating`, `wf023-precision-timeline-target`, `wf023-precision-calendar-total` + **OPEN** arms without a negative case: `WF-023.share-precision-unbounded` |
 | WF-024 | *Retired at L4 (2026-09-24), history:* allocation method is one of the three real methods (no COMPLEX) — since L4 the closed method enum of the schema and of every loader states it, so `COMPLEX` is a load error and no document is left for a rule to refuse | — (a load error since L4) | `jutterswet-berging` | `wf024-complex`, removed with reason at L4 (`corpus/negative/README.md`, L4) |
 | WF-025 | allocation fields valid per method; ordering key orderable; share typing; amount, rest and maximum in the unit of the share | gate 3 (field validity and orderability; the unit clause; share typing is WF-023) | `jutterswet-berging` | `wf025-max-without-ratio` + `wf025-allocation-maximum-kg` + `wf025-allocation-amount-percentage` (the unit clause) + **OPEN** arms without a negative case: `WF-025.equal-shares-ratio`, `WF-025.key-not-orderable`, `WF-025.ordering-on-unordered`, `WF-025.proportional-without-ratio` |
 | WF-026 | at most one allocation per written target; through a type chain read per concrete type — an allocation over a type and one over its ancestor both write the lower type's instances and pair as two on one type do, with no gate (an allocation is never folded, `RUNTIME-SEMANTICS.md` ch. 7.10), reported at the lower type's version | gate 3 | `jutterswet-berging` + `jutterswet-hoofdberging`, `jutterswet-bergingsdeling` and `jutterswet-bergersdeling` (one allocation over the subtype `Hoofdberger` writes the inherited `bergingsaandeel`: one writer on the chain, so the chain clause forms no pair there) | `wf026-two-allocations-one-target` + `wf026-chain-two-allocations` |

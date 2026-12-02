@@ -236,14 +236,14 @@ witness — an embedded double-quote on both the value and literal sides).
 
 ### S3. Rules and write targets
 
-Each version of a `Rule` translates by kind, which the wire does not
-write: a version with a `presentation` tag computes, one with
-`initialisation: true` initialises, and one with neither attributes the
-characteristic its `target` names. **Characteristic attribution**
+Each version of a `Rule` translates by its core `kind` field:
+`attribute` computes, `initialisation` initialises, and `characteristic`
+attributes the characteristic its `target` names (the optional
+`presentation` tag on `attribute` versions is ignored). **Characteristic attribution**
 (value `{"boolean": true}`): `has(S,k) :- is_a(S,ot),
 ⟨condition atoms⟩.` — negation-as-failure gives the absent case for
 free, and WF-045/046 stratification makes the negated reads sound.
-**Computation/equation** (`calculation`/`equation`) to a scalar
+**Computation** (`kind: "attribute"`) to a scalar
 attribute target:
 
 ```
