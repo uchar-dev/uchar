@@ -1533,12 +1533,12 @@ let translate_scope (enums : enum_ctx) (structs : struct_ctx) (functions : (stri
       attribute_timeline_count = [];
       attribute_timeline_names = [];
       characteristics = List.map (fun k -> Some k) characteristics;
-      characteristic_kinds = List.map (fun k -> (k, Some I.Adjectival)) characteristics;
+      characteristic_kinds = [];
       characteristic_granularity = [];
       characteristic_timeline_count = [];
       attribute_complete = [];
       characteristic_complete = [];
-      animate = true;
+      animate = false;
       plural = None }
   in
   (* scope-variable reads resolve to attribute/characteristic reads; inside a
@@ -1706,7 +1706,7 @@ let translate_scope (enums : enum_ctx) (structs : struct_ctx) (functions : (stri
   let add_rule r = rule_defs := r :: !rule_defs in
   let add_defaults_group g = defaults_groups := g :: !defaults_groups in
   let computation vname dt value ~cond : I.resolved_rule =
-    { rr_name = Some ("berekening " ^ rule_label vname); rr_presentation = Some Calculation;
+    { rr_name = Some ("berekening " ^ rule_label vname); rr_kind = Rule_attribute; rr_presentation = None;
       objective = Some (attr_ref vname dt);
       value_node = Some (value_expr value); rr_condition = cond; rr_validity = Some valid;
       rr_source_annotations = None;
@@ -1715,7 +1715,8 @@ let translate_scope (enums : enum_ctx) (structs : struct_ctx) (functions : (stri
       rr_pointer = "" }
   in
   let characteristic_attribution vname ~precondition : I.resolved_rule =
-    { rr_name = Some ("kenmerktoekenning " ^ rule_label vname); rr_presentation = Some Characteristic_attribution;
+    { rr_name = Some ("kenmerktoekenning " ^ rule_label vname); rr_kind = Rule_characteristic;
+      rr_presentation = None;
       objective = Some (attr_ref vname Boolean);
       value_node = Some (literal (Lv_boolean true) Boolean ~source_name:(Some "waar"));
       rr_condition = precondition; rr_validity = Some valid; rr_source_annotations = None;

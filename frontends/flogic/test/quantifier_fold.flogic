@@ -9,18 +9,18 @@
 // carry no filter.
 
 Boot[|lengte => numeriek(onbepaald, geheel)|].
-Boot[|zeewaardig => kenmerk(bijvoeglijk)|].
+Boot[|zeewaardig => kenmerk|].
 
 Reddingsstation[|bootstal      => numeriek(onbepaald, geheel)|].
-Reddingsstation[|bemand        => kenmerk(bijvoeglijk)|].
-Reddingsstation[|slagvaardig   => kenmerk(bijvoeglijk)|].
-Reddingsstation[|kansloos      => kenmerk(bijvoeglijk)|].
-Reddingsstation[|sterk         => kenmerk(bijvoeglijk)|].
-Reddingsstation[|karig         => kenmerk(bijvoeglijk)|].
-Reddingsstation[|solitair      => kenmerk(bijvoeglijk)|].
-Reddingsstation[|beproefd      => kenmerk(bijvoeglijk)|].
-Reddingsstation[|dubbelgekeurd => kenmerk(bijvoeglijk)|].
-Reddingsstation[|paraat        => kenmerk(bijvoeglijk)|].
+Reddingsstation[|bemand        => kenmerk|].
+Reddingsstation[|slagvaardig   => kenmerk|].
+Reddingsstation[|kansloos      => kenmerk|].
+Reddingsstation[|sterk         => kenmerk|].
+Reddingsstation[|karig         => kenmerk|].
+Reddingsstation[|solitair      => kenmerk|].
+Reddingsstation[|beproefd      => kenmerk|].
+Reddingsstation[|dubbelgekeurd => kenmerk|].
+Reddingsstation[|paraat        => kenmerk|].
 
 stationsindeling : feittype.
 stationsindeling[|station {1..1} => Reddingsstation|].

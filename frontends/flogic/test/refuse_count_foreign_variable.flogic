@@ -3,8 +3,8 @@
 // so a condition of the station has no reading there.
 
 Boot[|lengte => numeriek(onbepaald, geheel)|].
-Reddingsstation[|bemand => kenmerk(bijvoeglijk)|].
-Reddingsstation[|sterk  => kenmerk(bijvoeglijk)|].
+Reddingsstation[|bemand => kenmerk|].
+Reddingsstation[|sterk  => kenmerk|].
 
 stationsindeling : feittype.
 stationsindeling[|station {1..1} => Reddingsstation|].

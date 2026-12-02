@@ -3,7 +3,7 @@
 // = and the matrix-free twin, and "a count other than 2" is none of them.
 
 Boot[|lengte => numeriek(onbepaald, geheel)|].
-Reddingsstation[|sterk => kenmerk(bijvoeglijk)|].
+Reddingsstation[|sterk => kenmerk|].
 
 stationsindeling : feittype.
 stationsindeling[|station {1..1} => Reddingsstation|].

@@ -3,7 +3,7 @@
 // no population to range over.
 
 Boot[|lengte => numeriek(onbepaald, geheel)|].
-Reddingsstation[|sterk => kenmerk(bijvoeglijk)|].
+Reddingsstation[|sterk => kenmerk|].
 
 stationsindeling : feittype.
 stationsindeling[|station {1..1} => Reddingsstation|].

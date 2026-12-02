@@ -302,7 +302,15 @@ let () =
        [ "SumType"; "Construct" ]);
       ("enum.catala_en",
        [ "\"node\": \"SumType\""; "\"node\": \"Construct\"" ],
-       [ "Enumeration" ]) ]
+       [ "Enumeration" ]);
+      (* Optional presentation fields (IR-SPEC ch. 10): Catala has no
+         grammatical animacy, no adjectival/possessive/nominal characteristic
+         kind and no equation/calculation rule presentation, so the plugin
+         omits all three and writes only the core RuleVersion.kind. *)
+      ("trial.catala_en",
+       [ "\"kind\": \"attribute\""; "\"kind\": \"characteristic\"" ],
+       [ "\"animate\""; "\"presentation\""; "\"initialisation\"";
+         "\"adjectival\""; "\"possessive\""; "\"nominal\"" ]) ]
   in
   List.iter
     (fun (src, present, absent) ->
@@ -524,7 +532,7 @@ let () =
       {|{ "node": "Rule", "name": "r", "versions": [ {
   "validity": { "node": "Validity" },
   "target": { "node": "AttributeReference", "attribute": "a", "subjectType": "T", "source": { "snippet": "de a" } },
-  "value": %s,%s "initialisation": false, "presentation": "calculation" } ] }|}
+  "value": %s,%s "kind": "attribute", "presentation": "calculation" } ] }|}
       value_node
       (match precondition with None -> "" | Some c -> Printf.sprintf {| "condition": %s,|} c)
   in
@@ -640,8 +648,10 @@ let () =
           ("toeslag", Some num0); ("tarief", Some num0) ];
       attribute_plural = []; attribute_dimensions = []; attribute_granularity = [];
       attribute_timeline_count = []; attribute_timeline_names = [];
-      characteristics = [ Some "spoedeisend"; Some "voorrang"; Some "hoofdzaak" ];
-      characteristic_kinds = [ ("spoedeisend", Some A.Adjectival); ("voorrang", Some A.Possessive) ];
+      characteristics = [ Some "spoedeisend"; Some "voorrang"; Some "hoofdzaak"; Some "ongemerkt" ];
+      characteristic_kinds =
+        [ ("spoedeisend", Some A.Adjectival); ("voorrang", Some A.Possessive);
+          ("hoofdzaak", Some A.Nominal) ];
       characteristic_granularity = []; characteristic_timeline_count = [];
       attribute_complete = []; characteristic_complete = [];
       animate = false; plural = Some "Zaken" }
@@ -652,9 +662,10 @@ let () =
   let lit v t : A.expr =
     Literal { variant = v; typ = Some t; source_name = Some "proef" }
   in
-  let rule_def ident variety objective value_node cond : A.resolved_rule =
-    { rr_name = Some ident; rr_presentation = Some variety; objective = Some (aref objective); value_node = Some value_node;
-      rr_condition = cond; rr_validity = None; rr_source_annotations = None; rr_pointer = "" }
+  let rule_def ?presentation ident kind objective value_node cond : A.resolved_rule =
+    { rr_name = Some ident; rr_kind = kind; rr_presentation = presentation; objective = Some (aref objective);
+      value_node = Some value_node; rr_condition = cond; rr_validity = None; rr_source_annotations = None;
+      rr_pointer = "" }
   in
   let greater a n : A.condition_expr =
     Comparison
@@ -693,21 +704,23 @@ let () =
     { infer_from_empty = true; object_types = [ ("Zaak", case_data) ]; domain_specs = []; parameters = []; unit_systems = [];
       fact_types = [ ("Zaakkoppeling", link) ]; dimensions = []; timelines = []; day_kinds = [];
       resolved_rules =
-        [ rule_def "peildatum van een zaak" Equation "peildatum"
+        [ rule_def ~presentation:Equation "peildatum van een zaak" Rule_attribute "peildatum"
             (Context_value
                { ident = Some Ir_v0.Spelling.evaluation_date; typ = Some A.Date_in_days;
                  source_name = Some "de rekendatum" })
             None;
-          rule_def "dagdatum van een zaak" Calculation "dagdatum"
+          rule_def ~presentation:Calculation "dagdatum van een zaak" Rule_attribute "dagdatum"
             (Bound_day { typ = Some A.Date_in_days; source_name = Some "de dag" }) None;
-          rule_def "bedrag van een zaak" Initialisation "bedrag" (lit (Lv_number "5") num0) None;
-          rule_def "omschrijving van een zaak" Calculation "omschrijving" (lit (Lv_text "proef") A.Text_type)
+          rule_def "bedrag van een zaak" Rule_initialisation "bedrag" (lit (Lv_number "5") num0) None;
+          rule_def "omschrijving van een zaak" Rule_attribute "omschrijving" (lit (Lv_text "proef") A.Text_type)
             (Some (greater "bedrag" "0"));
-          rule_def "moment van een zaak" Equation "moment"
+          rule_def ~presentation:Equation "moment van een zaak" Rule_attribute "moment"
             (lit (Lv_date_time "2026-03-15T12:00:00") A.Date_time_type) None;
-          { (rule_def "toeslag van een zaak" Calculation "toeslag" (lit (Lv_number "3") num0)
-               (Some spoedeisend))
-            with rr_validity = Some year_2026 } ];
+          { (rule_def ~presentation:Calculation "toeslag van een zaak" Rule_attribute "toeslag"
+               (lit (Lv_number "3") num0) (Some spoedeisend))
+            with rr_validity = Some year_2026 };
+          rule_def "ongemerkte zaak" Rule_characteristic "ongemerkt"
+            (lit (Lv_boolean true) A.Boolean) (Some (greater "bedrag" "0")) ];
       resolved_day_kind_definitions = []; object_creations = []; allocations = []; consistencies = [];
       uniquenesses = []; uniqueness_unions = []; fact_creations = []; resolved_start_point_determinations = [];
       rule_groups = []; diagnostics = []; prioritized_defaults = [ tariff ]; function_defs = [];
@@ -724,10 +737,33 @@ let () =
   (match Ir_v0.Loader.document (Yojson.Safe.from_string text) with
    | back ->
        check "emit-trial : loads for an executor" true "";
+       let zaak = List.assoc "Zaak" back.object_types in
+       check "emit-trial : reads animate = false back and omits animate on the wire"
+         (not zaak.animate && not (contains ~needle:{|"animate"|} text)) text;
+       check "emit-trial : reads tagged characteristic kinds back and leaves untagged absent"
+         (zaak.characteristic_kinds = case_data.characteristic_kinds) text;
        let toeslag =
          List.find (fun (r : A.resolved_rule) -> r.rr_name = Some "toeslag van een zaak")
            back.resolved_rules
        in
+       let omschrijving =
+         List.find (fun (r : A.resolved_rule) -> r.rr_name = Some "omschrijving van een zaak")
+           back.resolved_rules
+       in
+       let bedrag =
+         List.find (fun (r : A.resolved_rule) -> r.rr_name = Some "bedrag van een zaak")
+           back.resolved_rules
+       in
+       let ongemerkt =
+         List.find (fun (r : A.resolved_rule) -> r.rr_name = Some "ongemerkte zaak")
+           back.resolved_rules
+       in
+       check "emit-trial : reads rule kinds and optional presentation back"
+         (toeslag.rr_kind = A.Rule_attribute && toeslag.rr_presentation = Some A.Calculation
+          && omschrijving.rr_kind = A.Rule_attribute && omschrijving.rr_presentation = None
+          && bedrag.rr_kind = A.Rule_initialisation && bedrag.rr_presentation = None
+          && ongemerkt.rr_kind = A.Rule_characteristic && ongemerkt.rr_presentation = None)
+         text;
        check "emit-trial : reads the host back" (toeslag.rr_condition = Some spoedeisend) text;
        check "emit-trial : reads both validity bounds back" (toeslag.rr_validity = Some year_2026) text;
        check "emit-trial : reads the role plural back"
@@ -741,7 +777,9 @@ let () =
   List.iter
     (fun needle -> check ("emit-trial : writes " ^ needle) (contains ~needle text) text)
     [ {|"node": "ContextValue"|}; {|"name": "evaluationDate"|}; {|"node": "BoundDay"|};
-      {|"text": "proef"|}; {|"dateTime": "2026-03-15T12:00:00"|}; {|"presentation": "equation"|};
+      {|"text": "proef"|}; {|"dateTime": "2026-03-15T12:00:00"|};
+      {|"kind": "attribute"|}; {|"kind": "initialisation"|}; {|"kind": "characteristic"|};
+      {|"presentation": "equation"|}; {|"presentation": "calculation"|};
       {|"initialisation": true|}; {|"condition": {|}; {|"host": "Zaak"|};
       {|"from": "2026-01-01"|}; {|"to": "2027-01-01"|}; {|"plural": "deelzaken"|};
       {|"kind": "adjectival"|}; {|"kind": "possessive"|}; {|"kind": "nominal"|} ];

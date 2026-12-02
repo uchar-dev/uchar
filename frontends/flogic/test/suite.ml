@@ -119,6 +119,48 @@ let () =
        ("got " ^ show got)
    end);
 
+  (* Optional presentation fields (IR-SPEC ch. 10): bare `kenmerk` omits
+     Characteristic.kind, animate is omitted, and RuleVersion writes `kind`
+     without `presentation`. An explicit `kenmerk(soort)` still parses and
+     carries its presentation tag onto the wire. *)
+  (Printf.printf "[wire] optional presentation fields\n%!";
+   let out = Filename.temp_file "flogic-wire" ".ir.json" in
+   let code, o = run [ frontend; "quantifier_fold.flogic"; out ] in
+   check "quantifier_fold.flogic : emit (wire)" (code = 0) o;
+   if code = 0 then begin
+     let ic = open_in_bin out in
+     let ir = read_all ic in
+     close_in ic;
+     List.iter
+       (fun needle ->
+         check ("quantifier_fold.flogic : wire carries " ^ needle) (contains ~needle ir)
+           "absent from the emitted IR")
+       [ {|"kind": "attribute"|}; {|"kind": "characteristic"|} ];
+     List.iter
+       (fun needle ->
+         check ("quantifier_fold.flogic : wire free of " ^ needle) (not (contains ~needle ir))
+           "present in the emitted IR")
+       [ {|"animate"|}; {|"presentation"|}; {|"initialisation"|};
+         {|"adjectival"|}; {|"possessive"|}; {|"nominal"|} ]
+   end;
+   let tagged_src =
+     "Sein[|gehesen => kenmerk(bijvoeglijk)|].\n\
+      Sein[|verlicht => kenmerk|].\n\
+      Sein[|hoogte => numeriek(onbepaald, geheel)|].\n\
+      @!{'gehesen sein'}\n\
+      ?S : gehesen :- ?S : Sein, ?S.hoogte > 5.\n"
+   in
+   let doc, default_names = Flogic_frontend_lib.Lower.of_string tagged_src in
+   let tagged_ir = Flogic_frontend_lib.Emit.to_string ~default_names doc in
+   let back = Ir_v0.Loader.document (Yojson.Safe.from_string tagged_ir) in
+   let sein_ot = List.assoc "Sein" back.object_types in
+   check "explicit kenmerk(bijvoeglijk) emits kind; bare kenmerk omits kind"
+     (sein_ot.characteristic_kinds = [ ("gehesen", Some Ir_v0.Ast.Adjectival) ]
+      && contains ~needle:{|"kind": "adjectival"|} tagged_ir
+      && not (contains ~needle:{|"animate"|} tagged_ir)
+      && not (contains ~needle:{|"presentation"|} tagged_ir))
+     tagged_ir);
+
   (* One fixture per refusal on the F-logic list of the subtyping design
      (§9.3), plus the slice edges this frontend adds. *)
   let refusals =
@@ -221,7 +263,7 @@ let () =
       {|{ "node": "Rule", "name": "r", "versions": [ {
   "validity": { "node": "Validity" },
   "target": { "node": "AttributeReference", "attribute": "a", "subjectType": "T", "source": { "snippet": "de a" } },
-  "value": %s,%s "initialisation": false, "presentation": "calculation" } ] }|}
+  "value": %s,%s "kind": "attribute", "presentation": "calculation" } ] }|}
       value_node
       (match precondition with None -> "" | Some c -> Printf.sprintf {| "condition": %s,|} c)
   in
@@ -293,7 +335,7 @@ let () =
       attribute_plural = []; attribute_dimensions = []; attribute_granularity = [];
       attribute_timeline_count = []; attribute_timeline_names = [];
       characteristics = [ Some "gehesen"; Some "zichtbaar" ];
-      characteristic_kinds = [ ("gehesen", Some A.Adjectival); ("zichtbaar", Some A.Adjectival) ];
+      characteristic_kinds = [ ("gehesen", Some A.Adjectival) ];
       characteristic_granularity = []; characteristic_timeline_count = []; attribute_complete = [];
       characteristic_complete = []; animate = false; plural = None }
   in
@@ -330,16 +372,17 @@ let () =
             default_source = None } ];
       pd_unordered = false; pd_source = None; pd_desugared = false; pd_validity = Some { valid_from = None; valid_to = None } }
   in
-  let rule_def ident variety objective value_node cond validity_window : A.resolved_rule =
-    { rr_name = Some ident; rr_presentation = Some variety; objective = Some (aref objective); value_node = Some value_node;
-      rr_condition = cond; rr_validity = validity_window; rr_source_annotations = None; rr_pointer = "" }
+  let rule_def ?presentation ident kind objective value_node cond validity_window : A.resolved_rule =
+    { rr_name = Some ident; rr_kind = kind; rr_presentation = presentation; objective = Some (aref objective);
+      value_node = Some value_node; rr_condition = cond; rr_validity = validity_window;
+      rr_source_annotations = None; rr_pointer = "" }
   in
   let trial : A.document =
     { infer_from_empty = true; object_types = [ ("Sein", sein) ]; domain_specs = []; parameters = []; unit_systems = [];
       fact_types = [ ("seinpaar", sein_pair) ]; dimensions = []; timelines = []; day_kinds = [];
       resolved_rules =
-        [ rule_def "hoogte van een sein" Equation "hoogte" (number "12") None None;
-          rule_def "breedte van een sein" Calculation "breedte" (number "3") (Some gehesen) (Some seizoen) ];
+        [ rule_def ~presentation:Equation "hoogte van een sein" Rule_attribute "hoogte" (number "12") None None;
+          rule_def "breedte van een sein" Rule_attribute "breedte" (number "3") (Some gehesen) (Some seizoen) ];
       resolved_day_kind_definitions = []; object_creations = []; allocations = []; consistencies = [];
       uniquenesses = []; uniqueness_unions = []; fact_creations = []; resolved_start_point_determinations = [];
       rule_groups = []; diagnostics = []; prioritized_defaults = [ visible ]; function_defs = [];
@@ -356,10 +399,24 @@ let () =
   (match Ir_v0.Loader.document (Yojson.Safe.from_string text) with
    | back ->
        check "emit-trial : loads for an executor" true "";
+       let sein_back = List.assoc "Sein" back.object_types in
+       check "emit-trial : omits animate and untagged characteristic kind"
+         (not sein_back.animate
+          && sein_back.characteristic_kinds = [ ("gehesen", Some A.Adjectival) ]
+          && not (contains ~needle:{|"animate"|} text))
+         text;
+       let hoogte =
+         List.find (fun (r : A.resolved_rule) -> r.rr_name = Some "hoogte van een sein")
+           back.resolved_rules
+       in
        let breedte =
          List.find (fun (r : A.resolved_rule) -> r.rr_name = Some "breedte van een sein")
            back.resolved_rules
        in
+       check "emit-trial : reads rule kind and optional presentation back"
+         (hoogte.rr_kind = A.Rule_attribute && hoogte.rr_presentation = Some A.Equation
+          && breedte.rr_kind = A.Rule_attribute && breedte.rr_presentation = None)
+         text;
        check "emit-trial : reads the host back" (breedte.rr_condition = Some gehesen) text;
        check "emit-trial : reads both validity bounds back" (breedte.rr_validity = Some seizoen) text;
        check "emit-trial : reads the role plural back"
@@ -376,6 +433,6 @@ let () =
     (fun needle -> check ("emit-trial : writes " ^ needle) (contains ~needle text) text)
     [ {|"host": "Sein"|}; {|"from": "2026-04-01"|}; {|"to": "2026-10-01"|};
       {|"plural": "bijseinen"|}; {|"characteristic": "zichtbaar"|}; {|"decision": true|};
-      {|"node": "Text"|}; {|"precision": "day"|}; {|"presentation": "equation"|} ];
+      {|"node": "Text"|}; {|"precision": "day"|}; {|"kind": "attribute"|}; {|"presentation": "equation"|} ];
   Printf.printf "\n%d checks, %d failures\n%!" !ntests !failures;
   if !failures > 0 then exit 1

@@ -37,9 +37,10 @@ let refuse_rule ?line ~rule fmt =
 type card = { c_min : int; c_max : int option (* None = the Flora-2 star *) }
 
 (* A signature's right-hand side. [Ty_term] is a compound term
-   ([numeriek(niet_negatief, 2)], [kenmerk(bijvoeglijk)]); [Ty_prim] a
-   Flora-2 primitive type ([\integer]); [Ty_name] a bare atom, which in a
-   fact type names the role's filler object type. *)
+   ([numeriek(niet_negatief, 2)], optional [kenmerk(bijvoeglijk)]);
+   [Ty_prim] a Flora-2 primitive type ([\integer]); [Ty_name] a bare atom,
+   which is either [kenmerk] (an untagged characteristic) or, in a fact
+   type, the role's filler object type. *)
 type ty =
   | Ty_term of string * string list
   | Ty_prim of string

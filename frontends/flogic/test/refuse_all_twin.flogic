@@ -3,8 +3,8 @@
 // the two do not state "every member satisfies the matrix" at all.
 
 Boot[|lengte => numeriek(onbepaald, geheel)|].
-Boot[|zeewaardig => kenmerk(bijvoeglijk)|].
-Reddingsstation[|slagvaardig => kenmerk(bijvoeglijk)|].
+Boot[|zeewaardig => kenmerk|].
+Reddingsstation[|slagvaardig => kenmerk|].
 
 stationsindeling : feittype.
 stationsindeling[|station {1..1} => Reddingsstation|].

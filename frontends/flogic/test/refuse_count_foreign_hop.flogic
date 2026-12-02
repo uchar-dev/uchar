@@ -4,7 +4,7 @@
 // would carry a sourceRole whose provenance quotes it.
 
 Boot[|lengte => numeriek(onbepaald, geheel)|].
-Reddingsstation[|sterk => kenmerk(bijvoeglijk)|].
+Reddingsstation[|sterk => kenmerk|].
 
 stationsindeling : feittype.
 stationsindeling[|station {1..1} => Reddingsstation|].

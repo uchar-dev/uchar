@@ -6,7 +6,8 @@
      class is the refusal WF-106 exercises for real: F-logic can write two
      parents where the wire cannot represent them.
    - [c[|attr => numeriek(sign, scale)|]] is an attribute declaration,
-     [c[|attr => kenmerk(soort)|]] a characteristic. The BARS matter: the
+     [c[|attr => kenmerk|]] (or optionally [c[|attr => kenmerk(soort)|]])
+     a characteristic. The BARS matter: the
      unbarred frame is the class object's own, and uchar has no
      class-level attribute value for a type object, so it refuses.
    - [c[|attr -> v|]] is the inheritable class-level default and lowers to
@@ -37,7 +38,7 @@ type otdecl = {
   o_name : string;
   mutable o_super : (string * int) option;
   mutable o_attrs : (string * A.datatype * int) list; (* source order *)
-  mutable o_characteristics : (string * A.characteristic_kind_type * int) list;
+  mutable o_characteristics : (string * A.characteristic_kind_type option * int) list;
   mutable o_bases : (string * expr * string * int) list;
       (* the barred class-level defaults: attribute, value, declared id, line *)
 }
@@ -78,7 +79,7 @@ let characteristic_kind_of ~line = function
 let num ?(sign_char = A.Unspecified) ~whole_part ~decimal_places () =
   A.Number { whole_part; decimal_places; sign_char = Some sign_char; measure_unit = None }
 
-type slot = Attribute of A.datatype | Characteristic of A.characteristic_kind_type | Filler of string
+type slot = Attribute of A.datatype | Characteristic of A.characteristic_kind_type option | Filler of string
 
 let slot_of_ty ~line (t : ty) : slot =
   match t with
@@ -91,7 +92,8 @@ let slot_of_ty ~line (t : ty) : slot =
         | _ ->
             refuse ~line
               "the scale %s: numeriek(...) takes 'geheel' or a decimal count" scale)
-  | Ty_term ("kenmerk", [ variety ]) -> Characteristic (characteristic_kind_of ~line variety)
+  | Ty_name "kenmerk" -> Characteristic None
+  | Ty_term ("kenmerk", [ variety ]) -> Characteristic (Some (characteristic_kind_of ~line variety))
   | Ty_term (f, args) ->
       refuse ~line "the type term %s/%d" f (List.length args)
   | Ty_prim "\\integer" -> Attribute (num ~whole_part:true ~decimal_places:0 ())
@@ -877,7 +879,7 @@ let document (stmts : stmt list) : A.document * string option list list =
           | [] -> ());
           resolved :=
             !resolved
-            @ [ { A.rr_name = d.d_name; rr_presentation = Some A.Characteristic_attribution;
+            @ [ { A.rr_name = d.d_name; rr_kind = A.Rule_characteristic; rr_presentation = None;
                   objective =
                     Some
                       (objective m ~subject ~attr ~characteristic:true ~source_name:d.d_target_source ~line:d.d_line);
@@ -903,7 +905,7 @@ let document (stmts : stmt list) : A.document * string option list list =
           (* the bare rule: the standing norm of ch. 7.8, not a default *)
           resolved :=
             !resolved
-            @ [ { A.rr_name = b.d_name; rr_presentation = Some A.Calculation;
+            @ [ { A.rr_name = b.d_name; rr_kind = A.Rule_attribute; rr_presentation = None;
                   objective =
                     Some
                       (objective m ~subject ~attr ~characteristic:false ~source_name:b.d_target_source ~line:b.d_line);
@@ -942,7 +944,8 @@ let document (stmts : stmt list) : A.document * string option list list =
             attribute_plural = []; attribute_dimensions = []; attribute_granularity = [];
             attribute_timeline_count = []; attribute_timeline_names = [];
             characteristics = List.map (fun (n, _, _) -> Some n) o.o_characteristics;
-            characteristic_kinds = List.map (fun (n, s, _) -> (n, Some s)) o.o_characteristics;
+            characteristic_kinds =
+              List.filter_map (fun (n, s, _) -> Option.map (fun k -> (n, Some k)) s) o.o_characteristics;
             characteristic_granularity = []; characteristic_timeline_count = [];
             attribute_complete = []; characteristic_complete = [];
             (* F-logic declares no grammatical number and no animacy: the

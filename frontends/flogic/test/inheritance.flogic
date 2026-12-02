@@ -9,7 +9,7 @@
 //   Pinguin, gewond     -> 99   (the inherited exception outranks the subtype base)
 
 Vogel[|hoogte => numeriek(niet_negatief, geheel)|].
-Vogel[|gewond => kenmerk(bijvoeglijk)|].
+Vogel[|gewond => kenmerk|].
 @!{'hoogte van een vogel'}
 Vogel[|hoogte -> 10|].
 

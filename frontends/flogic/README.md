@@ -98,7 +98,7 @@ spelling, not to accept two.
 | `C::D.` | `C`'s single direct supertype is `D` |
 | `X : feittype.` | `X` is a fact type, not an object type |
 | `C[\|a => numeriek(sign, scale)\|].` | an attribute declaration on `C` |
-| `C[\|a => kenmerk(soort)\|].` | a characteristic declaration on `C` |
+| `C[\|a => kenmerk\|].` (or `kenmerk(soort)`) | a characteristic declaration on `C` (`soort` is optional presentation metadata) |
 | `C[\|a => \integer \| \boolean \| \string \| \date\|].` | the four exactly-mappable primitives |
 | `F[\|r {lo..hi} => C\|].` | a role of the fact type `F`, filled by `C` |
 | `@!{'name'} C[\|a -> 5\|].` | the inheritable class-level default: a defaults **base** on `C.a` |
@@ -121,9 +121,10 @@ group every definition's id is the `name` of its `Default`, and the group
 takes the base's id, or the first exception's where the target has no base.
 
 `sign` is `onbepaald`, `niet_negatief`, `negatief` or `positief`; `scale`
-is `whole_part` or a decimal count. `variety` is `bijvoeglijk`, `bezittelijk` or
-`zelfstandig`. A cardinality whose upper bound is `*`, or greater than 1,
-makes the role to-many.
+is `geheel` or a decimal count. A bare `kenmerk` omits `Characteristic.kind`
+on the wire; where an author writes `kenmerk(soort)`, `soort` is
+`bijvoeglijk`, `bezittelijk` or `zelfstandig`. A cardinality whose upper
+bound is `*`, or greater than 1, makes the role to-many.
 
 Value expressions: decimal literals, path reads `?X.a`, infix `+ - * /`,
 and the two aggregates over one role hop —
@@ -231,12 +232,15 @@ writes `supertype`.
 
 ## What Flora-2 has no word for, and what this frontend does about it
 
-- **Grammatical number and animacy.** RegelSpraak declares a plural for
-  every object type and role and marks animate types; F-logic declares
-  neither. The emitted `plural` is therefore absent and `animate` is
-  `false` — not invented. A to-many role is named by the label its author
-  wrote, which reads as a plural because a `{0..*}` role denotes a set;
-  that label is the one a case document keys on.
+- **Grammatical number, animacy, characteristic kind and rule presentation.**
+  RegelSpraak declares a plural for every object type and role, marks animate
+  types, classifies characteristics (`adjectival`/`possessive`/`nominal`) and
+  tags attribute rules (`equation`/`calculation`); F-logic declares none of
+  them. On the wire all four presentation fields are therefore omitted — not
+  invented — and bare `kenmerk` writes no `kind` (`kenmerk(soort)` remains
+  accepted if an author wants to record one). A to-many role is named by the
+  label its author wrote, which reads as a plural because a `{0..*}` role
+  denotes a set; that label is the one a case document keys on.
 - **An empty aggregate.** Flora-2 answers `0` for `sum{…}` and `count{…}`
   over an empty set (measured on 2.2 beta). The `sum` fold's `emptyFallback`
   says exactly that in uchar's vocabulary, written at the summed attribute's

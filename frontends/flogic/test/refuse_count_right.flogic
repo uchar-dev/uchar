@@ -2,7 +2,7 @@
 // mirroring the operator, and the slice reads one spelling per form.
 
 Boot[|lengte => numeriek(onbepaald, geheel)|].
-Reddingsstation[|sterk => kenmerk(bijvoeglijk)|].
+Reddingsstation[|sterk => kenmerk|].
 
 stationsindeling : feittype.
 stationsindeling[|station {1..1} => Reddingsstation|].
