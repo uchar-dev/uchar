@@ -620,15 +620,15 @@ class EmptyRoleInputWitnessTest {
                                     "type", Map.of("node", "Boolean")),
                             "condition", Map.of("node", "RoleMembership", "factType", r.factType(),
                                     "role", r.nearRole(), "negated", false),
-                            "initialisation", false))));
+                            "kind", "characteristic"))));
         }
 
         List<Map<String, Object>> objectTypes = new ArrayList<>();
         objectTypes.add(Map.of(
-                "node", "ObjectType", "name", "Rolproef", "animate", false, "plural", "Rolproeven",
+                "node", "ObjectType", "name", "Rolproef", "plural", "Rolproeven",
                 "attributes", List.of(), "characteristics", characteristics));
         objectTypes.add(Map.of(
-                "node", "ObjectType", "name", "Strandrolproef", "supertype", "Rolproef", "animate", false,
+                "node", "ObjectType", "name", "Strandrolproef", "supertype", "Rolproef",
                 "plural", "Strandrolproeven", "attributes", List.of(), "characteristics", List.of()));
         objectTypes.add(Map.of(
                 "node", "ObjectType", "name", "Jutter", "animate", true, "plural", "Jutters",
@@ -636,10 +636,10 @@ class EmptyRoleInputWitnessTest {
 
         if (withExtraShapes) {
             objectTypes.add(Map.of(
-                    "node", "ObjectType", "name", "Vreemd", "animate", false, "plural", "Vreemden",
+                    "node", "ObjectType", "name", "Vreemd", "plural", "Vreemden",
                     "attributes", List.of(), "characteristics", List.of()));
             objectTypes.add(Map.of(
-                    "node", "ObjectType", "name", "Derde", "animate", false, "plural", "Derden",
+                    "node", "ObjectType", "name", "Derde", "plural", "Derden",
                     "attributes", List.of(), "characteristics", List.of()));
             // 0 opposite hits on Rolproef
             factTypes.add(Map.of("node", "FactType", "name", "vreemdvinding", "reciprocal", false,

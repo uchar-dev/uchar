@@ -3313,7 +3313,7 @@ let host_doc ?(extra_type = "") ?(kustvak_own = simple) ?(sein_own = simple) ?ho
   "model": {
     "objectTypes": [
       %s
-      { "node": "ObjectType", "name": "Kustvak", %s"animate": false, "plural": "Kustvakken",
+      { "node": "ObjectType", "name": "Kustvak", %s"plural": "Kustvakken",
         "attributes": [
           { "node": "Attribute", "name": "vakseinaantal",
             "datatype": { "node": "Number", "whole": true, "decimals": 0,
@@ -3323,7 +3323,7 @@ let host_doc ?(extra_type = "") ?(kustvak_own = simple) ?(sein_own = simple) ?ho
         "attributes": [],
         "characteristics": [
           { "node": "Characteristic", "name": "gehesen", "kind": "adjectival" } ] },
-      { "node": "ObjectType", "name": "Sein", %s"animate": false, "plural": "Seinen",
+      { "node": "ObjectType", "name": "Sein", %s"plural": "Seinen",
         "attributes": [], "characteristics": [ %s ] }
     ],
     "factTypes": [

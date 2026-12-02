@@ -10,7 +10,7 @@
         "attributes": [
           {
             "node": "Attribute",
-            "name": "\u0130\u015f",
+            "name": "İş",
             "datatype": {
               "node": "Number",
               "whole": false,
@@ -63,10 +63,10 @@
               "op": "plus",
               "left": {
                 "node": "AttributeReference",
-                "attribute": "\u0130\u015f",
+                "attribute": "İş",
                 "subjectType": "Jutter",
                 "source": {
-                  "snippet": "het \u0130\u015f van de Jutter"
+                  "snippet": "het İş van de Jutter"
                 }
               },
               "right": {
@@ -91,7 +91,7 @@
                 "sign": "nonNegative"
               },
               "source": {
-                "snippet": "het \u0130\u015f van de Jutter plus 1,00"
+                "snippet": "het İş van de Jutter plus 1,00"
               }
             },
             "kind": "attribute",

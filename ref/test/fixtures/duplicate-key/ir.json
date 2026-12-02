@@ -33,6 +33,7 @@
             "datatype": {
               "node": "Number",
               "whole": true,
+              "decimals": 0,
               "decimals": 2,
               "sign": "unspecified"
             }

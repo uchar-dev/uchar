@@ -1356,7 +1356,7 @@ class IrEmitterTest {
         assertTrue(c.contains("\"value\":{\"node\":\"Literal\",\"value\":{\"boolean\":true},\"type\":{\"node\":\"Boolean\"},"),
                 () -> "de kenmerktoekenning schrijft de booleaanse waarde waar:\n" + c);
         assertTrue(c.contains("\"kind\":\"characteristic\"}]}"), () -> "de kenmerktoekenning draagt geen tag:\n" + c);
-        assertFalse(c.contains("\"soort\"") || c.contains("\"initialisation\"")
+        assertFalse(c.contains("\"soort\"") || c.contains("\"initialisation\":")
                         || c.contains("KENMERKTOEKENNING") || c.contains("INITIALISATIE"),
                 () -> "geen v0-soort of verouderd initialisation-veld:\n" + c);
     }

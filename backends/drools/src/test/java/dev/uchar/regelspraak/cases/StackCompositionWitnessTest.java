@@ -232,7 +232,8 @@ class StackCompositionWitnessTest {
         TmsTranspiler i = build("jutterswet-wrakinitialisatie").execModelTranspiler();
         assertEquals(chains(chain(entry(P + "0/defaults/0"), entry(P + "0/defaults/1"), entry("/rules/rules/0/versions/0"))),
                 composition(i, "defaults A:Wrakvondst.bergloon"));
-        assertTrue(document("jutterswet-wrakinitialisatie").at("/rules/rules/0/versions/0/initialisation").asBoolean());
+        assertEquals("initialisation",
+                document("jutterswet-wrakinitialisatie").at("/rules/rules/0/versions/0/kind").asText());
     }
 
     @Test void a_refused_stack_has_no_composition_and_a_name_of_no_stack_no_entry() throws Exception {

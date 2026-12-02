@@ -22,12 +22,12 @@
         "characteristics": [
           {
             "node": "Characteristic",
-            "name": "\u0131\u015f\u0131k",
+            "name": "ışık",
             "kind": "adjectival"
           },
           {
             "node": "Characteristic",
-            "name": "\u0130\u00e7",
+            "name": "İç",
             "kind": "adjectival"
           }
         ]
@@ -76,10 +76,10 @@
             },
             "condition": {
               "node": "CharacteristicCheck",
-              "characteristic": "\u0131\u015f\u0131k",
+              "characteristic": "ışık",
               "negated": false,
               "source": {
-                "snippet": "de Jutter \u0131\u015f\u0131k is"
+                "snippet": "de Jutter ışık is"
               }
             },
             "kind": "attribute",
@@ -89,7 +89,7 @@
       },
       {
         "node": "Rule",
-        "name": "kenmerk \u0130\u00e7 van een jutter",
+        "name": "kenmerk İç van een jutter",
         "versions": [
           {
             "validity": {
@@ -97,10 +97,10 @@
             },
             "target": {
               "node": "AttributeReference",
-              "attribute": "\u0130\u00e7",
+              "attribute": "İç",
               "subjectType": "Jutter",
               "source": {
-                "snippet": "Een Jutter is \u0130\u00e7"
+                "snippet": "Een Jutter is İç"
               }
             },
             "value": {
@@ -117,10 +117,10 @@
             },
             "condition": {
               "node": "CharacteristicCheck",
-              "characteristic": "\u0131\u015f\u0131k",
+              "characteristic": "ışık",
               "negated": false,
               "source": {
-                "snippet": "hij \u0131\u015f\u0131k is"
+                "snippet": "hij ışık is"
               }
             },
             "kind": "characteristic"

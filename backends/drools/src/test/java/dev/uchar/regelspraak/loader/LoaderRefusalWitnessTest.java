@@ -249,11 +249,15 @@ class LoaderRefusalWitnessTest {
         assertTrue(e.getMessage().contains("unknown field"), e.getMessage());
     }
 
-    @Test void a_characteristic_without_a_kind_or_with_an_unknown_kind_is_refused() throws Exception {
+    @Test void a_characteristic_kind_is_optional_while_null_or_unknown_kind_is_refused() throws Exception {
         ObjectNode ir = golden(BAKENMEESTER);
         String characteristic = memberPath(ir, "Bakenmeester", "characteristics", "dienstdoend");
         IrPath.characteristic(IrPath.objectType(ir, "Bakenmeester"), "dienstdoend").remove("kind");
-        missing(ir, characteristic, "kind");
+        IrLoader.loadAll(ir);
+
+        ir = golden(BAKENMEESTER);
+        IrPath.characteristic(IrPath.objectType(ir, "Bakenmeester"), "dienstdoend").putNull("kind");
+        refuses(ir, characteristic + "/kind");
 
         // the v0 spelling of the value is no member since L5, and neither is a word outside the family: both are
         // refused in the shared loader's sentence
