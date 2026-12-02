@@ -104,7 +104,7 @@
                 "snippet": "zijn strandloon plus 5"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

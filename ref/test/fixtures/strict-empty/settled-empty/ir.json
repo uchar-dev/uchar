@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -192,7 +191,7 @@
                 "snippet": "zijn taxatie groter is dan 1000,00"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -235,7 +234,7 @@
                 "snippet": "hij kostbaar is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -271,7 +270,7 @@
                 "snippet": "3"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -321,7 +320,7 @@
                 "snippet": "zijn vindloon plus zijn bergloon"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -411,7 +410,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - zijn vindloon is gevuld - zijn vindloon is groter dan 5"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -454,7 +453,7 @@
                 "snippet": "hij niet beloond is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -517,7 +516,7 @@
                 "snippet": "zijn vindloon groter is dan 5"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -560,7 +559,7 @@
                 "snippet": "hij niet duur is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -610,7 +609,7 @@
                 "snippet": "zijn vindloon gevuld is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -653,7 +652,7 @@
                 "snippet": "hij niet beloonbaar is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -682,7 +681,7 @@
                 "snippet": "zijn vindloon"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -739,7 +738,7 @@
                 "snippet": "zijn extra vindloon plus 1"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

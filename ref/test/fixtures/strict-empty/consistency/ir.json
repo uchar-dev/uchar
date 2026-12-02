@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -166,14 +165,14 @@
                 }
               ],
               "source": {
-                "snippet": "Een Vondst moet voldoen aan ten minste één van de volgende criteria: - zijn gewicht is groter dan 10,00 - zijn schatting is groter dan 100,00"
+                "snippet": "Een Vondst moet voldoen aan ten minste \u00e9\u00e9n van de volgende criteria: - zijn gewicht is groter dan 10,00 - zijn schatting is groter dan 100,00"
               }
             },
             "validity": {
               "node": "Validity"
             },
             "source": {
-              "snippet": "Een Vondst moet voldoen aan ten minste één van de volgende criteria: - zijn gewicht is groter dan 10,00 - zijn schatting is groter dan 100,00",
+              "snippet": "Een Vondst moet voldoen aan ten minste \u00e9\u00e9n van de volgende criteria: - zijn gewicht is groter dan 10,00 - zijn schatting is groter dan 100,00",
               "line": 11
             }
           }

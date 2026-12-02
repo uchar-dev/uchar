@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -212,7 +211,7 @@
                 "snippet": "zijn gewicht plus zijn schade"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -262,7 +261,7 @@
                 "snippet": "zijn gewicht min zijn schade"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -312,7 +311,7 @@
                 "snippet": "zijn gewicht maal zijn schade"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -362,7 +361,7 @@
                 "snippet": "zijn gewicht verminderd met zijn korting"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -426,7 +425,7 @@
                 "snippet": "zijn gewicht gedeeld door zijn aantal getuigen rekenkundig afgerond op 2 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -483,7 +482,7 @@
                 "snippet": "zijn gewicht, met een minimum van zijn korting en met een maximum van zijn schade"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -531,7 +530,7 @@
                 "snippet": "zijn vinddatum plus zijn bewaartermijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -590,10 +589,10 @@
                 "node": "Text"
               },
               "source": {
-                "snippet": "\"Gewicht «zijn gewicht», schade «zijn schade»\""
+                "snippet": "\"Gewicht \u00abzijn gewicht\u00bb, schade \u00abzijn schade\u00bb\""
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

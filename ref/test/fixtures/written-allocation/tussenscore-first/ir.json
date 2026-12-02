@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Strandberging",
-        "animate": false,
         "plural": "Strandbergingen",
         "attributes": [
           {
@@ -130,7 +129,7 @@
               "attribute": "bergscore",
               "subjectType": "Strandberging"
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -153,7 +152,7 @@
               "attribute": "tussenscore",
               "subjectType": "Strandberging"
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

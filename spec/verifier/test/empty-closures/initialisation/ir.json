@@ -63,7 +63,7 @@
                 "snippet": "7"
               }
             },
-            "initialisation": true
+            "kind": "initialisation"
           }
         ]
       }

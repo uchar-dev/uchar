@@ -233,7 +233,7 @@
                 "snippet": "(het totaal van zijn dagtarief gedurende de tijd dat hij wachtplichtig is) rekenkundig afgerond op 2 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

@@ -25,7 +25,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -144,7 +143,7 @@
                 "snippet": "de leeftijd van de vinder van de Vondst groter is dan 17"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -187,7 +186,7 @@
                 "snippet": "hij niet volwassen gevonden is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

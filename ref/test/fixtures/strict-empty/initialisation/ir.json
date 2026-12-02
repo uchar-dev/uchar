@@ -109,7 +109,7 @@
                 "snippet": "hij gemeld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -153,7 +153,7 @@
                 "snippet": "hij niet gemeld is"
               }
             },
-            "initialisation": true
+            "kind": "initialisation"
           }
         ]
       }

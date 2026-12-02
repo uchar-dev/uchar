@@ -378,7 +378,7 @@ let () =
 let () =
   let doc entire =
     Printf.sprintf
-      {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"uitkomst","datatype":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"uitkomst van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"uitkomst","subjectType":"Jutter","source":{"snippet":"De uitkomst van een Jutter"}},"value":{"node":"Binary","op":"times","left":{"node":"Literal","value":{"number":"3"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"3"}},"right":{"node":"Literal","value":{"number":"4"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"4"}},"type":{"node":"Number","whole":%b,"decimals":0,"sign":"unspecified"},"source":{"snippet":"3 maal 4"}},"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+      {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"uitkomst","datatype":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"uitkomst van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"uitkomst","subjectType":"Jutter","source":{"snippet":"De uitkomst van een Jutter"}},"value":{"node":"Binary","op":"times","left":{"node":"Literal","value":{"number":"3"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"3"}},"right":{"node":"Literal","value":{"number":"4"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"4"}},"type":{"node":"Number","whole":%b,"decimals":0,"sign":"unspecified"},"source":{"snippet":"3 maal 4"}},"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
       entire
   in
   let case_data =
@@ -448,7 +448,7 @@ let () =
   expect_num "WV-2.4-e" (World.attr (World.get w' "x") "a") "3/2";
   let w'', _ = World.write_attr w ~label:"x" ~attr:"a" ~decl:unbounded (n "1/3") in
   expect_num "WV-2.4-f" (World.attr (World.get w'' "x") "a") "1/3";
-  let doc = {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vondst","animate":false,"plural":"Vondsten","attributes":[{"node":"Attribute","name":"sleepafstand","datatype":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"dubbele sleepafstand","datatype":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"gedeelde sleepafstand","datatype":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"dubbele sleepafstand","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"dubbele sleepafstand","subjectType":"Vondst","source":{"snippet":"De dubbele sleepafstand van een Vondst"}},"value":{"node":"Binary","op":"times","left":{"node":"AttributeReference","attribute":"sleepafstand","subjectType":"Vondst","source":{"snippet":"zijn sleepafstand"}},"right":{"node":"Literal","value":{"number":"2"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"2"}},"type":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"},"source":{"snippet":"zijn sleepafstand maal 2"}},"initialisation":false,"presentation":"calculation"}]},{"node":"Rule","name":"gedeelde sleepafstand","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"gedeelde sleepafstand","subjectType":"Vondst","source":{"snippet":"De gedeelde sleepafstand van een Vondst"}},"value":{"node":"Binary","op":"dividedBy","left":{"node":"AttributeReference","attribute":"sleepafstand","subjectType":"Vondst","source":{"snippet":"zijn sleepafstand"}},"right":{"node":"Literal","value":{"number":"4"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"4"}},"type":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"},"source":{"snippet":"zijn sleepafstand gedeeld door 4"}},"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|} in
+  let doc = {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vondst","plural":"Vondsten","attributes":[{"node":"Attribute","name":"sleepafstand","datatype":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"dubbele sleepafstand","datatype":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"gedeelde sleepafstand","datatype":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"dubbele sleepafstand","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"dubbele sleepafstand","subjectType":"Vondst","source":{"snippet":"De dubbele sleepafstand van een Vondst"}},"value":{"node":"Binary","op":"times","left":{"node":"AttributeReference","attribute":"sleepafstand","subjectType":"Vondst","source":{"snippet":"zijn sleepafstand"}},"right":{"node":"Literal","value":{"number":"2"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"2"}},"type":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"},"source":{"snippet":"zijn sleepafstand maal 2"}},"kind": "attribute","presentation":"calculation"}]},{"node":"Rule","name":"gedeelde sleepafstand","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"gedeelde sleepafstand","subjectType":"Vondst","source":{"snippet":"De gedeelde sleepafstand van een Vondst"}},"value":{"node":"Binary","op":"dividedBy","left":{"node":"AttributeReference","attribute":"sleepafstand","subjectType":"Vondst","source":{"snippet":"zijn sleepafstand"}},"right":{"node":"Literal","value":{"number":"4"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"4"}},"type":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"},"source":{"snippet":"zijn sleepafstand gedeeld door 4"}},"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|} in
   let case_data input_data =
     Printf.sprintf
       {|{ "format": "uchar-case-v0", "asOfDate": null,
@@ -1146,7 +1146,7 @@ let () =
   expect_num "WV-2.4-k" (World.attr (World.get w' "x") "a") "1";
   expect_fault "WV-2.4-l" (fun () -> World.write_attr w ~label:"x" ~attr:"a" ~decl:whole (Arith.mul (n "1001") (n "0.5")));
   (* ch. 2.4, the exact value at rest: factor maal inkomen is precies de grens *)
-  let factor_doc = {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"begrensde opbrengst","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"}},{"node":"Attribute","name":"volle opbrengst","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"}},{"node":"Attribute","name":"factor","datatype":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"strandinkomen","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"}},{"node":"Attribute","name":"vrijgelaten inkomen","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"}},{"node":"Attribute","name":"vrijlatingsgrens","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"}}],"characteristics":[{"node":"Characteristic","name":"boven de grens","kind":"adjectival"}]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"factor","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"factor","subjectType":"Jutter","source":{"snippet":"De factor van een Jutter"}},"value":{"node":"Binary","op":"dividedBy","left":{"node":"AttributeReference","attribute":"begrensde opbrengst","subjectType":"Jutter","source":{"snippet":"zijn begrensde opbrengst"}},"right":{"node":"AttributeReference","attribute":"volle opbrengst","subjectType":"Jutter","source":{"snippet":"zijn volle opbrengst"}},"type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"zijn begrensde opbrengst gedeeld door zijn volle opbrengst"}},"initialisation":false,"presentation":"calculation"}]},{"node":"Rule","name":"vrijgelaten inkomen","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"vrijgelaten inkomen","subjectType":"Jutter","source":{"snippet":"Het vrijgelaten inkomen van een Jutter"}},"value":{"node":"Binary","op":"times","left":{"node":"AttributeReference","attribute":"strandinkomen","subjectType":"Jutter","source":{"snippet":"zijn strandinkomen"}},"right":{"node":"AttributeReference","attribute":"factor","subjectType":"Jutter","source":{"snippet":"zijn factor"}},"type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"zijn strandinkomen maal zijn factor"}},"initialisation":false,"presentation":"calculation"}]},{"node":"Rule","name":"boven de grens","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"boven de grens","subjectType":"Jutter","source":{"snippet":"Een Jutter is boven de grens"}},"value":{"node":"Literal","value":{"boolean":true},"type":{"node":"Boolean"},"source":{"snippet":"waar"}},"condition":{"node":"Comparison","op":"greater","left":{"node":"Binary","op":"times","left":{"node":"AttributeReference","attribute":"strandinkomen","subjectType":"Jutter","source":{"snippet":"zijn strandinkomen"}},"right":{"node":"AttributeReference","attribute":"factor","subjectType":"Jutter","source":{"snippet":"zijn factor"}},"type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"zijn strandinkomen maal zijn factor"}},"right":{"node":"AttributeReference","attribute":"vrijlatingsgrens","subjectType":"Jutter","source":{"snippet":"zijn vrijlatingsgrens"}},"source":{"snippet":"zijn strandinkomen maal zijn factor groter is dan zijn vrijlatingsgrens"}},"initialisation":false}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|} in
+  let factor_doc = {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"begrensde opbrengst","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"}},{"node":"Attribute","name":"volle opbrengst","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"}},{"node":"Attribute","name":"factor","datatype":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"strandinkomen","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"}},{"node":"Attribute","name":"vrijgelaten inkomen","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"}},{"node":"Attribute","name":"vrijlatingsgrens","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"}}],"characteristics":[{"node":"Characteristic","name":"boven de grens","kind":"adjectival"}]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"factor","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"factor","subjectType":"Jutter","source":{"snippet":"De factor van een Jutter"}},"value":{"node":"Binary","op":"dividedBy","left":{"node":"AttributeReference","attribute":"begrensde opbrengst","subjectType":"Jutter","source":{"snippet":"zijn begrensde opbrengst"}},"right":{"node":"AttributeReference","attribute":"volle opbrengst","subjectType":"Jutter","source":{"snippet":"zijn volle opbrengst"}},"type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"zijn begrensde opbrengst gedeeld door zijn volle opbrengst"}},"kind": "attribute","presentation":"calculation"}]},{"node":"Rule","name":"vrijgelaten inkomen","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"vrijgelaten inkomen","subjectType":"Jutter","source":{"snippet":"Het vrijgelaten inkomen van een Jutter"}},"value":{"node":"Binary","op":"times","left":{"node":"AttributeReference","attribute":"strandinkomen","subjectType":"Jutter","source":{"snippet":"zijn strandinkomen"}},"right":{"node":"AttributeReference","attribute":"factor","subjectType":"Jutter","source":{"snippet":"zijn factor"}},"type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"zijn strandinkomen maal zijn factor"}},"kind": "attribute","presentation":"calculation"}]},{"node":"Rule","name":"boven de grens","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"boven de grens","subjectType":"Jutter","source":{"snippet":"Een Jutter is boven de grens"}},"value":{"node":"Literal","value":{"boolean":true},"type":{"node":"Boolean"},"source":{"snippet":"waar"}},"condition":{"node":"Comparison","op":"greater","left":{"node":"Binary","op":"times","left":{"node":"AttributeReference","attribute":"strandinkomen","subjectType":"Jutter","source":{"snippet":"zijn strandinkomen"}},"right":{"node":"AttributeReference","attribute":"factor","subjectType":"Jutter","source":{"snippet":"zijn factor"}},"type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"zijn strandinkomen maal zijn factor"}},"right":{"node":"AttributeReference","attribute":"vrijlatingsgrens","subjectType":"Jutter","source":{"snippet":"zijn vrijlatingsgrens"}},"source":{"snippet":"zijn strandinkomen maal zijn factor groter is dan zijn vrijlatingsgrens"}},"kind": "characteristic"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|} in
   let factor_case =
     {|{ "format": "uchar-case-v0", "asOfDate": null,
   "input": { "instances": [ { "label": "J1", "objectType": "Jutter",
@@ -1166,7 +1166,7 @@ let () =
   (* ch. 2.2, the rounding of a fractional power in a session: 10 tot de macht
      1/3 naar beneden afgerond op 10 decimalen *)
   let power_doc =
-    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Wrakkist","animate":false,"plural":"Wrakkisten","attributes":[{"node":"Attribute","name":"ribbe","datatype":{"node":"Number","whole":false,"decimals":10,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"ribbe","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"ribbe","subjectType":"Wrakkist","source":{"snippet":"De ribbe van een Wrakkist"}},"value":{"node":"Rounding","base":{"node":"Binary","op":"power","left":{"node":"Literal","value":{"number":"10"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"10"}},"right":{"node":"Literal","value":{"number":"1/3"},"type":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"},"source":{"snippet":"1/3"}},"type":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"},"source":{"snippet":"10 tot de macht 1/3"}},"mode":"floor","decimals":10,"type":{"node":"Number","whole":false,"decimals":10,"sign":"unspecified"},"source":{"snippet":"10 tot de macht 1/3 naar beneden afgerond op 10 decimalen"}},"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Wrakkist","plural":"Wrakkisten","attributes":[{"node":"Attribute","name":"ribbe","datatype":{"node":"Number","whole":false,"decimals":10,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"ribbe","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"ribbe","subjectType":"Wrakkist","source":{"snippet":"De ribbe van een Wrakkist"}},"value":{"node":"Rounding","base":{"node":"Binary","op":"power","left":{"node":"Literal","value":{"number":"10"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"10"}},"right":{"node":"Literal","value":{"number":"1/3"},"type":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"},"source":{"snippet":"1/3"}},"type":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"},"source":{"snippet":"10 tot de macht 1/3"}},"mode":"floor","decimals":10,"type":{"node":"Number","whole":false,"decimals":10,"sign":"unspecified"},"source":{"snippet":"10 tot de macht 1/3 naar beneden afgerond op 10 decimalen"}},"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
   in
   let power_case =
     {|{"format":"uchar-case-v0","asOfDate":null,"input":{"instances":[{"label":"K1","objectType":"Wrakkist","attributes":{},"roles":{},"characteristics":[]}],"parameters":{}},"expected":[{"kind":"attributeValue","label":"K1","attribute":"ribbe","value":{"number":"2.1544346900"}}]}|}
@@ -1178,7 +1178,7 @@ let () =
      base of 18 per year, borgplichtig from 2025-01-01 up to 2025-02-08 *)
   let prorata_doc ~gran ~datatype =
     Printf.sprintf
-      {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"borgtarief","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"timeline":{"node":"TimelineFacet","granularity":"year","count":1}},{"node":"Attribute","name":"borgdeel","datatype":%s,"timeline":{"node":"TimelineFacet","granularity":"%s","count":1}}],"characteristics":[{"node":"Characteristic","name":"borgplichtig","kind":"adjectival","timeline":{"node":"TimelineFacet","granularity":"day","count":1}}]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"borgdeel van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"borgdeel","subjectType":"Jutter","source":{"snippet":"Het borgdeel van een Jutter"}},"value":{"node":"BuiltinCall","kind":"timeProportionalPart","arguments":[{"node":"AttributeReference","attribute":"borgtarief","subjectType":"Jutter","source":{"snippet":"zijn borgtarief"}}],"filter":{"node":"CharacteristicCheck","characteristic":"borgplichtig","negated":false,"source":{"snippet":"gedurende de tijd dat hij borgplichtig is"}},"granularity":"%s","type":%s,"source":{"snippet":"het tijdsevenredig deel van zijn borgtarief gedurende de tijd dat hij borgplichtig is"}},"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+      {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"borgtarief","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"timeline":{"node":"TimelineFacet","granularity":"year","count":1}},{"node":"Attribute","name":"borgdeel","datatype":%s,"timeline":{"node":"TimelineFacet","granularity":"%s","count":1}}],"characteristics":[{"node":"Characteristic","name":"borgplichtig","kind":"adjectival","timeline":{"node":"TimelineFacet","granularity":"day","count":1}}]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"borgdeel van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"borgdeel","subjectType":"Jutter","source":{"snippet":"Het borgdeel van een Jutter"}},"value":{"node":"BuiltinCall","kind":"timeProportionalPart","arguments":[{"node":"AttributeReference","attribute":"borgtarief","subjectType":"Jutter","source":{"snippet":"zijn borgtarief"}}],"filter":{"node":"CharacteristicCheck","characteristic":"borgplichtig","negated":false,"source":{"snippet":"gedurende de tijd dat hij borgplichtig is"}},"granularity":"%s","type":%s,"source":{"snippet":"het tijdsevenredig deel van zijn borgtarief gedurende de tijd dat hij borgplichtig is"}},"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
       datatype gran gran datatype
   in
   let prorata_case =
@@ -1210,7 +1210,7 @@ let () =
     [ ("a", Some "999999999999999.99"); ("b", Some "999999999999999.99"); ("c", Some "999999999999999.99") ];
   check "WV-4.6-exact-rest" (rest_is r "0");
   (* ch. 4.6 and 5.7: a share that does not fit, one fault of the allocation *)
-  let verdeling_doc = {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Strandveiling","animate":false,"plural":"Strandveilingen","attributes":[{"node":"Attribute","name":"veilingopbrengst","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"veilingrestant","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[]},{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"veilingdeel","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[{"node":"FactType","name":"veilingdeelname","reciprocal":false,"roles":[{"node":"Role","name":"strandveiling","objectType":"Strandveiling","many":false},{"node":"Role","name":"veilingjutter","objectType":"Jutter","plural":"veilingjutters","many":true}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[],"dayKindDefinitions":[],"objectCreations":[],"allocations":[{"node":"Allocation","name":"verdeel de veilingopbrengst van een strandveiling","versions":[{"sourceType":"Strandveiling","sourceAttribute":"veilingopbrengst","targetType":"Jutter","targetAttribute":"veilingdeel","method":"equalShares","remainderAttribute":"veilingrestant","descending":false,"validity":{"node":"Validity"},"connectingRole":{"node":"RoleBinding","factType":"veilingdeelname","role":"veilingjutter"}}]}],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|} in
+  let verdeling_doc = {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Strandveiling","plural":"Strandveilingen","attributes":[{"node":"Attribute","name":"veilingopbrengst","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"veilingrestant","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[]},{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"veilingdeel","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[{"node":"FactType","name":"veilingdeelname","reciprocal":false,"roles":[{"node":"Role","name":"strandveiling","objectType":"Strandveiling","many":false},{"node":"Role","name":"veilingjutter","objectType":"Jutter","plural":"veilingjutters","many":true}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[],"dayKindDefinitions":[],"objectCreations":[],"allocations":[{"node":"Allocation","name":"verdeel de veilingopbrengst van een strandveiling","versions":[{"sourceType":"Strandveiling","sourceAttribute":"veilingopbrengst","targetType":"Jutter","targetAttribute":"veilingdeel","method":"equalShares","remainderAttribute":"veilingrestant","descending":false,"validity":{"node":"Validity"},"connectingRole":{"node":"RoleBinding","factType":"veilingdeelname","role":"veilingjutter"}}]}],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|} in
   let verdeling_case =
     {|{ "format": "uchar-case-v0", "asOfDate": null,
   "input": { "instances": [
@@ -1225,7 +1225,7 @@ let () =
     (write_boundary_session verdeling_doc verdeling_case);
   (* ch. 7.1: a decision that does not fit decides; the rule beneath it does
      not, and the session faults once *)
-  let toeslag_doc = {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vondst","animate":false,"plural":"Vondsten","attributes":[{"node":"Attribute","name":"geschatte gewicht","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"}},{"node":"Attribute","name":"toeslaggrond","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"}},{"node":"Attribute","name":"toeslag","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"}}],"characteristics":[{"node":"Characteristic","name":"gemerkt","kind":"adjectival"}]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[],"prioritizedDefaults":[{"node":"PrioritizedDefaults","name":"toeslag","subject":"Vondst","attribute":"toeslag","defaults":[{"node":"Default","name":"gewogen toeslag","justification":{"node":"Predicate","kind":"filled","operand":{"node":"AttributeReference","attribute":"toeslaggrond","subjectType":"Vondst","source":{"snippet":"zijn toeslaggrond"}},"negated":false,"digits":0,"source":{"snippet":"zijn toeslaggrond gevuld is"}},"consequence":{"node":"Binary","op":"plus","left":{"node":"Binary","op":"dividedBy","left":{"node":"AttributeReference","attribute":"toeslaggrond","subjectType":"Vondst","source":{"snippet":"zijn toeslaggrond"}},"right":{"node":"AttributeReference","attribute":"geschatte gewicht","subjectType":"Vondst","source":{"snippet":"zijn geschatte gewicht"}},"type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"zijn toeslaggrond gedeeld door zijn geschatte gewicht"}},"right":{"node":"Literal","value":{"number":"5.00"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"5,00"}},"type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"(zijn toeslaggrond gedeeld door zijn geschatte gewicht) plus 5,00"}},"exceptions":{"unordered":false,"members":[{"node":"ExceptionGroup","defaults":[{"node":"Default","name":"gemerkte toeslag","justification":{"node":"Compound","quantifier":"all","threshold":0,"parts":[{"node":"Predicate","kind":"filled","operand":{"node":"AttributeReference","attribute":"toeslaggrond","subjectType":"Vondst","source":{"snippet":"zijn toeslaggrond"}},"negated":false,"digits":0,"source":{"snippet":"zijn toeslaggrond gevuld is"}},{"node":"CharacteristicCheck","characteristic":"gemerkt","negated":false,"source":{"snippet":"hij gemerkt is"}}],"source":{"snippet":"zijn toeslaggrond gevuld is en hij gemerkt is"}},"consequence":{"node":"Literal","value":{"number":"2.00"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"2,00"}}}],"source":{"snippet":"Uitzondering op gewogen toeslag"}}]}},{"node":"Default","name":"toeslag","justification":{"node":"Compound","quantifier":"all","threshold":0,"parts":[],"source":{"snippet":"altijd"}},"consequence":{"node":"Literal","value":{"number":"1.00"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"1,00"}}}],"validity":{"node":"Validity"}}]},"diagnostics":[]}|} in
+  let toeslag_doc = {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vondst","plural":"Vondsten","attributes":[{"node":"Attribute","name":"geschatte gewicht","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"}},{"node":"Attribute","name":"toeslaggrond","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"}},{"node":"Attribute","name":"toeslag","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"}}],"characteristics":[{"node":"Characteristic","name":"gemerkt","kind":"adjectival"}]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[],"prioritizedDefaults":[{"node":"PrioritizedDefaults","name":"toeslag","subject":"Vondst","attribute":"toeslag","defaults":[{"node":"Default","name":"gewogen toeslag","justification":{"node":"Predicate","kind":"filled","operand":{"node":"AttributeReference","attribute":"toeslaggrond","subjectType":"Vondst","source":{"snippet":"zijn toeslaggrond"}},"negated":false,"digits":0,"source":{"snippet":"zijn toeslaggrond gevuld is"}},"consequence":{"node":"Binary","op":"plus","left":{"node":"Binary","op":"dividedBy","left":{"node":"AttributeReference","attribute":"toeslaggrond","subjectType":"Vondst","source":{"snippet":"zijn toeslaggrond"}},"right":{"node":"AttributeReference","attribute":"geschatte gewicht","subjectType":"Vondst","source":{"snippet":"zijn geschatte gewicht"}},"type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"zijn toeslaggrond gedeeld door zijn geschatte gewicht"}},"right":{"node":"Literal","value":{"number":"5.00"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"5,00"}},"type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"(zijn toeslaggrond gedeeld door zijn geschatte gewicht) plus 5,00"}},"exceptions":{"unordered":false,"members":[{"node":"ExceptionGroup","defaults":[{"node":"Default","name":"gemerkte toeslag","justification":{"node":"Compound","quantifier":"all","threshold":0,"parts":[{"node":"Predicate","kind":"filled","operand":{"node":"AttributeReference","attribute":"toeslaggrond","subjectType":"Vondst","source":{"snippet":"zijn toeslaggrond"}},"negated":false,"digits":0,"source":{"snippet":"zijn toeslaggrond gevuld is"}},{"node":"CharacteristicCheck","characteristic":"gemerkt","negated":false,"source":{"snippet":"hij gemerkt is"}}],"source":{"snippet":"zijn toeslaggrond gevuld is en hij gemerkt is"}},"consequence":{"node":"Literal","value":{"number":"2.00"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"2,00"}}}],"source":{"snippet":"Uitzondering op gewogen toeslag"}}]}},{"node":"Default","name":"toeslag","justification":{"node":"Compound","quantifier":"all","threshold":0,"parts":[],"source":{"snippet":"altijd"}},"consequence":{"node":"Literal","value":{"number":"1.00"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"1,00"}}}],"validity":{"node":"Validity"}}]},"diagnostics":[]}|} in
   let toeslag_case =
     {|{ "format": "uchar-case-v0", "asOfDate": null,
   "input": { "instances": [ { "label": "V6", "objectType": "Vondst",
@@ -1347,9 +1347,9 @@ let litv lex typ : Ir_v0.Ast.expr =
   in
   Literal { variant; typ = Some typ; source_name = None }
 
-let rr name variety objective value_node cond : Ir_v0.Ast.resolved_rule =
-  { rr_name = Some name; rr_presentation = Some variety; objective; value_node; rr_condition = cond; rr_validity = None;
-    rr_source_annotations = None; rr_pointer = "" }
+let rr name kind objective value_node cond : Ir_v0.Ast.resolved_rule =
+  { rr_name = Some name; rr_kind = kind; rr_presentation = None; objective; value_node; rr_condition = cond;
+    rr_validity = None; rr_source_annotations = None; rr_pointer = "" }
 
 let inst label otype attrs : World.instance =
   {
@@ -1647,7 +1647,7 @@ let () =
       object_types = [ ot "Jutter" [ ("inkomen", Some num0) ] [ "vrijgesteld"; "bijdrageplichtig" ] ];
       resolved_rules =
         [
-          rr "vrijstelling" Characteristic_attribution
+          rr "vrijstelling" Rule_characteristic
             (Some (aref "vrijgesteld" "Jutter"))
             (Some (litv "waar" Boolean))
             (Some
@@ -1659,7 +1659,7 @@ let () =
                     time_period = None;
                     source_name = None;
                   }));
-          rr "bijdrageplicht" Characteristic_attribution
+          rr "bijdrageplicht" Rule_characteristic
             (Some (aref "bijdrageplichtig" "Jutter"))
             (Some (litv "waar" Boolean))
             (Some
@@ -1770,7 +1770,7 @@ let () =
         ];
       resolved_rules =
         [
-          rr "verscherpt toezicht" Characteristic_attribution
+          rr "verscherpt toezicht" Rule_characteristic
             (Some (aref "onder verscherpt toezicht" "Dossier"))
             (Some (litv "waar" Boolean))
             (Some (Rule_status_check { rule_def = Some "controle saldo"; source_name = None }));
@@ -1803,7 +1803,7 @@ let () =
       { characteristic = Some name; negation = true; holder = Some "Aanvraag"; time_period = None; source_name = None; navigation_binding = None; anchor = None }
   in
   let kt name char cond =
-    rr name Characteristic_attribution
+    rr name Rule_characteristic
       (Some (aref char "Aanvraag"))
       (Some (litv "waar" Boolean))
       (Some cond)
@@ -1844,10 +1844,10 @@ let () =
    verification round's counterexample, locked) *)
 let () =
   let writer =
-    rr "zet a" Equation (Some (aref "a" "Ding")) (Some (litv "5" num0)) None
+    rr "zet a" Rule_attribute (Some (aref "a" "Ding")) (Some (litv "5" num0)) None
   in
   let reader =
-    rr "markeer" Characteristic_attribution
+    rr "markeer" Rule_characteristic
       (Some (aref "gemarkeerd" "Ding"))
       (Some (litv "waar" Boolean))
       (Some
@@ -1890,7 +1890,7 @@ let () =
   in
   let run variety negation attrs =
     let reader =
-      rr "markeer" Characteristic_attribution
+      rr "markeer" Rule_characteristic
         (Some (aref "gemarkeerd" "Ding"))
         (Some (litv "waar" Boolean))
         (Some (pred variety negation))
@@ -1918,11 +1918,11 @@ let () =
       object_types = [ ot "Ding" [ ("a", Some num0); ("b", Some num0) ] [] ];
       resolved_rules =
         [
-          rr "bereken a" Calculation
+          rr "bereken a" Rule_attribute
             (Some (aref "a" "Ding"))
             (Some (plus (aref "b" "Ding") (litv "1" num0)))
             None;
-          rr "bereken b" Calculation
+          rr "bereken b" Rule_attribute
             (Some (aref "b" "Ding"))
             (Some (plus (aref "a" "Ding") (litv "1" num0)))
             None;
@@ -1942,9 +1942,9 @@ let () =
    answered leeg in both orders. WV-6.4-e is the same pair with a
    characteristic reader, which was already stratum-strict. *)
 let () =
-  let writer = rr "zet a" Equation (Some (aref "a" "Ding")) (Some (litv "5" num0)) None in
+  let writer = rr "zet a" Rule_attribute (Some (aref "a" "Ding")) (Some (litv "5" num0)) None in
   let reader =
-    rr "zet b" Calculation
+    rr "zet b" Rule_attribute
       (Some (aref "b" "Ding"))
       (Some (litv "1" num0))
       (Some
@@ -2016,7 +2016,7 @@ let () =
             { ft_name = Some "opvolging"; reciprocal = false;
               role_names = [ role_ref "voorganger" None; role_ref "opvolger" (Some "opvolgers") ] } ) ];
       resolved_rules =
-        [ rr "merk van een wachter" Calculation (Some mark) (Some (litv "1" num0)) (Some in_rule) ];
+        [ rr "merk van een wachter" Rule_attribute (Some mark) (Some (litv "1" num0)) (Some in_rule) ];
       object_creations =
         [
           {
@@ -2097,7 +2097,6 @@ let () =
           {
             "node": "ObjectType",
             "name": "Haven",
-            "animate": false,
             "plural": "Havens",
             "attributes": [],
             "characteristics": []
@@ -2115,7 +2114,6 @@ let () =
           {
             "node": "ObjectType",
             "name": "Premiepot",
-            "animate": false,
             "plural": "Premiepotten",
             "attributes": [
               {
@@ -2204,7 +2202,7 @@ let () =
                   "role": "premiejutter",
                   "negated": false
                 },
-                "initialisation": false
+                "kind": "characteristic"
               }
             ]
           }
@@ -2441,7 +2439,7 @@ let () =
   let rule_def ident objective presentation_kind value_node =
     ( ident,
       Printf.sprintf
-        {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "Wachter", "source": {"snippet": "De %s van een Wachter"}}, "value": %s, "initialisation": false, "presentation": "%s"}]}|}
+        {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "Wachter", "source": {"snippet": "De %s van een Wachter"}}, "value": %s, "kind": "attribute", "presentation": "%s"}]}|}
         ident objective objective value_node presentation_kind )
   in
   let state =
@@ -2505,7 +2503,7 @@ let () =
   let rule_def ident objective value_node =
     ( ident,
       Printf.sprintf
-        {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "Wachter", "source": {"snippet": "De %s van een Wachter"}}, "value": {"node": "AttributeReference", "attribute": "%s", "subjectType": "Wachter", "source": {"snippet": "de %s van zijn opvolger"}, "path": [{"node": "RoleBinding", "factType": "opvolging", "role": "opvolger"}]}, "initialisation": false, "presentation": "equation"}]}|}
+        {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "Wachter", "source": {"snippet": "De %s van een Wachter"}}, "value": {"node": "AttributeReference", "attribute": "%s", "subjectType": "Wachter", "source": {"snippet": "de %s van zijn opvolger"}, "path": [{"node": "RoleBinding", "factType": "opvolging", "role": "opvolger"}]}, "kind": "attribute", "presentation": "equation"}]}|}
         ident objective objective value_node value_node )
   in
   let rule_defs =
@@ -2567,7 +2565,7 @@ let () =
   let copy_rule ident objective source_name =
     ( ident,
       Printf.sprintf
-        {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "Boei", "source": {"snippet": "De %s van een Boei"}}, "value": %s, "initialisation": false, "presentation": "equation"}]}|}
+        {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "Boei", "source": {"snippet": "De %s van een Boei"}}, "value": %s, "kind": "attribute", "presentation": "equation"}]}|}
         ident objective objective (boei source_name) )
   in
   let copy = copy_rule "kopie van een boei" "kopie" "nummer"
@@ -2638,7 +2636,7 @@ let () =
    over four Wachters. *)
 let () =
   let ir =
-    {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Wachter", "animate": true, "plural": "Wachters", "attributes": [{"node": "Attribute", "name": "erfvolgeraantal", "datatype": {"node": "Number", "whole": true, "decimals": 0, "sign": "unspecified"}}], "characteristics": []}], "factTypes": [{"node": "FactType", "name": "opvolging", "reciprocal": false, "roles": [{"node": "Role", "name": "voorganger", "objectType": "Wachter", "plural": "voorgangers", "many": false}, {"node": "Role", "name": "opvolger", "objectType": "Wachter", "plural": "opvolgers", "many": false}]}, {"node": "FactType", "name": "erflijn", "reciprocal": false, "roles": [{"node": "Role", "name": "erflater", "objectType": "Wachter", "plural": "erflaters", "many": true}, {"node": "Role", "name": "erfvolger", "objectType": "Wachter", "plural": "erfvolgers", "many": true}]}], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [{"node": "Rule", "name": "erfvolgeraantal van een wachter", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "erfvolgeraantal", "subjectType": "Wachter", "source": {"snippet": "Het erfvolgeraantal van een Wachter"}}, "value": {"node": "Aggregation", "kind": "count", "arguments": [{"node": "AttributeReference", "attribute": "erfvolgers", "subjectType": "Wachter", "source": {"snippet": "alle erfvolgers van de Wachter"}}], "elementType": "Wachter", "sourceRole": {"node": "RoleBinding", "factType": "erflijn", "role": "erfvolger"}, "type": {"node": "Number", "whole": true, "decimals": 0, "sign": "unspecified"}, "source": {"snippet": "het aantal erfvolgers van de Wachter"}}, "initialisation": false, "presentation": "equation"}]}], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [{"node": "FactCreation", "name": "erf de directe opvolger", "versions": [{"factType": "erflijn", "anchorRole": "erflater", "targetRole": "erfvolger", "anchor": "Wachter", "path": [{"node": "RoleBinding", "factType": "opvolging", "role": "opvolger"}], "validity": {"node": "Validity"}}]}, {"node": "FactCreation", "name": "erf de lijn door", "versions": [{"factType": "erflijn", "anchorRole": "erflater", "targetRole": "erfvolger", "anchor": "Wachter", "path": [{"node": "RoleBinding", "factType": "erflijn", "role": "erfvolger"}, {"node": "RoleBinding", "factType": "opvolging", "role": "opvolger"}], "validity": {"node": "Validity"}}]}], "startPointDeterminations": [], "ruleGroups": [{"node": "RuleGroup", "name": "erfestafette", "recursive": true, "members": ["erf de lijn door"]}]}, "diagnostics": []}|}
+    {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Wachter", "animate": true, "plural": "Wachters", "attributes": [{"node": "Attribute", "name": "erfvolgeraantal", "datatype": {"node": "Number", "whole": true, "decimals": 0, "sign": "unspecified"}}], "characteristics": []}], "factTypes": [{"node": "FactType", "name": "opvolging", "reciprocal": false, "roles": [{"node": "Role", "name": "voorganger", "objectType": "Wachter", "plural": "voorgangers", "many": false}, {"node": "Role", "name": "opvolger", "objectType": "Wachter", "plural": "opvolgers", "many": false}]}, {"node": "FactType", "name": "erflijn", "reciprocal": false, "roles": [{"node": "Role", "name": "erflater", "objectType": "Wachter", "plural": "erflaters", "many": true}, {"node": "Role", "name": "erfvolger", "objectType": "Wachter", "plural": "erfvolgers", "many": true}]}], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [{"node": "Rule", "name": "erfvolgeraantal van een wachter", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "erfvolgeraantal", "subjectType": "Wachter", "source": {"snippet": "Het erfvolgeraantal van een Wachter"}}, "value": {"node": "Aggregation", "kind": "count", "arguments": [{"node": "AttributeReference", "attribute": "erfvolgers", "subjectType": "Wachter", "source": {"snippet": "alle erfvolgers van de Wachter"}}], "elementType": "Wachter", "sourceRole": {"node": "RoleBinding", "factType": "erflijn", "role": "erfvolger"}, "type": {"node": "Number", "whole": true, "decimals": 0, "sign": "unspecified"}, "source": {"snippet": "het aantal erfvolgers van de Wachter"}}, "kind": "attribute", "presentation": "equation"}]}], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [{"node": "FactCreation", "name": "erf de directe opvolger", "versions": [{"factType": "erflijn", "anchorRole": "erflater", "targetRole": "erfvolger", "anchor": "Wachter", "path": [{"node": "RoleBinding", "factType": "opvolging", "role": "opvolger"}], "validity": {"node": "Validity"}}]}, {"node": "FactCreation", "name": "erf de lijn door", "versions": [{"factType": "erflijn", "anchorRole": "erflater", "targetRole": "erfvolger", "anchor": "Wachter", "path": [{"node": "RoleBinding", "factType": "erflijn", "role": "erfvolger"}, {"node": "RoleBinding", "factType": "opvolging", "role": "opvolger"}], "validity": {"node": "Validity"}}]}], "startPointDeterminations": [], "ruleGroups": [{"node": "RuleGroup", "name": "erfestafette", "recursive": true, "members": ["erf de lijn door"]}]}, "diagnostics": []}|}
   in
   let n = 103 in
   let wachter i =
@@ -2743,12 +2741,12 @@ let () =
   let one_member i = Printf.sprintf {|{"node": "Attribute", "name": "a%d", "datatype": %s}|} i number_json in
   let rule_def i =
     Printf.sprintf
-      {|{"node": "Rule", "name": "a%d van een ding", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "a%d", "subjectType": "Ding", "source": {"snippet": "De a%d van een Ding"}}, "value": {"node": "Binary", "op": "plus", "left": {"node": "AttributeReference", "attribute": "a%d", "subjectType": "Ding", "source": {"snippet": "zijn a%d"}}, "right": {"node": "Literal", "value": {"number": "1"}, "type": %s, "source": {"snippet": "1"}}, "type": %s, "source": {"snippet": "plus"}}, "initialisation": false, "presentation": "calculation"}]}|}
+      {|{"node": "Rule", "name": "a%d van een ding", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "a%d", "subjectType": "Ding", "source": {"snippet": "De a%d van een Ding"}}, "value": {"node": "Binary", "op": "plus", "left": {"node": "AttributeReference", "attribute": "a%d", "subjectType": "Ding", "source": {"snippet": "zijn a%d"}}, "right": {"node": "Literal", "value": {"number": "1"}, "type": %s, "source": {"snippet": "1"}}, "type": %s, "source": {"snippet": "plus"}}, "kind": "attribute", "presentation": "calculation"}]}|}
       i i i (i - 1) (i - 1) number_json number_json
   in
   let doc ranking_order =
     Printf.sprintf
-      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Ding", "animate": false, "plural": "Dingen", "attributes": [%s], "characteristics": []}], "factTypes": [], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [%s], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": [], "prioritizedDefaults": []}, "diagnostics": []}|}
+      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Ding", "plural": "Dingen", "attributes": [%s], "characteristics": []}], "factTypes": [], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [%s], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": [], "prioritizedDefaults": []}, "diagnostics": []}|}
       (String.concat ", " (List.init (n + 1) one_member))
       (String.concat ", " (List.map rule_def ranking_order))
   in
@@ -2782,13 +2780,13 @@ let () =
   let characteristic_rule ident objective ot precondition =
     ( ident,
       Printf.sprintf
-        {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "%s", "source": {"snippet": "%s"}}, "value": {"node": "Literal", "value": {"boolean": true}, "type": {"node": "Boolean"}, "source": {"snippet": "waar"}}, "condition": %s, "initialisation": false}]}|}
+        {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "%s", "source": {"snippet": "%s"}}, "value": {"node": "Literal", "value": {"boolean": true}, "type": {"node": "Boolean"}, "source": {"snippet": "waar"}}, "condition": %s, "kind": "characteristic"}]}|}
         ident objective ot objective precondition )
   in
   let value_rule ident objective ot n =
     ( ident,
       Printf.sprintf
-        {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "%s", "source": {"snippet": "%s"}}, "value": {"node": "Literal", "value": {"number": "%d"}, "type": %s, "source": {"snippet": "%d"}}, "initialisation": false, "presentation": "equation"}]}|}
+        {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "%s", "source": {"snippet": "%s"}}, "value": {"node": "Literal", "value": {"number": "%d"}, "type": %s, "source": {"snippet": "%d"}}, "kind": "attribute", "presentation": "equation"}]}|}
         ident objective ot objective n number_json n )
   in
   let comparison op attr ot n =
@@ -2806,7 +2804,7 @@ let () =
   in
   let doc rule_defs =
     Printf.sprintf
-      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Haven", "animate": false, "plural": "Havens", "attributes": [{"node": "Attribute", "name": "y", "datatype": %s}], "characteristics": [{"node": "Characteristic", "name": "open", "kind": "adjectival"}, {"node": "Characteristic", "name": "bewaakt", "kind": "adjectival"}]}, {"node": "ObjectType", "name": "Post", "animate": false, "plural": "Posten", "attributes": [{"node": "Attribute", "name": "a", "datatype": %s}], "characteristics": [{"node": "Characteristic", "name": "gemarkeerd", "kind": "adjectival"}]}], "factTypes": [{"node": "FactType", "name": "havenpost", "reciprocal": false, "roles": [{"node": "Role", "name": "haven", "objectType": "Haven", "many": false}, {"node": "Role", "name": "post", "objectType": "Post", "many": false}]}], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [%s], "dayKindDefinitions": [], "objectCreations": [{"node": "ObjectCreation", "name": "post voor een open haven", "versions": [{"createdType": "Post", "subject": "Haven", "assignments": [], "condition": {"node": "CharacteristicCheck", "characteristic": "open", "negated": false, "source": {"snippet": "de Haven is open"}}, "validity": {"node": "Validity"}}]}], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": [], "prioritizedDefaults": []}, "diagnostics": []}|}
+      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Haven", "plural": "Havens", "attributes": [{"node": "Attribute", "name": "y", "datatype": %s}], "characteristics": [{"node": "Characteristic", "name": "open", "kind": "adjectival"}, {"node": "Characteristic", "name": "bewaakt", "kind": "adjectival"}]}, {"node": "ObjectType", "name": "Post", "plural": "Posten", "attributes": [{"node": "Attribute", "name": "a", "datatype": %s}], "characteristics": [{"node": "Characteristic", "name": "gemarkeerd", "kind": "adjectival"}]}], "factTypes": [{"node": "FactType", "name": "havenpost", "reciprocal": false, "roles": [{"node": "Role", "name": "haven", "objectType": "Haven", "many": false}, {"node": "Role", "name": "post", "objectType": "Post", "many": false}]}], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [%s], "dayKindDefinitions": [], "objectCreations": [{"node": "ObjectCreation", "name": "post voor een open haven", "versions": [{"createdType": "Post", "subject": "Haven", "assignments": [], "condition": {"node": "CharacteristicCheck", "characteristic": "open", "negated": false, "source": {"snippet": "de Haven is open"}}, "validity": {"node": "Validity"}}]}], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": [], "prioritizedDefaults": []}, "diagnostics": []}|}
       number_json number_json
       (String.concat ", " (List.map snd rule_defs))
   in
@@ -2848,12 +2846,13 @@ let () =
    until that date the channel stayed empty there as well. *)
 let () =
   let rule_def ident objective ot value_node precondition presentation_kind =
+    let kind = if presentation_kind = "" then "characteristic" else "attribute" in
     ( ident,
       Printf.sprintf
-        {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "%s", "source": {"snippet": "%s"}}, "value": %s%s, "initialisation": false%s}]}|}
+        {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "%s", "source": {"snippet": "%s"}}, "value": %s%s, "kind": "%s"%s}]}|}
         ident objective ot objective value_node
         (match precondition with Some c -> {|, "condition": |} ^ c | None -> "")
-        presentation_kind )
+        kind presentation_kind )
   in
   let number_value n =
     Printf.sprintf {|{"node": "Literal", "value": {"number": "%d"}, "type": %s, "source": {"snippet": "%d"}}|} n
@@ -2885,7 +2884,7 @@ let () =
   in
   let doc ?(consistencies = [ verification ]) ?(uniquenesses = []) rule_defs =
     Printf.sprintf
-      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Haven", "animate": false, "plural": "Havens", "attributes": [{"node": "Attribute", "name": "y", "datatype": %s}], "characteristics": [{"node": "Characteristic", "name": "gesloten", "kind": "adjectival"}, {"node": "Characteristic", "name": "open", "kind": "adjectival"}]}, {"node": "ObjectType", "name": "Post", "animate": false, "plural": "Posten", "attributes": [{"node": "Attribute", "name": "a", "datatype": %s}], "characteristics": []}], "factTypes": [{"node": "FactType", "name": "havenpost", "reciprocal": false, "roles": [{"node": "Role", "name": "haven", "objectType": "Haven", "many": false}, {"node": "Role", "name": "post", "objectType": "Post", "many": false}]}], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [%s], "dayKindDefinitions": [], "objectCreations": [{"node": "ObjectCreation", "name": "post voor een open haven", "versions": [{"createdType": "Post", "subject": "Haven", "assignments": [], "condition": {"node": "CharacteristicCheck", "characteristic": "open", "negated": false, "source": {"snippet": "de Haven is open"}}, "validity": {"node": "Validity"}}]}], "allocations": [], "consistencies": [%s], "uniquenesses": [%s], "factCreations": [], "startPointDeterminations": [], "ruleGroups": [], "prioritizedDefaults": []}, "diagnostics": []}|}
+      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Haven", "plural": "Havens", "attributes": [{"node": "Attribute", "name": "y", "datatype": %s}], "characteristics": [{"node": "Characteristic", "name": "gesloten", "kind": "adjectival"}, {"node": "Characteristic", "name": "open", "kind": "adjectival"}]}, {"node": "ObjectType", "name": "Post", "plural": "Posten", "attributes": [{"node": "Attribute", "name": "a", "datatype": %s}], "characteristics": []}], "factTypes": [{"node": "FactType", "name": "havenpost", "reciprocal": false, "roles": [{"node": "Role", "name": "haven", "objectType": "Haven", "many": false}, {"node": "Role", "name": "post", "objectType": "Post", "many": false}]}], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [%s], "dayKindDefinitions": [], "objectCreations": [{"node": "ObjectCreation", "name": "post voor een open haven", "versions": [{"createdType": "Post", "subject": "Haven", "assignments": [], "condition": {"node": "CharacteristicCheck", "characteristic": "open", "negated": false, "source": {"snippet": "de Haven is open"}}, "validity": {"node": "Validity"}}]}], "allocations": [], "consistencies": [%s], "uniquenesses": [%s], "factCreations": [], "startPointDeterminations": [], "ruleGroups": [], "prioritizedDefaults": []}, "diagnostics": []}|}
       number_json number_json
       (String.concat ", " (List.map snd rule_defs))
       (String.concat ", " consistencies) (String.concat ", " uniquenesses)
@@ -2960,12 +2959,12 @@ let () =
   let ervaren =
     ( "ervaren wachter",
       Printf.sprintf
-        {|{"node": "Rule", "name": "ervaren wachter", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "ervaren", "subjectType": "Wachter", "source": {"snippet": "Een Wachter is ervaren"}}, "value": {"node": "Literal", "value": {"boolean": true}, "type": {"node": "Boolean"}, "source": {"snippet": "waar"}}, "condition": {"node": "Comparison", "op": "greater", "left": %s, "right": %s, "source": {"snippet": "het aantal maatgevers van de Wachter is groter dan 0"}}, "initialisation": false}]}|}
+        {|{"node": "Rule", "name": "ervaren wachter", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "ervaren", "subjectType": "Wachter", "source": {"snippet": "Een Wachter is ervaren"}}, "value": {"node": "Literal", "value": {"boolean": true}, "type": {"node": "Boolean"}, "source": {"snippet": "waar"}}, "condition": {"node": "Comparison", "op": "greater", "left": %s, "right": %s, "source": {"snippet": "het aantal maatgevers van de Wachter is groter dan 0"}}, "kind": "characteristic"}]}|}
         maatgevers (number_value 0) )
   and sequence_number =
     ( "volgnummer van een wachter",
       Printf.sprintf
-        {|{"node": "Rule", "name": "volgnummer van een wachter", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "volgnummer", "subjectType": "Wachter", "source": {"snippet": "Het volgnummer van een Wachter"}}, "value": {"node": "Binary", "op": "plus", "left": %s, "right": {"node": "AttributeReference", "attribute": "basis", "subjectType": "Wachter", "source": {"snippet": "zijn basis"}}, "type": %s, "source": {"snippet": "het aantal maatgevers van de Wachter plus zijn basis"}}, "initialisation": false, "presentation": "calculation"}]}|}
+        {|{"node": "Rule", "name": "volgnummer van een wachter", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "volgnummer", "subjectType": "Wachter", "source": {"snippet": "Het volgnummer van een Wachter"}}, "value": {"node": "Binary", "op": "plus", "left": %s, "right": {"node": "AttributeReference", "attribute": "basis", "subjectType": "Wachter", "source": {"snippet": "zijn basis"}}, "type": %s, "source": {"snippet": "het aantal maatgevers van de Wachter plus zijn basis"}}, "kind": "attribute", "presentation": "calculation"}]}|}
         maatgevers number_json )
   in
   let doc ?(attributes = []) ?(consistencies = "") ?(uniquenesses = "") rule_defs =
@@ -3033,9 +3032,10 @@ let () =
    the forms of stratum 1 would leave a = 2 without a word. *)
 let () =
   let rule_def ident objective value_node precondition presentation_kind =
+    let kind = if presentation_kind = "" then "characteristic" else "attribute" in
     Printf.sprintf
-      {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "Ding", "source": {"snippet": "%s"}}, "value": %s, "condition": %s, "initialisation": false%s}]}|}
-      ident objective objective value_node precondition presentation_kind
+      {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "Ding", "source": {"snippet": "%s"}}, "value": %s, "condition": %s, "kind": "%s"%s}]}|}
+      ident objective objective value_node precondition kind presentation_kind
   in
   let greater_than n =
     Printf.sprintf
@@ -3057,7 +3057,7 @@ let () =
   in
   let doc rule_defs =
     Printf.sprintf
-      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Ding", "animate": false, "plural": "Dingen", "attributes": [{"node": "Attribute", "name": "x", "datatype": %s}, {"node": "Attribute", "name": "a", "datatype": %s}], "characteristics": [{"node": "Characteristic", "name": "m", "kind": "adjectival"}]}], "factTypes": [], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [%s], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": [], "prioritizedDefaults": []}, "diagnostics": []}|}
+      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Ding", "plural": "Dingen", "attributes": [{"node": "Attribute", "name": "x", "datatype": %s}, {"node": "Attribute", "name": "a", "datatype": %s}], "characteristics": [{"node": "Characteristic", "name": "m", "kind": "adjectival"}]}], "factTypes": [], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [%s], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": [], "prioritizedDefaults": []}, "diagnostics": []}|}
       number_json number_json (String.concat ", " rule_defs)
   in
   let case_data =
@@ -4181,7 +4181,7 @@ let () =
   in
   let doc ~objective ~base_expr =
     Printf.sprintf
-      {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"borgtarief","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"timeline":%s},{"node":"Attribute","name":"borgdeel","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"timeline":%s}],"characteristics":[{"node":"Characteristic","name":"borgplichtig","kind":"adjectival","timeline":{"node":"TimelineFacet","granularity":"month","count":1}}]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"borgdeel van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"borgdeel","subjectType":"Jutter","source":{"snippet":"Het borgdeel van een Jutter"}},"value":{"node":"BuiltinCall","kind":"timeProportionalPart","arguments":[{"node":"AttributeReference","attribute":"borgtarief","subjectType":"Jutter","source":{"snippet":"zijn borgtarief"}}],"filter":{"node":"CharacteristicCheck","characteristic":"borgplichtig","negated":false,"source":{"snippet":"gedurende de tijd dat hij borgplichtig is"}},"granularity":"month","type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"het tijdsevenredig deel per maand van zijn borgtarief gedurende de tijd dat hij borgplichtig is"}},"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+      {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"borgtarief","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"timeline":%s},{"node":"Attribute","name":"borgdeel","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"timeline":%s}],"characteristics":[{"node":"Characteristic","name":"borgplichtig","kind":"adjectival","timeline":{"node":"TimelineFacet","granularity":"month","count":1}}]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"borgdeel van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"borgdeel","subjectType":"Jutter","source":{"snippet":"Het borgdeel van een Jutter"}},"value":{"node":"BuiltinCall","kind":"timeProportionalPart","arguments":[{"node":"AttributeReference","attribute":"borgtarief","subjectType":"Jutter","source":{"snippet":"zijn borgtarief"}}],"filter":{"node":"CharacteristicCheck","characteristic":"borgplichtig","negated":false,"source":{"snippet":"gedurende de tijd dat hij borgplichtig is"}},"granularity":"month","type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"het tijdsevenredig deel per maand van zijn borgtarief gedurende de tijd dat hij borgplichtig is"}},"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
       (facet "year" base_expr) (facet "month" objective)
   in
   let case_data van up_to =
@@ -4298,19 +4298,19 @@ let () =
              c.world))
   in
   let timeline_total =
-    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"bewaarvergoeding per maand","datatype":{"node":"Date","precision":"day"},"timeline":{"node":"TimelineFacet","granularity":"month","count":1}},{"node":"Attribute","name":"bewaargeld","datatype":{"node":"Date","precision":"day"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[{"node":"UnitSystem","name":"Munt","units":[{"node":"Unit","abbreviation":"EUR","system":"Munt","canonical":"EUR","factorToCanonical":{"num":1,"den":1},"symbol":"\u20ac","spellings":["euro","euros"]}]},{"node":"UnitSystem","name":"Bewaartijd","units":[{"node":"Unit","abbreviation":"mnd","system":"Bewaartijd","canonical":"mnd","factorToCanonical":{"num":1,"den":1},"spellings":["maand"]}]}],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"bewaargeld van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"bewaargeld","subjectType":"Jutter","source":{"snippet":"Het bewaargeld van een Jutter"}},"value":{"node":"Aggregation","kind":"total","arguments":[{"node":"AttributeReference","attribute":"bewaarvergoeding per maand","subjectType":"Jutter","source":{"snippet":"zijn bewaarvergoeding per maand"}}],"elementType":"Jutter","type":{"node":"Date","precision":"day"},"source":{"snippet":"het totaal van zijn bewaarvergoeding per maand"}},"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"bewaarvergoeding per maand","datatype":{"node":"Date","precision":"day"},"timeline":{"node":"TimelineFacet","granularity":"month","count":1}},{"node":"Attribute","name":"bewaargeld","datatype":{"node":"Date","precision":"day"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[{"node":"UnitSystem","name":"Munt","units":[{"node":"Unit","abbreviation":"EUR","system":"Munt","canonical":"EUR","factorToCanonical":{"num":1,"den":1},"symbol":"\u20ac","spellings":["euro","euros"]}]},{"node":"UnitSystem","name":"Bewaartijd","units":[{"node":"Unit","abbreviation":"mnd","system":"Bewaartijd","canonical":"mnd","factorToCanonical":{"num":1,"den":1},"spellings":["maand"]}]}],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"bewaargeld van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"bewaargeld","subjectType":"Jutter","source":{"snippet":"Het bewaargeld van een Jutter"}},"value":{"node":"Aggregation","kind":"total","arguments":[{"node":"AttributeReference","attribute":"bewaarvergoeding per maand","subjectType":"Jutter","source":{"snippet":"zijn bewaarvergoeding per maand"}}],"elementType":"Jutter","type":{"node":"Date","precision":"day"},"source":{"snippet":"het totaal van zijn bewaarvergoeding per maand"}},"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
   in
   let clip_fold =
-    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"wachtvergoeding per maand","datatype":{"node":"Date","precision":"day"},"timeline":{"node":"TimelineFacet","granularity":"month","count":1}}],"characteristics":[{"node":"Characteristic","name":"wachtplichtig","kind":"adjectival","timeline":{"node":"TimelineFacet","granularity":"month","count":1}}]},{"node":"ObjectType","name":"Klipjutter","supertype":"Jutter","animate":true,"plural":"Klipjutters","attributes":[{"node":"Attribute","name":"wachtsom","datatype":{"node":"Date","precision":"day"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"wachtsom van een klipjutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"wachtsom","subjectType":"Klipjutter","source":{"snippet":"De wachtsom van een Klipjutter"}},"value":{"node":"Aggregation","kind":"total","arguments":[{"node":"AttributeReference","attribute":"wachtvergoeding per maand","subjectType":"Klipjutter","source":{"snippet":"zijn wachtvergoeding per maand"}}],"elementType":"Klipjutter","filter":{"node":"CharacteristicCheck","characteristic":"wachtplichtig","negated":false,"source":{"snippet":"gedurende de tijd dat hij wachtplichtig is"}},"type":{"node":"Date","precision":"day"},"source":{"snippet":"het totaal van zijn wachtvergoeding per maand gedurende de tijd dat hij wachtplichtig is"}},"initialisation":false,"presentation":"equation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"wachtvergoeding per maand","datatype":{"node":"Date","precision":"day"},"timeline":{"node":"TimelineFacet","granularity":"month","count":1}}],"characteristics":[{"node":"Characteristic","name":"wachtplichtig","kind":"adjectival","timeline":{"node":"TimelineFacet","granularity":"month","count":1}}]},{"node":"ObjectType","name":"Klipjutter","supertype":"Jutter","animate":true,"plural":"Klipjutters","attributes":[{"node":"Attribute","name":"wachtsom","datatype":{"node":"Date","precision":"day"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"wachtsom van een klipjutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"wachtsom","subjectType":"Klipjutter","source":{"snippet":"De wachtsom van een Klipjutter"}},"value":{"node":"Aggregation","kind":"total","arguments":[{"node":"AttributeReference","attribute":"wachtvergoeding per maand","subjectType":"Klipjutter","source":{"snippet":"zijn wachtvergoeding per maand"}}],"elementType":"Klipjutter","filter":{"node":"CharacteristicCheck","characteristic":"wachtplichtig","negated":false,"source":{"snippet":"gedurende de tijd dat hij wachtplichtig is"}},"type":{"node":"Date","precision":"day"},"source":{"snippet":"het totaal van zijn wachtvergoeding per maand gedurende de tijd dat hij wachtplichtig is"}},"kind": "attribute","presentation":"equation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
   in
   let prorata =
-    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"borgtarief","datatype":{"node":"Date","precision":"day"},"timeline":{"node":"TimelineFacet","granularity":"year","count":1}},{"node":"Attribute","name":"borgdeel","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"timeline":{"node":"TimelineFacet","granularity":"month","count":1}}],"characteristics":[{"node":"Characteristic","name":"borgplichtig","kind":"adjectival","timeline":{"node":"TimelineFacet","granularity":"month","count":1}}]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"borgdeel van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"borgdeel","subjectType":"Jutter","source":{"snippet":"Het borgdeel van een Jutter"}},"value":{"node":"BuiltinCall","kind":"timeProportionalPart","arguments":[{"node":"AttributeReference","attribute":"borgtarief","subjectType":"Jutter","source":{"snippet":"zijn borgtarief"}}],"filter":{"node":"CharacteristicCheck","characteristic":"borgplichtig","negated":false,"source":{"snippet":"gedurende de tijd dat hij borgplichtig is"}},"granularity":"month","type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"het tijdsevenredig deel per maand van zijn borgtarief gedurende de tijd dat hij borgplichtig is"}},"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"borgtarief","datatype":{"node":"Date","precision":"day"},"timeline":{"node":"TimelineFacet","granularity":"year","count":1}},{"node":"Attribute","name":"borgdeel","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"timeline":{"node":"TimelineFacet","granularity":"month","count":1}}],"characteristics":[{"node":"Characteristic","name":"borgplichtig","kind":"adjectival","timeline":{"node":"TimelineFacet","granularity":"month","count":1}}]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"borgdeel van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"borgdeel","subjectType":"Jutter","source":{"snippet":"Het borgdeel van een Jutter"}},"value":{"node":"BuiltinCall","kind":"timeProportionalPart","arguments":[{"node":"AttributeReference","attribute":"borgtarief","subjectType":"Jutter","source":{"snippet":"zijn borgtarief"}}],"filter":{"node":"CharacteristicCheck","characteristic":"borgplichtig","negated":false,"source":{"snippet":"gedurende de tijd dat hij borgplichtig is"}},"granularity":"month","type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"het tijdsevenredig deel per maand van zijn borgtarief gedurende de tijd dat hij borgplichtig is"}},"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
   in
   let set_source_sum =
-    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"vondstdagensom","datatype":{"node":"Date","precision":"day"}}],"characteristics":[]},{"node":"ObjectType","name":"Vondst","animate":false,"plural":"Vondsten","attributes":[{"node":"Attribute","name":"vondstdatum","datatype":{"node":"Date","precision":"day"},"plural":"vondstdata"}],"characteristics":[]}],"factTypes":[{"node":"FactType","name":"vondstaanmelding","reciprocal":false,"roles":[{"node":"Role","name":"aanmelder","objectType":"Jutter","many":false},{"node":"Role","name":"vondst","objectType":"Vondst","plural":"vondsten","many":true}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"vondstdagensom van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"vondstdagensom","subjectType":"Jutter","source":{"snippet":"De vondstdagensom van een Jutter"}},"value":{"node":"Aggregation","kind":"sum","arguments":[{"node":"AttributeReference","attribute":"vondstdatum","subjectType":"Vondst","source":{"snippet":"de vondstdatum van alle vondsten van de Jutter"}}],"elementType":"Vondst","sourceRole":{"node":"RoleBinding","factType":"vondstaanmelding","role":"vondst"},"type":{"node":"Date","precision":"day"},"source":{"snippet":"de som van de vondstdatum van alle vondsten van de Jutter"}},"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"vondstdagensom","datatype":{"node":"Date","precision":"day"}}],"characteristics":[]},{"node":"ObjectType","name":"Vondst","plural":"Vondsten","attributes":[{"node":"Attribute","name":"vondstdatum","datatype":{"node":"Date","precision":"day"},"plural":"vondstdata"}],"characteristics":[]}],"factTypes":[{"node":"FactType","name":"vondstaanmelding","reciprocal":false,"roles":[{"node":"Role","name":"aanmelder","objectType":"Jutter","many":false},{"node":"Role","name":"vondst","objectType":"Vondst","plural":"vondsten","many":true}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"vondstdagensom van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"vondstdagensom","subjectType":"Jutter","source":{"snippet":"De vondstdagensom van een Jutter"}},"value":{"node":"Aggregation","kind":"sum","arguments":[{"node":"AttributeReference","attribute":"vondstdatum","subjectType":"Vondst","source":{"snippet":"de vondstdatum van alle vondsten van de Jutter"}}],"elementType":"Vondst","sourceRole":{"node":"RoleBinding","factType":"vondstaanmelding","role":"vondst"},"type":{"node":"Date","precision":"day"},"source":{"snippet":"de som van de vondstdatum van alle vondsten van de Jutter"}},"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
   in
   let set_source_total =
-    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"vondstdagentotaal","datatype":{"node":"Date","precision":"day"}}],"characteristics":[]},{"node":"ObjectType","name":"Vondst","animate":false,"plural":"Vondsten","attributes":[{"node":"Attribute","name":"vondstdatum","datatype":{"node":"Date","precision":"day"},"plural":"vondstdata"}],"characteristics":[]}],"factTypes":[{"node":"FactType","name":"vondstaanmelding","reciprocal":false,"roles":[{"node":"Role","name":"aanmelder","objectType":"Jutter","many":false},{"node":"Role","name":"vondst","objectType":"Vondst","plural":"vondsten","many":true}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"vondstdagentotaal van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"vondstdagentotaal","subjectType":"Jutter","source":{"snippet":"Het vondstdagentotaal van een Jutter"}},"value":{"node":"Aggregation","kind":"total","arguments":[{"node":"AttributeReference","attribute":"vondstdatum","subjectType":"Vondst","source":{"snippet":"de vondstdatum van alle vondsten van de Jutter"}}],"elementType":"Vondst","sourceRole":{"node":"RoleBinding","factType":"vondstaanmelding","role":"vondst"},"type":{"node":"Date","precision":"day"},"source":{"snippet":"het totaal van de vondstdatum van alle vondsten van de Jutter"}},"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"vondstdagentotaal","datatype":{"node":"Date","precision":"day"}}],"characteristics":[]},{"node":"ObjectType","name":"Vondst","plural":"Vondsten","attributes":[{"node":"Attribute","name":"vondstdatum","datatype":{"node":"Date","precision":"day"},"plural":"vondstdata"}],"characteristics":[]}],"factTypes":[{"node":"FactType","name":"vondstaanmelding","reciprocal":false,"roles":[{"node":"Role","name":"aanmelder","objectType":"Jutter","many":false},{"node":"Role","name":"vondst","objectType":"Vondst","plural":"vondsten","many":true}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"vondstdagentotaal van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"vondstdagentotaal","subjectType":"Jutter","source":{"snippet":"Het vondstdagentotaal van een Jutter"}},"value":{"node":"Aggregation","kind":"total","arguments":[{"node":"AttributeReference","attribute":"vondstdatum","subjectType":"Vondst","source":{"snippet":"de vondstdatum van alle vondsten van de Jutter"}}],"elementType":"Vondst","sourceRole":{"node":"RoleBinding","factType":"vondstaanmelding","role":"vondst"},"type":{"node":"Date","precision":"day"},"source":{"snippet":"het totaal van de vondstdatum van alle vondsten van de Jutter"}},"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
   in
   let set_source_case =
     {|{ "format": "uchar-case-v0", "asOfDate": null,
@@ -5020,7 +5020,7 @@ let () =
   let read a = Printf.sprintf {|{"node":"AttributeReference","attribute":"%s","subjectType":"Vangstverdeling","source":{"snippet":"%s"}}|} a a in
   let doc =
     Printf.sprintf
-      {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vangstverdeling","animate":false,"plural":"Vangstverdelingen","attributes":[{"node":"Attribute","name":"vangst","datatype":%s},{"node":"Attribute","name":"jutters","datatype":%s},{"node":"Attribute","name":"aandeel","datatype":%s}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"aandeel","versions":[{"validity":{"node":"Validity"},"target":%s,"value":{"node":"Binary","op":"dividedBy","left":%s,"right":%s,"type":%s,"source":{"snippet":"vangst / jutters"}},"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+      {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vangstverdeling","plural":"Vangstverdelingen","attributes":[{"node":"Attribute","name":"vangst","datatype":%s},{"node":"Attribute","name":"jutters","datatype":%s},{"node":"Attribute","name":"aandeel","datatype":%s}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"aandeel","versions":[{"validity":{"node":"Validity"},"target":%s,"value":{"node":"Binary","op":"dividedBy","left":%s,"right":%s,"type":%s,"source":{"snippet":"vangst / jutters"}},"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
       whole whole unbounded (read "aandeel") (read "vangst") (read "jutters") unbounded
   in
   let case_data =
@@ -6234,7 +6234,7 @@ let () =
   in
   let doc ~timeline_target value_node =
     Printf.sprintf
-      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Jutter", "animate": true, "plural": "Jutters", "attributes": [{"node": "Attribute", "name": "strandloon", "datatype": %s%s}, {"node": "Attribute", "name": "stormtoeslag", "datatype": %s%s}, {"node": "Attribute", "name": "uitkomst", "datatype": %s%s}], "characteristics": []}, {"node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten", "attributes": [{"node": "Attribute", "name": "opbrengst", "datatype": %s%s}], "characteristics": []}], "factTypes": [{"node": "FactType", "name": "aanmelding", "reciprocal": false, "roles": [{"node": "Role", "name": "aanmeldende jutter", "objectType": "Jutter", "many": false}, {"node": "Role", "name": "vondst", "objectType": "Vondst", "plural": "vondsten", "many": true}]}], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [{"node": "Rule", "name": "uitkomst van een jutter", "versions": [{"validity": {"node": "Validity"}, "target": %s, "value": %s, "initialisation": false, "presentation": "calculation"}]}], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": []}, "diagnostics": []}|}
+      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Jutter", "animate": true, "plural": "Jutters", "attributes": [{"node": "Attribute", "name": "strandloon", "datatype": %s%s}, {"node": "Attribute", "name": "stormtoeslag", "datatype": %s%s}, {"node": "Attribute", "name": "uitkomst", "datatype": %s%s}], "characteristics": []}, {"node": "ObjectType", "name": "Vondst", "plural": "Vondsten", "attributes": [{"node": "Attribute", "name": "opbrengst", "datatype": %s%s}], "characteristics": []}], "factTypes": [{"node": "FactType", "name": "aanmelding", "reciprocal": false, "roles": [{"node": "Role", "name": "aanmeldende jutter", "objectType": "Jutter", "many": false}, {"node": "Role", "name": "vondst", "objectType": "Vondst", "plural": "vondsten", "many": true}]}], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [{"node": "Rule", "name": "uitkomst van een jutter", "versions": [{"validity": {"node": "Validity"}, "target": %s, "value": %s, "kind": "attribute", "presentation": "calculation"}]}], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": []}, "diagnostics": []}|}
       number_value monthly number_value monthly number_value
       (if timeline_target then monthly else "")
       number_value monthly (read "uitkomst" "Jutter") value_node
@@ -6790,7 +6790,7 @@ let () =
     { empty_doc with
       object_types = [ vondst ];
       resolved_rules =
-        [ rr "vergoeding van een vondst" Calculation
+        [ rr "vergoeding van een vondst" Rule_attribute
             (Some (aref "vergoeding" "Vondst"))
             (Some prorata) (Some cond) ] }
   in
@@ -6889,7 +6889,7 @@ let () =
         [ (let n, o = ot "Vondst" [] [ "geborgen" ] in
            (n, { o with characteristic_granularity = [ ("geborgen", Some Ir_v0.Ast.Year) ] })) ];
       resolved_rules =
-        [ rr "berging van een vondst" Characteristic_attribution
+        [ rr "berging van een vondst" Rule_characteristic
             (Some (aref "geborgen" "Vondst"))
             (Some (litv "waar" Boolean))
             (Some cond) ] }
@@ -6940,7 +6940,7 @@ let () =
     { empty_doc with
       object_types = [ vondst ];
       resolved_rules =
-        [ rr "zomerdagen van een vondst" Equation
+        [ rr "zomerdagen van een vondst" Rule_attribute
             (Some (aref "zomerdagen" "Vondst"))
             (Some day_count) (Some window) ] }
   in
@@ -7256,7 +7256,7 @@ let () =
    the voorrang, as the table pins them. *)
 let () =
   let doc =
-    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vergunning","animate":false,"plural":"Vergunningen","attributes":[{"node":"Attribute","name":"ingangsdag","datatype":{"node":"Date","precision":"day"}},{"node":"Attribute","name":"tarief","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"hoogste latere tarief","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[{"node":"Characteristic","name":"voorrang","kind":"possessive"}]},{"node":"ObjectType","name":"Register","animate":false,"plural":"Registers","attributes":[{"node":"Attribute","name":"nummer","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[{"node":"FactType","name":"registerinschrijving","reciprocal":false,"roles":[{"node":"Role","name":"register","objectType":"Register","many":false},{"node":"Role","name":"vergunning","objectType":"Vergunning","plural":"vergunningen","many":true}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"hoogste latere tarief","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"hoogste latere tarief","subjectType":"Vergunning","source":{"snippet":"Het hoogste latere tarief van een Vergunning"}},"value":{"node":"Aggregation","kind":"maximum","arguments":[{"node":"AttributeReference","attribute":"tarief","subjectType":"Vergunning","source":{"snippet":"het tarief"}}],"elementType":"Vergunning","filter":{"node":"Compound","quantifier":"all","threshold":0,"parts":[{"node":"IdentityCheck","anchor":"form","negated":true,"source":{"snippet":"hij is niet de Vergunning zelf"}},{"node":"Comparison","op":"later","left":{"node":"AttributeReference","attribute":"ingangsdag","subjectType":"Vergunning","source":{"snippet":"zijn ingangsdag"}},"right":{"node":"AttributeReference","attribute":"ingangsdag","subjectType":"Vergunning","anchor":"form","source":{"snippet":"de ingangsdag van de Vergunning zelf"}},"source":{"snippet":"zijn ingangsdag is later dan de ingangsdag van de Vergunning zelf"}}],"source":{"snippet":"aan alle volgende voorwaarden voldoen: - hij is niet de Vergunning zelf - zijn ingangsdag is later dan de ingangsdag van de Vergunning zelf"}},"sourcePath":[{"node":"RoleBinding","factType":"registerinschrijving","role":"register"},{"node":"RoleBinding","factType":"registerinschrijving","role":"vergunning"}],"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"de maximale waarde van het tarief van alle vergunningen van het register van de Vergunning die aan alle volgende voorwaarden voldoen"}},"initialisation":false,"presentation":"calculation"}]},{"node":"Rule","name":"voorrang","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"voorrang","subjectType":"Vergunning","source":{"snippet":"Een Vergunning heeft de voorrang"}},"value":{"node":"Literal","value":{"boolean":true},"type":{"node":"Boolean"},"source":{"snippet":"waar"}},"condition":{"node":"QuantifierFold","quantifier":"all","elementType":"Vergunning","filter":{"node":"IdentityCheck","anchor":"form","negated":true,"source":{"snippet":"die niet de Vergunning zelf zijn"}},"test":{"node":"Comparison","op":"later","left":{"node":"AttributeReference","attribute":"ingangsdag","subjectType":"Vergunning","source":{"snippet":"de ingangsdag"}},"right":{"node":"AttributeReference","attribute":"ingangsdag","subjectType":"Vergunning","anchor":"form","source":{"snippet":"de ingangsdag van de Vergunning zelf"}},"source":{"snippet":"later is dan de ingangsdag van de Vergunning zelf"}},"source":{"snippet":"de ingangsdag van alle vergunningen van het register van de Vergunning die niet de Vergunning zelf zijn later is dan de ingangsdag van de Vergunning zelf"},"sourcePath":[{"node":"RoleBinding","factType":"registerinschrijving","role":"register"},{"node":"RoleBinding","factType":"registerinschrijving","role":"vergunning"}]},"initialisation":false}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vergunning","plural":"Vergunningen","attributes":[{"node":"Attribute","name":"ingangsdag","datatype":{"node":"Date","precision":"day"}},{"node":"Attribute","name":"tarief","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"hoogste latere tarief","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[{"node":"Characteristic","name":"voorrang","kind":"possessive"}]},{"node":"ObjectType","name":"Register","plural":"Registers","attributes":[{"node":"Attribute","name":"nummer","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[{"node":"FactType","name":"registerinschrijving","reciprocal":false,"roles":[{"node":"Role","name":"register","objectType":"Register","many":false},{"node":"Role","name":"vergunning","objectType":"Vergunning","plural":"vergunningen","many":true}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"hoogste latere tarief","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"hoogste latere tarief","subjectType":"Vergunning","source":{"snippet":"Het hoogste latere tarief van een Vergunning"}},"value":{"node":"Aggregation","kind":"maximum","arguments":[{"node":"AttributeReference","attribute":"tarief","subjectType":"Vergunning","source":{"snippet":"het tarief"}}],"elementType":"Vergunning","filter":{"node":"Compound","quantifier":"all","threshold":0,"parts":[{"node":"IdentityCheck","anchor":"form","negated":true,"source":{"snippet":"hij is niet de Vergunning zelf"}},{"node":"Comparison","op":"later","left":{"node":"AttributeReference","attribute":"ingangsdag","subjectType":"Vergunning","source":{"snippet":"zijn ingangsdag"}},"right":{"node":"AttributeReference","attribute":"ingangsdag","subjectType":"Vergunning","anchor":"form","source":{"snippet":"de ingangsdag van de Vergunning zelf"}},"source":{"snippet":"zijn ingangsdag is later dan de ingangsdag van de Vergunning zelf"}}],"source":{"snippet":"aan alle volgende voorwaarden voldoen: - hij is niet de Vergunning zelf - zijn ingangsdag is later dan de ingangsdag van de Vergunning zelf"}},"sourcePath":[{"node":"RoleBinding","factType":"registerinschrijving","role":"register"},{"node":"RoleBinding","factType":"registerinschrijving","role":"vergunning"}],"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"de maximale waarde van het tarief van alle vergunningen van het register van de Vergunning die aan alle volgende voorwaarden voldoen"}},"kind": "attribute","presentation":"calculation"}]},{"node":"Rule","name":"voorrang","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"voorrang","subjectType":"Vergunning","source":{"snippet":"Een Vergunning heeft de voorrang"}},"value":{"node":"Literal","value":{"boolean":true},"type":{"node":"Boolean"},"source":{"snippet":"waar"}},"condition":{"node":"QuantifierFold","quantifier":"all","elementType":"Vergunning","filter":{"node":"IdentityCheck","anchor":"form","negated":true,"source":{"snippet":"die niet de Vergunning zelf zijn"}},"test":{"node":"Comparison","op":"later","left":{"node":"AttributeReference","attribute":"ingangsdag","subjectType":"Vergunning","source":{"snippet":"de ingangsdag"}},"right":{"node":"AttributeReference","attribute":"ingangsdag","subjectType":"Vergunning","anchor":"form","source":{"snippet":"de ingangsdag van de Vergunning zelf"}},"source":{"snippet":"later is dan de ingangsdag van de Vergunning zelf"}},"source":{"snippet":"de ingangsdag van alle vergunningen van het register van de Vergunning die niet de Vergunning zelf zijn later is dan de ingangsdag van de Vergunning zelf"},"sourcePath":[{"node":"RoleBinding","factType":"registerinschrijving","role":"register"},{"node":"RoleBinding","factType":"registerinschrijving","role":"vergunning"}]},"kind": "characteristic"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
   in
   let register label =
     Printf.sprintf
@@ -7347,7 +7347,7 @@ let () =
   let i = find 0 in
   let outside =
     String.sub doc 0 i
-    ^ {|"condition":{"node":"IdentityCheck","anchor":"form","negated":true,"source":{"snippet":"hij is niet de Vergunning zelf"}},"initialisation":false}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+    ^ {|"condition":{"node":"IdentityCheck","anchor":"form","negated":true,"source":{"snippet":"hij is niet de Vergunning zelf"}},"kind": "characteristic"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
   in
   expect_fault_msg "WV-3.4a-anchor-identity-outside-a-filter"
     (fun () -> ignore (evaluate outside [ "R1" ] [ ("V4", "R1", Some "2026-01-01", 10) ]))
@@ -7363,7 +7363,7 @@ let () =
    value as the table pins it, and the channel: empty, or that one fact. *)
 let () =
   let doc =
-    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vergunning","animate":false,"plural":"Vergunningen","attributes":[{"node":"Attribute","name":"tarief","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"teller","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"hoogste tarief boven eigen teller","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[]},{"node":"ObjectType","name":"Register","animate":false,"plural":"Registers","attributes":[{"node":"Attribute","name":"nummer","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[{"node":"FactType","name":"registerinschrijving","reciprocal":false,"roles":[{"node":"Role","name":"register","objectType":"Register","many":false},{"node":"Role","name":"vergunning","objectType":"Vergunning","plural":"vergunningen","many":true}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"hoogste tarief boven eigen teller","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"hoogste tarief boven eigen teller","subjectType":"Vergunning","source":{"snippet":"De hoogste tarief boven eigen teller van een Vergunning"}},"value":{"node":"Aggregation","kind":"maximum","arguments":[{"node":"AttributeReference","attribute":"tarief","subjectType":"Vergunning","source":{"snippet":"het tarief"}}],"elementType":"Vergunning","filter":{"node":"Compound","quantifier":"all","threshold":0,"parts":[{"node":"IdentityCheck","anchor":"form","negated":true,"source":{"snippet":"hij is niet de Vergunning zelf"}},{"node":"Comparison","op":"greater","left":{"node":"Binary","op":"dividedBy","left":{"node":"AttributeReference","attribute":"tarief","subjectType":"Vergunning","source":{"snippet":"zijn tarief"}},"right":{"node":"AttributeReference","attribute":"teller","subjectType":"Vergunning","anchor":"form","source":{"snippet":"de teller van de Vergunning zelf"}},"type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"zijn tarief gedeeld door de teller van de Vergunning zelf"}},"right":{"node":"Literal","value":{"number":"1"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"1"}},"source":{"snippet":"zijn tarief gedeeld door de teller van de Vergunning zelf is groter dan 1"}}],"source":{"snippet":"aan alle volgende voorwaarden voldoen: hij is niet de Vergunning zelf; zijn tarief gedeeld door de teller van de Vergunning zelf is groter dan 1"}},"sourcePath":[{"node":"RoleBinding","factType":"registerinschrijving","role":"register"},{"node":"RoleBinding","factType":"registerinschrijving","role":"vergunning"}],"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"de maximale waarde van het tarief van alle vergunningen van het register van de Vergunning"}},"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vergunning","plural":"Vergunningen","attributes":[{"node":"Attribute","name":"tarief","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"teller","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"hoogste tarief boven eigen teller","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[]},{"node":"ObjectType","name":"Register","plural":"Registers","attributes":[{"node":"Attribute","name":"nummer","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[{"node":"FactType","name":"registerinschrijving","reciprocal":false,"roles":[{"node":"Role","name":"register","objectType":"Register","many":false},{"node":"Role","name":"vergunning","objectType":"Vergunning","plural":"vergunningen","many":true}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"hoogste tarief boven eigen teller","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"hoogste tarief boven eigen teller","subjectType":"Vergunning","source":{"snippet":"De hoogste tarief boven eigen teller van een Vergunning"}},"value":{"node":"Aggregation","kind":"maximum","arguments":[{"node":"AttributeReference","attribute":"tarief","subjectType":"Vergunning","source":{"snippet":"het tarief"}}],"elementType":"Vergunning","filter":{"node":"Compound","quantifier":"all","threshold":0,"parts":[{"node":"IdentityCheck","anchor":"form","negated":true,"source":{"snippet":"hij is niet de Vergunning zelf"}},{"node":"Comparison","op":"greater","left":{"node":"Binary","op":"dividedBy","left":{"node":"AttributeReference","attribute":"tarief","subjectType":"Vergunning","source":{"snippet":"zijn tarief"}},"right":{"node":"AttributeReference","attribute":"teller","subjectType":"Vergunning","anchor":"form","source":{"snippet":"de teller van de Vergunning zelf"}},"type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"zijn tarief gedeeld door de teller van de Vergunning zelf"}},"right":{"node":"Literal","value":{"number":"1"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"1"}},"source":{"snippet":"zijn tarief gedeeld door de teller van de Vergunning zelf is groter dan 1"}}],"source":{"snippet":"aan alle volgende voorwaarden voldoen: hij is niet de Vergunning zelf; zijn tarief gedeeld door de teller van de Vergunning zelf is groter dan 1"}},"sourcePath":[{"node":"RoleBinding","factType":"registerinschrijving","role":"register"},{"node":"RoleBinding","factType":"registerinschrijving","role":"vergunning"}],"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"de maximale waarde van het tarief van alle vergunningen van het register van de Vergunning"}},"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
   in
   let rule = "hoogste tarief boven eigen teller" in
   let write suffix body_text =
@@ -8047,7 +8047,7 @@ let () =
         [ ot "Wacht"
             [ ("ploegomvang", Some num0); ("vangstwaarde", Some num0); ("merk", Some num0) ] [] ];
       resolved_rules =
-        [ rr "merk" Equation
+        [ rr "merk" Rule_attribute
             (Some (aref "merk" "Wacht"))
             (Some (litv "1" num0))
             (Some (Compound { quantifier_kind; cutoff; components = [ member1 op1; member2 ]; source_name = None }));
@@ -8092,7 +8092,7 @@ let () =
   let naked : Ir_v0.Ast.document =
     { (doc_of All 0 Not_equal) with
       resolved_rules =
-        [ rr "merk" Equation
+        [ rr "merk" Rule_attribute
             (Some (aref "merk" "Wacht"))
             (Some (litv "1" num0))
             (Some (Compound { quantifier_kind = All; cutoff = 0; components = [ member2 ]; source_name = None }));
@@ -8119,7 +8119,7 @@ let () =
         [ ot "Wacht"
             [ ("ploegomvang", Some num0); ("vangstwaarde", Some num0); ("merk", Some num0) ] [] ];
       resolved_rules =
-        [ rr "merk" Equation
+        [ rr "merk" Rule_attribute
             (Some (aref "merk" "Wacht"))
             (Some (litv "1" num0))
             (Some (Compound { quantifier_kind; cutoff; components; source_name = None }));
@@ -8217,7 +8217,7 @@ let () =
       object_types = [ ot "Vangst" [ ("teller", Some num0); ("uitkomst", Some num0) ] [] ];
       function_defs = fds;
       resolved_rules =
-        [ rr "uitkomst van een vangst" Equation
+        [ rr "uitkomst van een vangst" Rule_attribute
             (Some (aref "uitkomst" "Vangst"))
             (Some value_node) cond ];
     }
@@ -8477,7 +8477,7 @@ let () =
       (* the bare rule on the SUPERTYPE: extensional quantification makes it
          fire for a subtype instance too (ch. 2.2) *)
       resolved_rules =
-        [ rr "registratiekosten van een strandrecht" Calculation
+        [ rr "registratiekosten van een strandrecht" Rule_attribute
             (Some (aref "registratiekosten" "Strandrecht"))
             (Some (litv "5.00" amount)) None ];
       prioritized_defaults =
@@ -8665,7 +8665,7 @@ let () =
   let doc_e =
     { empty_doc with object_types = types;
       resolved_rules =
-        [ rr "uitkering van een wrakrecht" Calculation
+        [ rr "uitkering van een wrakrecht" Rule_attribute
             (Some (aref "uitkering" "Wrakrecht")) (Some (litv "7.00" amount)) None ];
       prioritized_defaults =
         [ cluster "Strandrecht" [ d (kc "betwist") "99.00"; d always "30.00" ] ] }
@@ -8683,7 +8683,7 @@ let () =
   let doc_f =
     { empty_doc with object_types = types;
       resolved_rules =
-        [ rr "uitkering van een strandrecht" Calculation
+        [ rr "uitkering van een strandrecht" Rule_attribute
             (Some (aref "uitkering" "Strandrecht")) (Some (litv "30.00" amount)) None ];
       prioritized_defaults =
         [ cluster "Wrakrecht" [ d (kc "betwist") "99.00"; d always "20.00" ] ] }
@@ -8697,7 +8697,7 @@ let () =
   let doc_bare =
     { empty_doc with object_types = types;
       resolved_rules =
-        [ rr "uitkering van een strandrecht" Calculation
+        [ rr "uitkering van een strandrecht" Rule_attribute
             (Some (aref "uitkering" "Strandrecht")) (Some (litv "30.00" amount)) None ] }
   in
   expect_num "WV-7.10-f-kale-regel-blijft-de-staande-norm" (run doc_bare "Wrakrecht" []) "30.00";
@@ -8712,7 +8712,7 @@ let () =
   let doc_window =
     { empty_doc with object_types = types;
       resolved_rules =
-        [ { (rr "uitkering van een wrakrecht" Calculation
+        [ { (rr "uitkering van een wrakrecht" Rule_attribute
                (Some (aref "uitkering" "Wrakrecht")) (Some (litv "7.00" amount)) None)
             with rr_validity = Some { valid_from = Some "2020-01-01"; valid_to = None } } ];
       prioritized_defaults =
@@ -8862,7 +8862,7 @@ let () =
     { empty_doc with
       object_types = types;
       resolved_rules =
-        [ rr "boete van een wrakvondst" Calculation
+        [ rr "boete van een wrakvondst" Rule_attribute
             (Some (aref "boete" "Wrakvondst"))
             (Some (litv "7" num0))
             (Some
@@ -9566,7 +9566,7 @@ let () =
     { empty_doc with
       object_types = [ ot "Melding" [ ("heffing", Some amount) ] [] ];
       resolved_rules =
-        [ { (rr "heffing in 2026" Calculation (Some (aref "heffing" "Melding"))
+        [ { (rr "heffing in 2026" Rule_attribute (Some (aref "heffing" "Melding"))
                (Some (litv "125" amount)) None)
             with rr_validity = Some { valid_from = starting_at; valid_to = up_to } } ] }
   in
@@ -10265,7 +10265,7 @@ let () =
     { empty_doc with
       object_types = [ recht ];
       resolved_rules =
-        [ rr "geen herleving" Characteristic_attribution
+        [ rr "geen herleving" Rule_characteristic
             (Some (aref "herleefd" "Recht"))
             (Some value_node) (Some (characteristic "nieuw recht ontstaan")) ] }
   in
@@ -10322,7 +10322,7 @@ let () =
     { empty_doc with
       object_types = [ jutter ];
       resolved_rules =
-        [ rr "aantal als kenmerk" Characteristic_attribution
+        [ rr "aantal als kenmerk" Rule_characteristic
             (Some (aref "aantal aangemelde vondsten" "Jutter"))
             (Some (litv "onwaar" Ir_v0.Ast.Boolean)) None ] }
   in
@@ -10356,7 +10356,7 @@ let () =
       empty_doc with
       object_types = [ persoon; jutter ];
       resolved_rules =
-        [ rr "tweede leeftijd" Calculation (Some (aref "tweede leeftijd" "Jutter")) (Some value_node) None ];
+        [ rr "tweede leeftijd" Rule_attribute (Some (aref "tweede leeftijd" "Jutter")) (Some value_node) None ];
     }
   in
   let run value_node =
@@ -10400,7 +10400,7 @@ let () =
   let doc value_node : Ir_v0.Ast.document =
     { empty_doc with
       object_types = [ ot "Jutter" [ ("jaar", Some num0); ("basis", Some num0) ] [] ];
-      resolved_rules = [ rr "jaar" Calculation (Some (aref "jaar" "Jutter")) (Some value_node) None ] }
+      resolved_rules = [ rr "jaar" Rule_attribute (Some (aref "jaar" "Jutter")) (Some value_node) None ] }
   in
   let run value_node =
     Eval.evaluate (env_of (doc value_node)) (World.add_instance World.empty (inst "J1" "Jutter" []))
@@ -10434,7 +10434,7 @@ let () =
   let doc value_node : Ir_v0.Ast.document =
     { empty_doc with
       object_types = [ ot "Jutter" [ ("aantal", Some num0) ] [] ];
-      resolved_rules = [ rr "aantal" Calculation (Some (aref "aantal" "Jutter")) (Some value_node) None ] }
+      resolved_rules = [ rr "aantal" Rule_attribute (Some (aref "aantal" "Jutter")) (Some value_node) None ] }
   in
   let run value_node =
     Eval.evaluate (env_of (doc value_node)) (World.add_instance World.empty (inst "J1" "Jutter" []))
@@ -10461,7 +10461,7 @@ let () =
     { empty_doc with
       object_types = [ ot "Jutter" [ ("peildatum", Some Date_in_days) ] [] ];
       resolved_rules =
-        [ rr "peildatum" Equation (Some (aref "peildatum" "Jutter")) (Some value_node) None ] }
+        [ rr "peildatum" Rule_attribute (Some (aref "peildatum" "Jutter")) (Some value_node) None ] }
   in
   let run_date value_node =
     Eval.evaluate
@@ -10509,8 +10509,8 @@ let () =
               ("aantal verstreken penningjaren", Some num0) ]
             [] ];
       resolved_rules =
-        [ rr "meldjaar" Equation (Some (aref "meldjaar" "Vondst")) (Some assessment_year) None;
-          rr "aantal verstreken penningjaren" Calculation
+        [ rr "meldjaar" Rule_attribute (Some (aref "meldjaar" "Vondst")) (Some assessment_year) None;
+          rr "aantal verstreken penningjaren" Rule_attribute
             (Some (aref "aantal verstreken penningjaren" "Vondst"))
             (Some
                (Binary
@@ -10563,7 +10563,7 @@ let () =
   let irf = Filename.temp_file "ref-wf034" ".ir.json" in
   let oc = open_out irf in
   output_string oc
-    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"heffing","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"heffing van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"heffing","subjectType":"Jutter","source":{"snippet":"De heffing"}},"value":{"node":"VariableReference","name":"x","source":{"snippet":"x"}},"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|};
+    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"heffing","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"heffing van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"heffing","subjectType":"Jutter","source":{"snippet":"De heffing"}},"value":{"node":"VariableReference","name":"x","source":{"snippet":"x"}},"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|};
   close_out oc;
   let finding =
     List.map
@@ -10597,7 +10597,7 @@ let () =
     let doc =
       { empty_doc with
         object_types = [ ot "Jutter" [ ("aantal", Some num0) ] [] ];
-        resolved_rules = [ rr "aantal" Calculation (Some (aref "aantal" "Jutter")) (Some value_node) None ] }
+        resolved_rules = [ rr "aantal" Rule_attribute (Some (aref "aantal" "Jutter")) (Some value_node) None ] }
     in
     Eval.evaluate (env_of doc) (World.add_instance World.empty (inst "J1" "Jutter" []))
   in
@@ -10635,7 +10635,7 @@ let () =
     { empty_doc with
       object_types =
         [ ot "Jutter" [ ("van", Some Date_in_days); ("tot", Some Date_in_days); ("spanne", Some vadem) ] [] ];
-      resolved_rules = [ rr "spanne" Calculation (Some (aref "spanne" "Jutter")) (Some (extent kind)) None ] }
+      resolved_rules = [ rr "spanne" Rule_attribute (Some (aref "spanne" "Jutter")) (Some (extent kind)) None ] }
   in
   List.iter
     (fun (name, kind) ->
@@ -10678,7 +10678,7 @@ let () =
               [ ("van", Some Date_in_days); ("tot", Some Date_in_days); ("moment", Some Date_time_type);
                 ("spanne", Some (counted ~u:"jr" ())) ]
               [] ];
-        resolved_rules = [ rr "spanne" Calculation (Some (aref "spanne" "Jutter")) (Some value_node) None ] }
+        resolved_rules = [ rr "spanne" Rule_attribute (Some (aref "spanne" "Jutter")) (Some value_node) None ] }
     in
     Eval.evaluate (env_of doc)
       (World.add_instance World.empty
@@ -10727,7 +10727,7 @@ let () =
       { empty_doc with
         object_types =
           [ ot "Getij" [ ("dag", Some Date_in_days); ("moment", Some Date_time_type); ("doel", Some objective) ] [] ];
-        resolved_rules = [ rr "doel" Calculation (Some (aref "doel" "Getij")) (Some value_node) None ] }
+        resolved_rules = [ rr "doel" Rule_attribute (Some (aref "doel" "Getij")) (Some value_node) None ] }
     in
     Eval.evaluate (env_of doc)
       (World.add_instance World.empty
@@ -10912,7 +10912,7 @@ let () =
    composite stops before it. *)
 let () =
   let doc =
-    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"ploegomvang","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"bergingsaandeel","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"bergingsaandeel van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"bergingsaandeel","subjectType":"Jutter","source":{"snippet":"Het bergingsaandeel van een Jutter"}},"value":{"node":"Literal","value":{"number":"1"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"1"}},"condition":{"node":"Compound","quantifier":"all","threshold":0,"parts":[{"node":"Comparison","op":"notEqual","left":{"node":"AttributeReference","attribute":"ploegomvang","subjectType":"Jutter","source":{"snippet":"zijn ploegomvang"}},"right":{"node":"Literal","value":{"number":"0"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"0"}},"source":{"snippet":"zijn ploegomvang is ongelijk aan 0"}},{"node":"Unresolved","source":{"snippet":"hij is onvindbaar"}}],"source":{"snippet":"hij aan alle volgende voorwaarden voldoet"}},"initialisation":false,"presentation":"equation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"ploegomvang","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"bergingsaandeel","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"bergingsaandeel van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"bergingsaandeel","subjectType":"Jutter","source":{"snippet":"Het bergingsaandeel van een Jutter"}},"value":{"node":"Literal","value":{"number":"1"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"1"}},"condition":{"node":"Compound","quantifier":"all","threshold":0,"parts":[{"node":"Comparison","op":"notEqual","left":{"node":"AttributeReference","attribute":"ploegomvang","subjectType":"Jutter","source":{"snippet":"zijn ploegomvang"}},"right":{"node":"Literal","value":{"number":"0"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"0"}},"source":{"snippet":"zijn ploegomvang is ongelijk aan 0"}},{"node":"Unresolved","source":{"snippet":"hij is onvindbaar"}}],"source":{"snippet":"hij aan alle volgende voorwaarden voldoet"}},"kind": "attribute","presentation":"equation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
   in
   let case_data =
     {|{ "format": "uchar-case-v0", "asOfDate": null,
@@ -10998,7 +10998,7 @@ let () =
    node carries none. *)
 let () =
   let doc =
-    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Ploeg","animate":false,"plural":"Ploegen","attributes":[],"characteristics":[{"node":"Characteristic","name":"inzetbaar","kind":"adjectival"},{"node":"Characteristic","name":"bemand","kind":"adjectival"}]},{"node":"ObjectType","name":"Strandwacht","animate":true,"plural":"Strandwachten","attributes":[],"characteristics":[{"node":"Characteristic","name":"gekeurd","kind":"adjectival"}]}],"factTypes":[{"node":"FactType","name":"ploegindeling","reciprocal":false,"roles":[{"node":"Role","name":"ploeg","objectType":"Ploeg","many":false},{"node":"Role","name":"wacht","objectType":"Strandwacht","plural":"wachten","many":true}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"inzetbaar","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"inzetbaar","subjectType":"Ploeg","source":{"snippet":"Een Ploeg is inzetbaar"}},"value":{"node":"Literal","value":{"boolean":true},"type":{"node":"Boolean"},"source":{"snippet":"waar"}},"condition":{"node":"QuantifierFold","quantifier":"all","elementType":"Strandwacht","test":{"node":"Compound","quantifier":"all","threshold":0,"parts":[{"node":"CharacteristicCheck","characteristic":"gekeurd","negated":false,"source":{"snippet":"hij is gekeurd"}},{"node":"Unresolved","source":{"snippet":"zijn keuring is onleesbaar"}}],"source":{"snippet":"hij aan alle volgende voorwaarden voldoet"}},"source":{"snippet":"alle wachten van de Ploeg aan alle volgende voorwaarden voldoen"},"sourceRole":{"node":"RoleBinding","factType":"ploegindeling","role":"wacht"}},"initialisation":false}]},{"node":"Rule","name":"bemand","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"bemand","subjectType":"Ploeg","source":{"snippet":"Een Ploeg is bemand"}},"value":{"node":"Literal","value":{"boolean":true},"type":{"node":"Boolean"},"source":{"snippet":"waar"}},"condition":{"node":"QuantifierFold","quantifier":"all","elementType":"Strandwacht","filter":{"node":"Compound","quantifier":"atLeast","threshold":1,"parts":[{"node":"CharacteristicCheck","characteristic":"gekeurd","negated":false,"source":{"snippet":"die gekeurd zijn"}},{"node":"Unresolved","source":{"snippet":"wier keuring onleesbaar is"}}],"source":{"snippet":"die aan ten minste 1 van de volgende voorwaarden voldoen"}},"test":{"node":"CharacteristicCheck","characteristic":"gekeurd","negated":false,"source":{"snippet":"gekeurd zijn"}},"source":{"snippet":"alle wachten van de Ploeg die gekeurd of onleesbaar zijn gekeurd zijn"},"sourceRole":{"node":"RoleBinding","factType":"ploegindeling","role":"wacht"}},"initialisation":false}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Ploeg","plural":"Ploegen","attributes":[],"characteristics":[{"node":"Characteristic","name":"inzetbaar","kind":"adjectival"},{"node":"Characteristic","name":"bemand","kind":"adjectival"}]},{"node":"ObjectType","name":"Strandwacht","animate":true,"plural":"Strandwachten","attributes":[],"characteristics":[{"node":"Characteristic","name":"gekeurd","kind":"adjectival"}]}],"factTypes":[{"node":"FactType","name":"ploegindeling","reciprocal":false,"roles":[{"node":"Role","name":"ploeg","objectType":"Ploeg","many":false},{"node":"Role","name":"wacht","objectType":"Strandwacht","plural":"wachten","many":true}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"inzetbaar","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"inzetbaar","subjectType":"Ploeg","source":{"snippet":"Een Ploeg is inzetbaar"}},"value":{"node":"Literal","value":{"boolean":true},"type":{"node":"Boolean"},"source":{"snippet":"waar"}},"condition":{"node":"QuantifierFold","quantifier":"all","elementType":"Strandwacht","test":{"node":"Compound","quantifier":"all","threshold":0,"parts":[{"node":"CharacteristicCheck","characteristic":"gekeurd","negated":false,"source":{"snippet":"hij is gekeurd"}},{"node":"Unresolved","source":{"snippet":"zijn keuring is onleesbaar"}}],"source":{"snippet":"hij aan alle volgende voorwaarden voldoet"}},"source":{"snippet":"alle wachten van de Ploeg aan alle volgende voorwaarden voldoen"},"sourceRole":{"node":"RoleBinding","factType":"ploegindeling","role":"wacht"}},"kind": "characteristic"}]},{"node":"Rule","name":"bemand","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"bemand","subjectType":"Ploeg","source":{"snippet":"Een Ploeg is bemand"}},"value":{"node":"Literal","value":{"boolean":true},"type":{"node":"Boolean"},"source":{"snippet":"waar"}},"condition":{"node":"QuantifierFold","quantifier":"all","elementType":"Strandwacht","filter":{"node":"Compound","quantifier":"atLeast","threshold":1,"parts":[{"node":"CharacteristicCheck","characteristic":"gekeurd","negated":false,"source":{"snippet":"die gekeurd zijn"}},{"node":"Unresolved","source":{"snippet":"wier keuring onleesbaar is"}}],"source":{"snippet":"die aan ten minste 1 van de volgende voorwaarden voldoen"}},"test":{"node":"CharacteristicCheck","characteristic":"gekeurd","negated":false,"source":{"snippet":"gekeurd zijn"}},"source":{"snippet":"alle wachten van de Ploeg die gekeurd of onleesbaar zijn gekeurd zijn"},"sourceRole":{"node":"RoleBinding","factType":"ploegindeling","role":"wacht"}},"kind": "characteristic"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
   in
   let case_data =
     {|{ "format": "uchar-case-v0", "asOfDate": null,
@@ -11098,7 +11098,7 @@ let () =
                  [ "0 Let 1"; {|1 AttributeReference 2 "km"|}; {|2 Aggregation 1 contributors ["V5" empty reached]|}; "HOLDS" ])))
     [ "case.json"; "case2-beslissend-lid-eerst.json" ];
   let doc =
-    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"grenslengte","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"aantal lange vondsten","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"aantal passende vondsten","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[]},{"node":"ObjectType","name":"Vondst","animate":false,"plural":"Vondsten","attributes":[],"characteristics":[]},{"node":"ObjectType","name":"Brokstuk","animate":false,"plural":"Brokstukken","attributes":[{"node":"Attribute","name":"lengte","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[{"node":"FactType","name":"vondstmelding","reciprocal":false,"roles":[{"node":"Role","name":"melder","objectType":"Jutter","many":false},{"node":"Role","name":"vondst","objectType":"Vondst","plural":"vondsten","many":true}]},{"node":"FactType","name":"vondstsamenstelling","reciprocal":false,"roles":[{"node":"Role","name":"bron","objectType":"Vondst","many":false},{"node":"Role","name":"brokstuk","objectType":"Brokstuk","plural":"brokstukken","many":true}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"lange vondsten van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"aantal lange vondsten","subjectType":"Jutter","source":{"snippet":"Het aantal lange vondsten van een Jutter"}},"value":{"node":"Let","type":{"node":"Number","whole":true,"decimals":0,"sign":"nonNegative"},"binder":"grens","value":{"node":"AttributeReference","attribute":"grenslengte","subjectType":"Jutter","source":{"snippet":"de grenslengte van de Jutter"}},"body":{"node":"Aggregation","kind":"count","arguments":[{"node":"AttributeReference","attribute":"vondsten","subjectType":"Jutter","source":{"snippet":"vondsten van de Jutter"}}],"elementType":"Vondst","filter":{"node":"QuantifierFold","quantifier":"all","elementType":"Brokstuk","test":{"node":"Comparison","op":"greater","left":{"node":"AttributeReference","attribute":"lengte","subjectType":"Brokstuk","source":{"snippet":"de lengte"}},"right":{"node":"BinderRef","name":"grens","source":{"snippet":"de grens"}},"source":{"snippet":"de lengte greater de grens"}},"source":{"snippet":"all brokstukken"},"sourceRole":{"node":"RoleBinding","factType":"vondstsamenstelling","role":"brokstuk"}},"sourceRole":{"node":"RoleBinding","factType":"vondstmelding","role":"vondst"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"nonNegative"},"source":{"snippet":"het aantal vondsten"}},"source":{"snippet":"de grens is de grenslengte van de Jutter"}},"initialisation":false,"presentation":"calculation"}]},{"node":"Rule","name":"passende vondsten van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"aantal passende vondsten","subjectType":"Jutter","source":{"snippet":"Het aantal passende vondsten van een Jutter"}},"value":{"node":"Let","type":{"node":"Number","whole":true,"decimals":0,"sign":"nonNegative"},"binder":"grens","value":{"node":"AttributeReference","attribute":"grenslengte","subjectType":"Jutter","source":{"snippet":"de grenslengte van de Jutter"}},"body":{"node":"Aggregation","kind":"count","arguments":[{"node":"AttributeReference","attribute":"vondsten","subjectType":"Jutter","source":{"snippet":"vondsten van de Jutter"}}],"elementType":"Vondst","filter":{"node":"QuantifierFold","quantifier":"atLeast","threshold":2,"elementType":"Brokstuk","test":{"node":"Comparison","op":"equal","left":{"node":"AttributeReference","attribute":"lengte","subjectType":"Brokstuk","source":{"snippet":"de lengte"}},"right":{"node":"BinderRef","name":"grens","source":{"snippet":"de grens"}},"source":{"snippet":"de lengte equal de grens"}},"source":{"snippet":"atLeast brokstukken"},"sourceRole":{"node":"RoleBinding","factType":"vondstsamenstelling","role":"brokstuk"}},"sourceRole":{"node":"RoleBinding","factType":"vondstmelding","role":"vondst"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"nonNegative"},"source":{"snippet":"het aantal vondsten"}},"source":{"snippet":"de grens is de grenslengte van de Jutter"}},"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"grenslengte","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"aantal lange vondsten","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"aantal passende vondsten","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[]},{"node":"ObjectType","name":"Vondst","plural":"Vondsten","attributes":[],"characteristics":[]},{"node":"ObjectType","name":"Brokstuk","plural":"Brokstukken","attributes":[{"node":"Attribute","name":"lengte","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[{"node":"FactType","name":"vondstmelding","reciprocal":false,"roles":[{"node":"Role","name":"melder","objectType":"Jutter","many":false},{"node":"Role","name":"vondst","objectType":"Vondst","plural":"vondsten","many":true}]},{"node":"FactType","name":"vondstsamenstelling","reciprocal":false,"roles":[{"node":"Role","name":"bron","objectType":"Vondst","many":false},{"node":"Role","name":"brokstuk","objectType":"Brokstuk","plural":"brokstukken","many":true}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"lange vondsten van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"aantal lange vondsten","subjectType":"Jutter","source":{"snippet":"Het aantal lange vondsten van een Jutter"}},"value":{"node":"Let","type":{"node":"Number","whole":true,"decimals":0,"sign":"nonNegative"},"binder":"grens","value":{"node":"AttributeReference","attribute":"grenslengte","subjectType":"Jutter","source":{"snippet":"de grenslengte van de Jutter"}},"body":{"node":"Aggregation","kind":"count","arguments":[{"node":"AttributeReference","attribute":"vondsten","subjectType":"Jutter","source":{"snippet":"vondsten van de Jutter"}}],"elementType":"Vondst","filter":{"node":"QuantifierFold","quantifier":"all","elementType":"Brokstuk","test":{"node":"Comparison","op":"greater","left":{"node":"AttributeReference","attribute":"lengte","subjectType":"Brokstuk","source":{"snippet":"de lengte"}},"right":{"node":"BinderRef","name":"grens","source":{"snippet":"de grens"}},"source":{"snippet":"de lengte greater de grens"}},"source":{"snippet":"all brokstukken"},"sourceRole":{"node":"RoleBinding","factType":"vondstsamenstelling","role":"brokstuk"}},"sourceRole":{"node":"RoleBinding","factType":"vondstmelding","role":"vondst"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"nonNegative"},"source":{"snippet":"het aantal vondsten"}},"source":{"snippet":"de grens is de grenslengte van de Jutter"}},"kind": "attribute","presentation":"calculation"}]},{"node":"Rule","name":"passende vondsten van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"aantal passende vondsten","subjectType":"Jutter","source":{"snippet":"Het aantal passende vondsten van een Jutter"}},"value":{"node":"Let","type":{"node":"Number","whole":true,"decimals":0,"sign":"nonNegative"},"binder":"grens","value":{"node":"AttributeReference","attribute":"grenslengte","subjectType":"Jutter","source":{"snippet":"de grenslengte van de Jutter"}},"body":{"node":"Aggregation","kind":"count","arguments":[{"node":"AttributeReference","attribute":"vondsten","subjectType":"Jutter","source":{"snippet":"vondsten van de Jutter"}}],"elementType":"Vondst","filter":{"node":"QuantifierFold","quantifier":"atLeast","threshold":2,"elementType":"Brokstuk","test":{"node":"Comparison","op":"equal","left":{"node":"AttributeReference","attribute":"lengte","subjectType":"Brokstuk","source":{"snippet":"de lengte"}},"right":{"node":"BinderRef","name":"grens","source":{"snippet":"de grens"}},"source":{"snippet":"de lengte equal de grens"}},"source":{"snippet":"atLeast brokstukken"},"sourceRole":{"node":"RoleBinding","factType":"vondstsamenstelling","role":"brokstuk"}},"sourceRole":{"node":"RoleBinding","factType":"vondstmelding","role":"vondst"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"nonNegative"},"source":{"snippet":"het aantal vondsten"}},"source":{"snippet":"de grens is de grenslengte van de Jutter"}},"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
   in
   let write suffix body_text =
     let f = Filename.temp_file "ref-wv512" suffix in
@@ -11176,7 +11176,7 @@ let () =
    hand from ch. 3.6. *)
 let () =
   let doc =
-    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"wachtvergoeding per maand","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"timeline":{"node":"TimelineFacet","granularity":"month","count":1}},{"node":"Attribute","name":"borgvergoeding per maand","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"timeline":{"node":"TimelineFacet","granularity":"month","count":1}},{"node":"Attribute","name":"wachtsom","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"stilsom","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"tegensom","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"borgsom","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[{"node":"Characteristic","name":"wachtplichtig","kind":"adjectival","timeline":{"node":"TimelineFacet","granularity":"month","count":1}},{"node":"Characteristic","name":"aangesteld","kind":"adjectival","timeline":{"node":"TimelineFacet","granularity":"month","count":1}}]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"wachtsom van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"wachtsom","subjectType":"Jutter","source":{"snippet":"De wachtsom van een Jutter"}},"value":{"node":"Aggregation","kind":"total","arguments":[{"node":"AttributeReference","attribute":"wachtvergoeding per maand","subjectType":"Jutter","source":{"snippet":"zijn wachtvergoeding per maand"}}],"elementType":"Jutter","filter":{"node":"CharacteristicCheck","characteristic":"wachtplichtig","negated":false,"source":{"snippet":"gedurende de tijd dat hij wachtplichtig is"}},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"het totaal van zijn wachtvergoeding per maand gedurende de tijd dat hij wachtplichtig is"}},"initialisation":false,"presentation":"equation"}]},{"node":"Rule","name":"stilsom van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"stilsom","subjectType":"Jutter","source":{"snippet":"De stilsom van een Jutter"}},"value":{"node":"Aggregation","kind":"total","arguments":[{"node":"AttributeReference","attribute":"wachtvergoeding per maand","subjectType":"Jutter","source":{"snippet":"zijn wachtvergoeding per maand"}}],"elementType":"Jutter","filter":{"node":"CharacteristicCheck","characteristic":"aangesteld","negated":true,"source":{"snippet":"gedurende de tijd dat hij niet aangesteld is"}},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"het totaal van zijn wachtvergoeding per maand gedurende de tijd dat hij niet aangesteld is"}},"initialisation":false,"presentation":"equation"}]},{"node":"Rule","name":"tegensom van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"tegensom","subjectType":"Jutter","source":{"snippet":"De tegensom van een Jutter"}},"value":{"node":"Aggregation","kind":"total","arguments":[{"node":"AttributeReference","attribute":"wachtvergoeding per maand","subjectType":"Jutter","source":{"snippet":"zijn wachtvergoeding per maand"}}],"elementType":"Jutter","filter":{"node":"Compound","quantifier":"all","threshold":1,"parts":[{"node":"CharacteristicCheck","characteristic":"wachtplichtig","negated":false,"source":{"snippet":"hij wachtplichtig is"}},{"node":"CharacteristicCheck","characteristic":"aangesteld","negated":true,"source":{"snippet":"hij niet aangesteld is"}}],"source":{"snippet":"gedurende de tijd dat hij aan alle volgende voorwaarden voldoet: - hij wachtplichtig is - hij niet aangesteld is"}},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"het totaal van zijn wachtvergoeding per maand gedurende de tijd dat hij aan alle volgende voorwaarden voldoet: - hij wachtplichtig is - hij niet aangesteld is"}},"initialisation":false,"presentation":"equation"}]},{"node":"Rule","name":"borgsom van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"borgsom","subjectType":"Jutter","source":{"snippet":"De borgsom van een Jutter"}},"value":{"node":"Aggregation","kind":"total","arguments":[{"node":"AttributeReference","attribute":"wachtvergoeding per maand","subjectType":"Jutter","source":{"snippet":"zijn wachtvergoeding per maand"}}],"elementType":"Jutter","filter":{"node":"Comparison","op":"greater","left":{"node":"AttributeReference","attribute":"borgvergoeding per maand","subjectType":"Jutter","source":{"snippet":"zijn borgvergoeding per maand"}},"right":{"node":"Literal","value":{"number":"10"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"10"}},"source":{"snippet":"gedurende de tijd dat zijn borgvergoeding per maand groter is dan 10"}},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"het totaal van zijn wachtvergoeding per maand gedurende de tijd dat zijn borgvergoeding per maand groter is dan 10"}},"initialisation":false,"presentation":"equation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"wachtvergoeding per maand","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"timeline":{"node":"TimelineFacet","granularity":"month","count":1}},{"node":"Attribute","name":"borgvergoeding per maand","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"timeline":{"node":"TimelineFacet","granularity":"month","count":1}},{"node":"Attribute","name":"wachtsom","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"stilsom","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"tegensom","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"borgsom","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[{"node":"Characteristic","name":"wachtplichtig","kind":"adjectival","timeline":{"node":"TimelineFacet","granularity":"month","count":1}},{"node":"Characteristic","name":"aangesteld","kind":"adjectival","timeline":{"node":"TimelineFacet","granularity":"month","count":1}}]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"wachtsom van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"wachtsom","subjectType":"Jutter","source":{"snippet":"De wachtsom van een Jutter"}},"value":{"node":"Aggregation","kind":"total","arguments":[{"node":"AttributeReference","attribute":"wachtvergoeding per maand","subjectType":"Jutter","source":{"snippet":"zijn wachtvergoeding per maand"}}],"elementType":"Jutter","filter":{"node":"CharacteristicCheck","characteristic":"wachtplichtig","negated":false,"source":{"snippet":"gedurende de tijd dat hij wachtplichtig is"}},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"het totaal van zijn wachtvergoeding per maand gedurende de tijd dat hij wachtplichtig is"}},"kind": "attribute","presentation":"equation"}]},{"node":"Rule","name":"stilsom van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"stilsom","subjectType":"Jutter","source":{"snippet":"De stilsom van een Jutter"}},"value":{"node":"Aggregation","kind":"total","arguments":[{"node":"AttributeReference","attribute":"wachtvergoeding per maand","subjectType":"Jutter","source":{"snippet":"zijn wachtvergoeding per maand"}}],"elementType":"Jutter","filter":{"node":"CharacteristicCheck","characteristic":"aangesteld","negated":true,"source":{"snippet":"gedurende de tijd dat hij niet aangesteld is"}},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"het totaal van zijn wachtvergoeding per maand gedurende de tijd dat hij niet aangesteld is"}},"kind": "attribute","presentation":"equation"}]},{"node":"Rule","name":"tegensom van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"tegensom","subjectType":"Jutter","source":{"snippet":"De tegensom van een Jutter"}},"value":{"node":"Aggregation","kind":"total","arguments":[{"node":"AttributeReference","attribute":"wachtvergoeding per maand","subjectType":"Jutter","source":{"snippet":"zijn wachtvergoeding per maand"}}],"elementType":"Jutter","filter":{"node":"Compound","quantifier":"all","threshold":1,"parts":[{"node":"CharacteristicCheck","characteristic":"wachtplichtig","negated":false,"source":{"snippet":"hij wachtplichtig is"}},{"node":"CharacteristicCheck","characteristic":"aangesteld","negated":true,"source":{"snippet":"hij niet aangesteld is"}}],"source":{"snippet":"gedurende de tijd dat hij aan alle volgende voorwaarden voldoet: - hij wachtplichtig is - hij niet aangesteld is"}},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"het totaal van zijn wachtvergoeding per maand gedurende de tijd dat hij aan alle volgende voorwaarden voldoet: - hij wachtplichtig is - hij niet aangesteld is"}},"kind": "attribute","presentation":"equation"}]},{"node":"Rule","name":"borgsom van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"borgsom","subjectType":"Jutter","source":{"snippet":"De borgsom van een Jutter"}},"value":{"node":"Aggregation","kind":"total","arguments":[{"node":"AttributeReference","attribute":"wachtvergoeding per maand","subjectType":"Jutter","source":{"snippet":"zijn wachtvergoeding per maand"}}],"elementType":"Jutter","filter":{"node":"Comparison","op":"greater","left":{"node":"AttributeReference","attribute":"borgvergoeding per maand","subjectType":"Jutter","source":{"snippet":"zijn borgvergoeding per maand"}},"right":{"node":"Literal","value":{"number":"10"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"10"}},"source":{"snippet":"gedurende de tijd dat zijn borgvergoeding per maand groter is dan 10"}},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"het totaal van zijn wachtvergoeding per maand gedurende de tijd dat zijn borgvergoeding per maand groter is dan 10"}},"kind": "attribute","presentation":"equation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
   in
   let case_data =
     {|{"format":"uchar-case-v0","asOfDate":null,"input":{"instances":[{"label":"J1","objectType":"Jutter","attributes":{"wachtvergoeding per maand":{"timeline":[{"from":"2024-01-01","to":"2024-07-01","value":{"number":"10"}},{"from":"2024-07-01","to":"2025-01-01","value":{"number":"20"}}]},"borgvergoeding per maand":{"timeline":[{"from":"2023-07-01","to":"2024-04-01","value":{"number":"15"}},{"from":"2024-04-01","to":"2025-03-01","value":{"number":"5"}}]}},"roles":{},"characteristics":[],"characteristicTimelines":{"wachtplichtig":[{"from":"2024-03-01","to":"2025-03-01"}],"aangesteld":[{"from":"2024-05-01","to":"2025-01-01"}]}},{"label":"J2","objectType":"Jutter","attributes":{"borgvergoeding per maand":{"timeline":[{"from":"2024-01-01","to":"2024-07-01","value":{"number":"12"}}]}},"roles":{},"characteristics":[],"characteristicTimelines":{"wachtplichtig":[{"from":"2024-01-01","to":"2024-04-01"}]}}],"parameters":{}},"expected":[{"kind":"consistent"}]}|}
@@ -11446,7 +11446,7 @@ let () =
    object was written by hand from the case. *)
 let () =
   let doc =
-    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Kustvak","animate":false,"plural":"Kustvakken","attributes":[{"node":"Attribute","name":"gevarenklasse","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[{"node":"Characteristic","name":"verraderlijk","kind":"adjectival"}]},{"node":"ObjectType","name":"Post","animate":false,"plural":"Posten","attributes":[{"node":"Attribute","name":"hoogte","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[{"node":"Characteristic","name":"risicopost","kind":"adjectival"}]},{"node":"ObjectType","name":"Wachter","animate":true,"plural":"Wachters","attributes":[{"node":"Attribute","name":"diensttijd","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"rang","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"uitkijkbonus","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"risicotoeslag","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"vakklasse","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[{"node":"Characteristic","name":"ervaren","kind":"adjectival"},{"node":"Characteristic","name":"gevarenwacht","kind":"adjectival"},{"node":"Characteristic","name":"hooggeplaatst","kind":"adjectival"}]}],"factTypes":[{"node":"FactType","name":"kustligging","reciprocal":false,"roles":[{"node":"Role","name":"kustvak","objectType":"Kustvak","many":false},{"node":"Role","name":"post","objectType":"Post","plural":"posten","many":true}]},{"node":"FactType","name":"postbezetting","reciprocal":false,"roles":[{"node":"Role","name":"post","objectType":"Post","many":false},{"node":"Role","name":"wachter","objectType":"Wachter","plural":"wachters","many":true}]},{"node":"FactType","name":"vakbewaking","reciprocal":false,"roles":[{"node":"Role","name":"wachtvak","objectType":"Kustvak","many":false},{"node":"Role","name":"vakwachter","objectType":"Wachter","plural":"vakwachters","many":true}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"rang van een wachter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"rang","subjectType":"Wachter","source":{"snippet":"De rang van een Wachter"}},"value":{"node":"Binary","op":"plus","left":{"node":"AttributeReference","attribute":"diensttijd","subjectType":"Wachter","source":{"snippet":"zijn diensttijd"}},"right":{"node":"Literal","value":{"number":"1"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"1"}},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"zijn diensttijd plus 1"}},"initialisation":false,"presentation":"calculation"}]},{"node":"Rule","name":"hooggeplaatst","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"hooggeplaatst","subjectType":"Wachter","source":{"snippet":"Een Wachter is hooggeplaatst"}},"value":{"node":"Literal","value":{"boolean":true},"type":{"node":"Boolean"},"source":{"snippet":"waar"}},"condition":{"node":"Comparison","op":"greater","left":{"node":"AttributeReference","attribute":"hoogte","subjectType":"Post","source":{"snippet":"de hoogte van zijn post"},"path":[{"node":"RoleBinding","factType":"postbezetting","role":"post"}]},"right":{"node":"Literal","value":{"number":"10"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"10"}},"source":{"snippet":"de hoogte van zijn post groter is dan 10"}},"initialisation":false}]},{"node":"Rule","name":"risicotoeslag van een wachter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"risicotoeslag","subjectType":"Wachter","source":{"snippet":"De risicotoeslag van een Wachter"}},"value":{"node":"AttributeReference","attribute":"gevarenklasse","subjectType":"Kustvak","source":{"snippet":"de gevarenklasse van het kustvak van zijn post"},"path":[{"node":"RoleBinding","factType":"postbezetting","role":"post"},{"node":"RoleBinding","factType":"kustligging","role":"kustvak"}]},"initialisation":false,"presentation":"calculation"}]},{"node":"Rule","name":"risicopost","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"risicopost","subjectType":"Post","source":{"snippet":"Een Post is risicopost"}},"value":{"node":"Literal","value":{"boolean":true},"type":{"node":"Boolean"},"source":{"snippet":"waar"}},"condition":{"node":"CharacteristicCheck","characteristic":"verraderlijk","negated":false,"source":{"snippet":"zijn kustvak verraderlijk is"},"navigation":{"node":"RoleBinding","factType":"kustligging","role":"kustvak"}},"initialisation":false}]},{"node":"Rule","name":"gevarenwacht","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"gevarenwacht","subjectType":"Wachter","source":{"snippet":"Een Wachter is gevarenwacht"}},"value":{"node":"Literal","value":{"boolean":true},"type":{"node":"Boolean"},"source":{"snippet":"waar"}},"condition":{"node":"CharacteristicCheck","characteristic":"risicopost","negated":false,"source":{"snippet":"zijn post risicopost is"},"navigation":{"node":"RoleBinding","factType":"postbezetting","role":"post"}},"initialisation":false}]},{"node":"Rule","name":"uitkijkbonus van een wachter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"uitkijkbonus","subjectType":"Wachter","source":{"snippet":"De uitkijkbonus van een Wachter"}},"value":{"node":"Binary","op":"plus","left":{"node":"AttributeReference","attribute":"hoogte","subjectType":"Post","source":{"snippet":"de hoogte van zijn post"},"path":[{"node":"RoleBinding","factType":"postbezetting","role":"post"}]},"right":{"node":"Literal","value":{"number":"2"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"2"}},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"de hoogte van zijn post plus 2"}},"condition":{"node":"CharacteristicCheck","characteristic":"ervaren","negated":false,"source":{"snippet":"hij ervaren is"}},"initialisation":false,"presentation":"calculation"}]},{"node":"Rule","name":"vakklasse van een wachter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"vakklasse","subjectType":"Wachter","source":{"snippet":"De vakklasse van een Wachter"}},"value":{"node":"AttributeReference","attribute":"gevarenklasse","subjectType":"Kustvak","source":{"snippet":"de gevarenklasse van zijn wachtvak"},"path":[{"node":"RoleBinding","factType":"vakbewaking","role":"wachtvak"}]},"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[{"node":"FactCreation","name":"vakbewaking","versions":[{"factType":"vakbewaking","anchorRole":"wachtvak","targetRole":"vakwachter","anchor":"Kustvak","path":[{"node":"RoleBinding","factType":"kustligging","role":"post"},{"node":"RoleBinding","factType":"postbezetting","role":"wachter"}],"validity":{"node":"Validity"}}]}],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+    {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Kustvak","plural":"Kustvakken","attributes":[{"node":"Attribute","name":"gevarenklasse","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[{"node":"Characteristic","name":"verraderlijk","kind":"adjectival"}]},{"node":"ObjectType","name":"Post","plural":"Posten","attributes":[{"node":"Attribute","name":"hoogte","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[{"node":"Characteristic","name":"risicopost","kind":"adjectival"}]},{"node":"ObjectType","name":"Wachter","animate":true,"plural":"Wachters","attributes":[{"node":"Attribute","name":"diensttijd","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"rang","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"uitkijkbonus","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"risicotoeslag","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"vakklasse","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[{"node":"Characteristic","name":"ervaren","kind":"adjectival"},{"node":"Characteristic","name":"gevarenwacht","kind":"adjectival"},{"node":"Characteristic","name":"hooggeplaatst","kind":"adjectival"}]}],"factTypes":[{"node":"FactType","name":"kustligging","reciprocal":false,"roles":[{"node":"Role","name":"kustvak","objectType":"Kustvak","many":false},{"node":"Role","name":"post","objectType":"Post","plural":"posten","many":true}]},{"node":"FactType","name":"postbezetting","reciprocal":false,"roles":[{"node":"Role","name":"post","objectType":"Post","many":false},{"node":"Role","name":"wachter","objectType":"Wachter","plural":"wachters","many":true}]},{"node":"FactType","name":"vakbewaking","reciprocal":false,"roles":[{"node":"Role","name":"wachtvak","objectType":"Kustvak","many":false},{"node":"Role","name":"vakwachter","objectType":"Wachter","plural":"vakwachters","many":true}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"rang van een wachter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"rang","subjectType":"Wachter","source":{"snippet":"De rang van een Wachter"}},"value":{"node":"Binary","op":"plus","left":{"node":"AttributeReference","attribute":"diensttijd","subjectType":"Wachter","source":{"snippet":"zijn diensttijd"}},"right":{"node":"Literal","value":{"number":"1"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"1"}},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"zijn diensttijd plus 1"}},"kind": "attribute","presentation":"calculation"}]},{"node":"Rule","name":"hooggeplaatst","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"hooggeplaatst","subjectType":"Wachter","source":{"snippet":"Een Wachter is hooggeplaatst"}},"value":{"node":"Literal","value":{"boolean":true},"type":{"node":"Boolean"},"source":{"snippet":"waar"}},"condition":{"node":"Comparison","op":"greater","left":{"node":"AttributeReference","attribute":"hoogte","subjectType":"Post","source":{"snippet":"de hoogte van zijn post"},"path":[{"node":"RoleBinding","factType":"postbezetting","role":"post"}]},"right":{"node":"Literal","value":{"number":"10"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"10"}},"source":{"snippet":"de hoogte van zijn post groter is dan 10"}},"kind": "characteristic"}]},{"node":"Rule","name":"risicotoeslag van een wachter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"risicotoeslag","subjectType":"Wachter","source":{"snippet":"De risicotoeslag van een Wachter"}},"value":{"node":"AttributeReference","attribute":"gevarenklasse","subjectType":"Kustvak","source":{"snippet":"de gevarenklasse van het kustvak van zijn post"},"path":[{"node":"RoleBinding","factType":"postbezetting","role":"post"},{"node":"RoleBinding","factType":"kustligging","role":"kustvak"}]},"kind": "attribute","presentation":"calculation"}]},{"node":"Rule","name":"risicopost","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"risicopost","subjectType":"Post","source":{"snippet":"Een Post is risicopost"}},"value":{"node":"Literal","value":{"boolean":true},"type":{"node":"Boolean"},"source":{"snippet":"waar"}},"condition":{"node":"CharacteristicCheck","characteristic":"verraderlijk","negated":false,"source":{"snippet":"zijn kustvak verraderlijk is"},"navigation":{"node":"RoleBinding","factType":"kustligging","role":"kustvak"}},"kind": "characteristic"}]},{"node":"Rule","name":"gevarenwacht","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"gevarenwacht","subjectType":"Wachter","source":{"snippet":"Een Wachter is gevarenwacht"}},"value":{"node":"Literal","value":{"boolean":true},"type":{"node":"Boolean"},"source":{"snippet":"waar"}},"condition":{"node":"CharacteristicCheck","characteristic":"risicopost","negated":false,"source":{"snippet":"zijn post risicopost is"},"navigation":{"node":"RoleBinding","factType":"postbezetting","role":"post"}},"kind": "characteristic"}]},{"node":"Rule","name":"uitkijkbonus van een wachter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"uitkijkbonus","subjectType":"Wachter","source":{"snippet":"De uitkijkbonus van een Wachter"}},"value":{"node":"Binary","op":"plus","left":{"node":"AttributeReference","attribute":"hoogte","subjectType":"Post","source":{"snippet":"de hoogte van zijn post"},"path":[{"node":"RoleBinding","factType":"postbezetting","role":"post"}]},"right":{"node":"Literal","value":{"number":"2"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"2"}},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"de hoogte van zijn post plus 2"}},"condition":{"node":"CharacteristicCheck","characteristic":"ervaren","negated":false,"source":{"snippet":"hij ervaren is"}},"kind": "attribute","presentation":"calculation"}]},{"node":"Rule","name":"vakklasse van een wachter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"vakklasse","subjectType":"Wachter","source":{"snippet":"De vakklasse van een Wachter"}},"value":{"node":"AttributeReference","attribute":"gevarenklasse","subjectType":"Kustvak","source":{"snippet":"de gevarenklasse van zijn wachtvak"},"path":[{"node":"RoleBinding","factType":"vakbewaking","role":"wachtvak"}]},"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[{"node":"FactCreation","name":"vakbewaking","versions":[{"factType":"vakbewaking","anchorRole":"wachtvak","targetRole":"vakwachter","anchor":"Kustvak","path":[{"node":"RoleBinding","factType":"kustligging","role":"post"},{"node":"RoleBinding","factType":"postbezetting","role":"wachter"}],"validity":{"node":"Validity"}}]}],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
   in
   let case_data =
     {|{"format":"uchar-case-v0","asOfDate":null,"input":{"instances":[{"label":"V1","objectType":"Kustvak","attributes":{"gevarenklasse":{"number":"5"}},"roles":{},"characteristics":["verraderlijk"]},{"label":"P1","objectType":"Post","attributes":{"hoogte":{"number":"12"}},"roles":{"kustvak":["V1"]},"characteristics":[]},{"label":"P3","objectType":"Post","attributes":{"hoogte":{"number":"9"}},"roles":{},"characteristics":[]},{"label":"W1","objectType":"Wachter","attributes":{"diensttijd":{"number":"4"}},"roles":{"post":["P1"]},"characteristics":["ervaren"]},{"label":"W3","objectType":"Wachter","attributes":{"diensttijd":{"number":"1"}},"roles":{},"characteristics":["ervaren"]},{"label":"W4","objectType":"Wachter","attributes":{"diensttijd":{"number":"7"}},"roles":{"post":["P3"]},"characteristics":[]}],"parameters":{}},"expected":[{"kind":"consistent"}]}|}
@@ -11547,8 +11547,7 @@ let with_instance_case ir ~order case_data f =
 
 (* the rules of R1 below: "restant", "einddag", "einddag zonder restant" *)
 let wv64_r1 =
-  {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vergunning",
-"animate":false,"plural":"Vergunningen","attributes":[{"node":"Attribute","name":"stopdag",
+  {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vergunning","plural":"Vergunningen","attributes":[{"node":"Attribute","name":"stopdag",
 "datatype":{"node":"Date","precision":"day"}},{"node":"Attribute","name":"basiseinddag",
 "datatype":{"node":"Date","precision":"day"}},{"node":"Attribute","name":"einddag",
 "datatype":{"node":"Date","precision":"day"}},{"node":"Attribute","name":"restant",
@@ -11573,7 +11572,7 @@ let wv64_r1 =
 "operand":{"node":"AttributeReference","attribute":"einddag","subjectType":"Vergunning"},
 "negated":false,"digits":0},{"node":"Comparison","op":"earlier","left":{"node":"AttributeReference",
 "attribute":"stopdag","subjectType":"Vergunning"},"right":{"node":"AttributeReference",
-"attribute":"einddag","subjectType":"Vergunning"}}]},"initialisation":false,
+"attribute":"einddag","subjectType":"Vergunning"}}]},"kind": "attribute",
 "presentation":"calculation"}]},{"node":"Rule","name":"einddag",
 "versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference",
 "attribute":"einddag","subjectType":"Vergunning"},"value":{"node":"Binary","op":"plus",
@@ -11583,14 +11582,14 @@ let wv64_r1 =
 "type":{"node":"Date","precision":"day"}},"condition":{"node":"Predicate","kind":"filled",
 "operand":{"node":"AttributeReference","attribute":"restant","subjectType":"Vergunning",
 "path":[{"node":"RoleBinding","factType":"vorige vergunning","role":"vorige vergunning"}]},
-"negated":false,"digits":0},"initialisation":false,"presentation":"calculation"}]},{"node":"Rule",
+"negated":false,"digits":0},"kind": "attribute","presentation":"calculation"}]},{"node":"Rule",
 "name":"einddag zonder restant","versions":[{"validity":{"node":"Validity"},
 "target":{"node":"AttributeReference","attribute":"einddag","subjectType":"Vergunning"},
 "value":{"node":"AttributeReference","attribute":"basiseinddag","subjectType":"Vergunning"},
 "condition":{"node":"Predicate","kind":"empty","operand":{"node":"AttributeReference",
 "attribute":"restant","subjectType":"Vergunning","path":[{"node":"RoleBinding",
 "factType":"vorige vergunning","role":"vorige vergunning"}]},"negated":false,"digits":0},
-"initialisation":false,"presentation":"equation"}]}],"dayKindDefinitions":[],"objectCreations":[],
+"kind": "attribute","presentation":"equation"}]}],"dayKindDefinitions":[],"objectCreations":[],
 "allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],
 "startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
 
@@ -11659,8 +11658,7 @@ let () =
    einddag V1 01-06-2026, restant V1 92, einddag V2 03-03-2027, consistent,
    the answer of the ASP backend as well. *)
 let wv64_kenmerk =
-  {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vergunning",
-"animate":false,"plural":"Vergunningen","attributes":[{"node":"Attribute","name":"stopdag",
+  {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vergunning","plural":"Vergunningen","attributes":[{"node":"Attribute","name":"stopdag",
 "datatype":{"node":"Date","precision":"day"}},{"node":"Attribute","name":"basiseinddag",
 "datatype":{"node":"Date","precision":"day"}},{"node":"Attribute","name":"einddag",
 "datatype":{"node":"Date","precision":"day"}},{"node":"Attribute","name":"restant",
@@ -11679,11 +11677,11 @@ let wv64_kenmerk =
 "condition":{"node":"Predicate","kind":"empty","operand":{"node":"AttributeReference",
 "attribute":"restant","subjectType":"Vergunning","path":[{"node":"RoleBinding",
 "factType":"vorige vergunning","role":"vorige vergunning"}]},"negated":false,"digits":0},
-"initialisation":false}]},{"node":"Rule","name":"einddag zonder restant",
+"kind": "characteristic"}]},{"node":"Rule","name":"einddag zonder restant",
 "versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference",
 "attribute":"einddag","subjectType":"Vergunning"},"value":{"node":"AttributeReference",
 "attribute":"basiseinddag","subjectType":"Vergunning"},"condition":{"node":"CharacteristicCheck",
-"characteristic":"zonder verlenging","negated":false},"initialisation":false,
+"characteristic":"zonder verlenging","negated":false},"kind": "attribute",
 "presentation":"equation"}]},{"node":"Rule","name":"einddag",
 "versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference",
 "attribute":"einddag","subjectType":"Vergunning"},"value":{"node":"Binary","op":"plus",
@@ -11693,7 +11691,7 @@ let wv64_kenmerk =
 "type":{"node":"Date","precision":"day"}},"condition":{"node":"Predicate","kind":"filled",
 "operand":{"node":"AttributeReference","attribute":"restant","subjectType":"Vergunning",
 "path":[{"node":"RoleBinding","factType":"vorige vergunning","role":"vorige vergunning"}]},
-"negated":false,"digits":0},"initialisation":false,"presentation":"calculation"}]},{"node":"Rule",
+"negated":false,"digits":0},"kind": "attribute","presentation":"calculation"}]},{"node":"Rule",
 "name":"restant","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference",
 "attribute":"restant","subjectType":"Vergunning"},"value":{"node":"BuiltinCall","kind":"duration",
 "arguments":[{"node":"AttributeReference","attribute":"stopdag","subjectType":"Vergunning"},
@@ -11706,7 +11704,7 @@ let wv64_kenmerk =
 "operand":{"node":"AttributeReference","attribute":"einddag","subjectType":"Vergunning"},
 "negated":false,"digits":0},{"node":"Comparison","op":"earlier","left":{"node":"AttributeReference",
 "attribute":"stopdag","subjectType":"Vergunning"},"right":{"node":"AttributeReference",
-"attribute":"einddag","subjectType":"Vergunning"}}]},"initialisation":false,
+"attribute":"einddag","subjectType":"Vergunning"}}]},"kind": "attribute",
 "presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],
 "consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],
 "ruleGroups":[]},"diagnostics":[]}|}
@@ -11763,8 +11761,7 @@ let () =
    adds for a given value that differs from the computed one holds for V2. The
    ASP backend and both Drools branches answer the same (measured 2026-10-22). *)
 let wv64_opgave =
-  {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vergunning",
-"animate":false,"plural":"Vergunningen","attributes":[{"node":"Attribute","name":"stopdag",
+  {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vergunning","plural":"Vergunningen","attributes":[{"node":"Attribute","name":"stopdag",
 "datatype":{"node":"Date","precision":"day"}},{"node":"Attribute","name":"basiseinddag",
 "datatype":{"node":"Date","precision":"day"}},{"node":"Attribute","name":"einddag",
 "datatype":{"node":"Date","precision":"day"}},{"node":"Attribute","name":"opgegeven einddag",
@@ -11796,14 +11793,14 @@ let wv64_opgave =
 "operand":{"node":"AttributeReference","attribute":"einddag","subjectType":"Vergunning"},
 "negated":false,"digits":0},{"node":"Comparison","op":"earlier","left":{"node":"AttributeReference",
 "attribute":"stopdag","subjectType":"Vergunning"},"right":{"node":"AttributeReference",
-"attribute":"einddag","subjectType":"Vergunning"}}]},"initialisation":false,
+"attribute":"einddag","subjectType":"Vergunning"}}]},"kind": "attribute",
 "presentation":"calculation"}]},{"node":"Rule","name":"einddag",
 "versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference",
 "attribute":"berekende einddag","subjectType":"Vergunning"},"value":{"node":"Binary","op":"plus",
 "left":{"node":"AttributeReference","attribute":"basiseinddag","subjectType":"Vergunning"},
 "right":{"node":"AttributeReference","attribute":"restant","subjectType":"Vergunning",
 "path":[{"node":"RoleBinding","factType":"vorige vergunning","role":"vorige vergunning"}]},
-"type":{"node":"Date","precision":"day"}},"initialisation":false,"presentation":"calculation"}]},
+"type":{"node":"Date","precision":"day"}},"kind": "attribute","presentation":"calculation"}]},
 {"node":"Rule","name":"afwijking opgave einddag","versions":[{"validity":{"node":"Validity"},
 "target":{"node":"AttributeReference","attribute":"afwijkende opgave einddag",
 "subjectType":"Vergunning"},"value":{"node":"Literal","value":{"boolean":true},
@@ -11814,7 +11811,7 @@ let wv64_opgave =
 "attribute":"berekende einddag","subjectType":"Vergunning"},"negated":false,"digits":0},
 {"node":"Comparison","op":"notEqual","left":{"node":"AttributeReference",
 "attribute":"opgegeven einddag","subjectType":"Vergunning"},"right":{"node":"AttributeReference",
-"attribute":"berekende einddag","subjectType":"Vergunning"}}]},"initialisation":false}],
+"attribute":"berekende einddag","subjectType":"Vergunning"}}]},"kind": "characteristic"}],
 "origin":{"form":"inputAboveComputation","from":{"kind":"attribute","owner":"Vergunning",
 "name":"einddag"}}}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],
 "consistencies":[{"node":"Consistency","name":"controle opgave einddag",
@@ -11857,13 +11854,12 @@ let () =
    Until the card instance-cycle-household-reads the verifier refused the
    document: the fold reached a to-many role. *)
 let wv64_household =
-  {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vergunning",
-"animate":false,"plural":"Vergunningen","attributes":[{"node":"Attribute","name":"basiseinddag",
+  {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vergunning","plural":"Vergunningen","attributes":[{"node":"Attribute","name":"basiseinddag",
 "datatype":{"node":"Date","precision":"day"}},{"node":"Attribute","name":"verlengde einddag",
 "datatype":{"node":"Date","precision":"day"}},{"node":"Attribute","name":"restant",
 "datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified","unit":[{"node":"Unit",
 "abbreviation":"dg","system":"Tijd","canonical":"dg","factorToCanonical":{"num":1,"den":1}}]}}],
-"characteristics":[]},{"node":"ObjectType","name":"Termijn","animate":false,"plural":"Termijnen",
+"characteristics":[]},{"node":"ObjectType","name":"Termijn","plural":"Termijnen",
 "attributes":[{"node":"Attribute","name":"einddag","datatype":{"node":"Date","precision":"day"}},
 {"node":"Attribute","name":"overschot","datatype":{"node":"Number","whole":true,"decimals":0,
 "sign":"unspecified","unit":[{"node":"Unit","abbreviation":"dg","system":"Tijd","canonical":"dg",
@@ -11887,7 +11883,7 @@ let wv64_household =
 "condition":{"node":"Comparison","op":"earlier","left":{"node":"AttributeReference",
 "attribute":"verlengde einddag","subjectType":"Vergunning","path":[{"node":"RoleBinding",
 "factType":"vergunningstermijn","role":"houder"}]},"right":{"node":"AttributeReference",
-"attribute":"einddag","subjectType":"Termijn"}},"initialisation":false,
+"attribute":"einddag","subjectType":"Termijn"}},"kind": "attribute",
 "presentation":"calculation"}]},{"node":"Rule","name":"restant",
 "versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference",
 "attribute":"restant","subjectType":"Vergunning"},"value":{"node":"Aggregation","kind":"sum",
@@ -11895,13 +11891,13 @@ let wv64_household =
 "elementType":"Termijn","sourceRole":{"node":"RoleBinding","factType":"vergunningstermijn",
 "role":"termijn"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified",
 "unit":[{"node":"Unit","abbreviation":"dg","system":"Tijd","canonical":"dg",
-"factorToCanonical":{"num":1,"den":1}}]}},"initialisation":false,"presentation":"calculation"}]},
+"factorToCanonical":{"num":1,"den":1}}]}},"kind": "attribute","presentation":"calculation"}]},
 {"node":"Rule","name":"verlengde einddag","versions":[{"validity":{"node":"Validity"},
 "target":{"node":"AttributeReference","attribute":"verlengde einddag","subjectType":"Vergunning"},
 "value":{"node":"Binary","op":"plus","left":{"node":"AttributeReference","attribute":"basiseinddag",
 "subjectType":"Vergunning"},"right":{"node":"AttributeReference","attribute":"restant",
 "subjectType":"Vergunning","path":[{"node":"RoleBinding","factType":"vorige vergunning",
-"role":"vorige vergunning"}]},"type":{"node":"Date","precision":"day"}},"initialisation":false,
+"role":"vorige vergunning"}]},"type":{"node":"Date","precision":"day"}},"kind": "attribute",
 "presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],
 "consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],
 "ruleGroups":[]},"diagnostics":[]}|}
@@ -12044,13 +12040,13 @@ let () =
    a predecessor, is its basiseinddag 01-06-2026; the ASP backend answers the
    same (measured 2026-11-02). *)
 let wv64_other_relation =
-  {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Ding","animate":false,
+  {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Ding",
 "plural":"Dingen","attributes":[{"node":"Attribute","name":"stopdag","datatype":{"node":"Date",
 "precision":"day"}},{"node":"Attribute","name":"verlengde einddag","datatype":{"node":"Date",
 "precision":"day"}}],"characteristics":[]},{"node":"ObjectType","name":"Vergunning",
-"supertype":"Ding","animate":false,"plural":"Vergunningen","attributes":[{"node":"Attribute",
+"supertype":"Ding","plural":"Vergunningen","attributes":[{"node":"Attribute",
 "name":"basiseinddag","datatype":{"node":"Date","precision":"day"}}],"characteristics":[]},
-{"node":"ObjectType","name":"Bijlage","animate":false,"plural":"Bijlagen",
+{"node":"ObjectType","name":"Bijlage","plural":"Bijlagen",
 "attributes":[{"node":"Attribute","name":"overschot","datatype":{"node":"Number","whole":true,
 "decimals":0,"sign":"unspecified","unit":[{"node":"Unit","abbreviation":"dg","system":"Tijd",
 "canonical":"dg","factorToCanonical":{"num":1,"den":1}}]}}],"characteristics":[]}],
@@ -12077,14 +12073,14 @@ let wv64_other_relation =
 "attribute":"stopdag","subjectType":"Ding","path":[{"node":"RoleBinding","factType":"bijlagerelatie",
 "role":"eigenaar"}]},"right":{"node":"AttributeReference","attribute":"verlengde einddag",
 "subjectType":"Ding","path":[{"node":"RoleBinding","factType":"bijlagerelatie","role":"eigenaar"}]}},
-"initialisation":false,"presentation":"calculation"}]},{"node":"Rule","name":"verlengde einddag",
+"kind": "attribute","presentation":"calculation"}]},{"node":"Rule","name":"verlengde einddag",
 "versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference",
 "attribute":"verlengde einddag","subjectType":"Vergunning"},"value":{"node":"Binary","op":"plus",
 "left":{"node":"AttributeReference","attribute":"basiseinddag","subjectType":"Vergunning"},
 "right":{"node":"AttributeReference","attribute":"overschot","subjectType":"Bijlage",
 "path":[{"node":"RoleBinding","factType":"vorige vergunning","role":"vorige vergunning"},
 {"node":"RoleBinding","factType":"bijlagerelatie","role":"bijlage"}]},"type":{"node":"Date",
-"precision":"day"}},"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],
+"precision":"day"}},"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],
 "objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],
 "startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
 
@@ -12114,17 +12110,17 @@ let () =
    the document, and the evaluation answers consistent, as the ASP backend,
    which orders nothing by depth, does (measured 2026-11-02). *)
 let wv64_owner_cycle =
-  {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Ding","animate":false,
+  {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Ding",
 "plural":"Dingen","attributes":[{"node":"Attribute","name":"stopdag","datatype":{"node":"Date",
 "precision":"day"}},{"node":"Attribute","name":"einddag","datatype":{"node":"Date",
 "precision":"day"}},{"node":"Attribute","name":"grensdag","datatype":{"node":"Date",
 "precision":"day"}}],"characteristics":[]},{"node":"ObjectType","name":"Vergunning",
-"supertype":"Ding","animate":false,"plural":"Vergunningen","attributes":[{"node":"Attribute",
+"supertype":"Ding","plural":"Vergunningen","attributes":[{"node":"Attribute",
 "name":"basiseinddag","datatype":{"node":"Date","precision":"day"}},{"node":"Attribute",
 "name":"restant","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified",
 "unit":[{"node":"Unit","abbreviation":"dg","system":"Tijd","canonical":"dg",
 "factorToCanonical":{"num":1,"den":1}}]}}],"characteristics":[]},{"node":"ObjectType",
-"name":"Bijlage","supertype":"Ding","animate":false,"plural":"Bijlagen",
+"name":"Bijlage","supertype":"Ding","plural":"Bijlagen",
 "attributes":[{"node":"Attribute","name":"overschot","datatype":{"node":"Number","whole":true,
 "decimals":0,"sign":"unspecified","unit":[{"node":"Unit","abbreviation":"dg","system":"Tijd",
 "canonical":"dg","factorToCanonical":{"num":1,"den":1}}]}}],"characteristics":[]}],
@@ -12142,11 +12138,11 @@ let wv64_owner_cycle =
 "left":{"node":"AttributeReference","attribute":"basiseinddag","subjectType":"Vergunning"},
 "right":{"node":"AttributeReference","attribute":"restant","subjectType":"Vergunning",
 "path":[{"node":"RoleBinding","factType":"vorige vergunning","role":"vorige vergunning"}]},
-"type":{"node":"Date","precision":"day"}},"initialisation":false,"presentation":"calculation"}]},
+"type":{"node":"Date","precision":"day"}},"kind": "attribute","presentation":"calculation"}]},
 {"node":"Rule","name":"grensdag","versions":[{"validity":{"node":"Validity"},
 "target":{"node":"AttributeReference","attribute":"grensdag","subjectType":"Ding"},
 "value":{"node":"AttributeReference","attribute":"einddag","subjectType":"Ding"},
-"initialisation":false,"presentation":"calculation"}]},{"node":"Rule","name":"overschot",
+"kind": "attribute","presentation":"calculation"}]},{"node":"Rule","name":"overschot",
 "versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference",
 "attribute":"overschot","subjectType":"Bijlage"},"value":{"node":"BuiltinCall","kind":"duration",
 "arguments":[{"node":"AttributeReference","attribute":"stopdag","subjectType":"Bijlage"},
@@ -12155,7 +12151,7 @@ let wv64_owner_cycle =
 "abbreviation":"dg","system":"Tijd","canonical":"dg","factorToCanonical":{"num":1,"den":1}}]}},
 "condition":{"node":"Comparison","op":"earlier","left":{"node":"AttributeReference",
 "attribute":"stopdag","subjectType":"Bijlage"},"right":{"node":"AttributeReference",
-"attribute":"grensdag","subjectType":"Bijlage"}},"initialisation":false,
+"attribute":"grensdag","subjectType":"Bijlage"}},"kind": "attribute",
 "presentation":"calculation"}]},{"node":"Rule","name":"restant",
 "versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference",
 "attribute":"restant","subjectType":"Vergunning"},"value":{"node":"Aggregation","kind":"sum",
@@ -12163,7 +12159,7 @@ let wv64_owner_cycle =
 "elementType":"Bijlage","sourceRole":{"node":"RoleBinding","factType":"bijlagerelatie",
 "role":"bijlage"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified",
 "unit":[{"node":"Unit","abbreviation":"dg","system":"Tijd","canonical":"dg",
-"factorToCanonical":{"num":1,"den":1}}]}},"initialisation":false,"presentation":"calculation"}]}],
+"factorToCanonical":{"num":1,"den":1}}]}},"kind": "attribute","presentation":"calculation"}]}],
 "dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],
 "factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
 
@@ -12210,12 +12206,13 @@ let () =
       e number_json
   in
   let rule ~name ~attribute:target ~value ?condition ?(init = false) ?presentation () =
+    let kind = if init then "initialisation" else if presentation <> None then "attribute" else "characteristic" in
     ( name,
       Printf.sprintf
-        {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": %s, "value": %s%s, "initialisation": %b%s}]}|}
+        {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": %s, "value": %s%s, "kind": "%s"%s}]}|}
         name (own target) value
         (match condition with None -> "" | Some c -> Printf.sprintf {|, "condition": %s|} c)
-        init
+        kind
         (match presentation with None -> "" | Some p -> Printf.sprintf {|, "presentation": "%s"|} p) )
   in
   let check_of name =
@@ -12225,7 +12222,7 @@ let () =
   let recognition =
     ( "erkenning",
       Printf.sprintf
-        {|{"node": "Rule", "name": "erkenning", "versions": [{"validity": {"node": "Validity"}, "target": %s, "value": {"node": "Literal", "value": {"boolean": true}, "type": {"node": "Boolean"}, "source": {"snippet": "waar"}}, "condition": %s, "initialisation": false}]}|}
+        {|{"node": "Rule", "name": "erkenning", "versions": [{"validity": {"node": "Validity"}, "target": %s, "value": {"node": "Literal", "value": {"boolean": true}, "type": {"node": "Boolean"}, "source": {"snippet": "waar"}}, "condition": %s, "kind": "characteristic"}]}|}
         (Printf.sprintf {|{"node": "AttributeReference", "attribute": "erkend", "subjectType": "Vondst", "source": {"snippet": "erkend"}}|})
         (check_of "gemeld") )
   in
@@ -12234,7 +12231,7 @@ let () =
   let share = rule ~name:"aandeel" ~attribute:"aandeel" ~value:(rounded (divided (own "opbrengst") (own "bergloon"))) ~presentation:"calculation" () in
   let doc ?(attributes = [ "taxatie"; "opbrengst"; "aantal deelnemers"; "bergloon"; "aandeel"; "toeslag" ]) ?(dates = []) rule_defs =
     Printf.sprintf
-      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten", "attributes": [%s], "characteristics": [%s]}], "factTypes": [], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [%s], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": []}, "diagnostics": []}|}
+      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Vondst", "plural": "Vondsten", "attributes": [%s], "characteristics": [%s]}], "factTypes": [], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [%s], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": []}, "diagnostics": []}|}
       (String.concat ", "
          (List.map attribute attributes
          @ List.map (fun d -> Printf.sprintf {|{"node": "Attribute", "name": "%s", "datatype": {"node": "Date", "precision": "day"}}|} d) dates))
@@ -12394,7 +12391,7 @@ let () =
   let rule ~name ~attribute:target ~value ?condition presentation =
     ( name,
       Printf.sprintf
-        {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": %s, "value": %s%s, "initialisation": false, "presentation": "%s"}]}|}
+        {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": %s, "value": %s%s, "kind": "attribute", "presentation": "%s"}]}|}
         name (own target) value
         (match condition with None -> "" | Some c -> Printf.sprintf {|, "condition": %s|} c)
         presentation )
@@ -12402,7 +12399,7 @@ let () =
   let attribution ~name condition =
     ( name,
       Printf.sprintf
-        {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "spoedeisend", "subjectType": "Vondst", "source": {"snippet": "spoedeisend"}}, "value": {"node": "Literal", "value": {"boolean": true}, "type": {"node": "Boolean"}, "source": {"snippet": "waar"}}, "condition": %s, "initialisation": false}]}|}
+        {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "spoedeisend", "subjectType": "Vondst", "source": {"snippet": "spoedeisend"}}, "value": {"node": "Literal", "value": {"boolean": true}, "type": {"node": "Boolean"}, "source": {"snippet": "waar"}}, "condition": %s, "kind": "characteristic"}]}|}
         name condition )
   in
   let count = rule ~name:"meldingsgetal" ~attribute:"meldingsgetal" ~value:(own "aantal getuigen") "calculation" in
@@ -12415,7 +12412,7 @@ let () =
   in
   let doc ?(groups = []) rule_defs =
     Printf.sprintf
-      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten", "attributes": [%s], "characteristics": [{"node": "Characteristic", "name": "spoedeisend", "kind": "adjectival"}]}], "factTypes": [], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [%s], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": [], "prioritizedDefaults": [%s]}, "diagnostics": []}|}
+      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Vondst", "plural": "Vondsten", "attributes": [%s], "characteristics": [{"node": "Characteristic", "name": "spoedeisend", "kind": "adjectival"}]}], "factTypes": [], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [%s], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": [], "prioritizedDefaults": [%s]}, "diagnostics": []}|}
       (String.concat ", " (List.map attribute [ "aantal getuigen"; "meldingsgetal"; "boete"; "spoedpremie"; "wachtpremie" ]))
       (String.concat ", " (List.map snd rule_defs))
       (String.concat ", " groups)
@@ -13089,8 +13086,8 @@ let () =
   in
   let object_type ?(animate = true) name plural attributes =
     Printf.sprintf
-      {|{"node": "ObjectType", "name": "%s", "animate": %b, "plural": "%s", "attributes": [%s], "characteristics": []}|}
-      name animate plural (String.concat ", " attributes)
+      {|{"node": "ObjectType", "name": "%s",%s "plural": "%s", "attributes": [%s], "characteristics": []}|}
+      name (if animate then {| "animate": true,|} else "") plural (String.concat ", " attributes)
   in
   let leider = {|[{"node": "RoleBinding", "factType": "ploegleiding", "role": "leider"}]|} in
   let reference ?path a =
@@ -13107,7 +13104,7 @@ let () =
   in
   let rule ?(subject = "Jutter") ?condition name target value =
     Printf.sprintf
-      {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "%s"}, "value": %s%s, "initialisation": false, "presentation": "calculation"}]}|}
+      {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "%s"}, "value": %s%s, "kind": "attribute", "presentation": "calculation"}]}|}
       name target subject value
       (match condition with Some c -> {|, "condition": |} ^ c | None -> "")
   in
@@ -13506,9 +13503,10 @@ let () =
       (String.concat ", " (List.map (Printf.sprintf "%S") labels))
   in
   let version ?(presentation = {|, "presentation": "calculation"|}) ~initialisation target value =
+    let kind = if initialisation then "initialisation" else if presentation <> "" then "attribute" else "characteristic" in
     Printf.sprintf
-      {|{"validity": {"node": "Validity"}, "target": %s, "value": %s, "initialisation": %b%s}|}
-      target value initialisation presentation
+      {|{"validity": {"node": "Validity"}, "target": %s, "value": %s, "kind": "%s"%s}|}
+      target value kind presentation
   in
   let doc rules =
     Printf.sprintf
@@ -15022,7 +15020,7 @@ let () =
                       [ ("node", `String "ObjectType"); ("name", `String "Jutter"); ("animate", `Bool true);
                         ("plural", `String "Jutters"); ("attributes", `List []); ("characteristics", `List []) ];
                     `Assoc
-                      [ ("node", `String "ObjectType"); ("name", `String "Vondst"); ("animate", `Bool false);
+                      [ ("node", `String "ObjectType"); ("name", `String "Vondst");
                         ("plural", `String "Vondsten"); ("attributes", `List []); ("characteristics", `List []) ] ] );
               ( "factTypes",
                 `List
@@ -15258,9 +15256,9 @@ let ov_bin op l r : Ir_v0.Ast.expr = Binary { op; left_side = Some l; right_side
 
 (* "een Vondst is [k] indien [cond]" and "[a] van een Vondst is [value] (indien [cond])" *)
 let ov_attribution ?(name = "") k cond =
-  rr (if name = "" then k else name) Characteristic_attribution (Some (ov_ref k)) (Some (litv "waar" Boolean)) (Some cond)
+  rr (if name = "" then k else name) Rule_characteristic (Some (ov_ref k)) (Some (litv "waar" Boolean)) (Some cond)
 
-let ov_calc ?(name = "") ?cond a value = rr (if name = "" then a else name) Calculation (Some (ov_ref a)) (Some value) cond
+let ov_calc ?(name = "") ?cond a value = rr (if name = "" then a else name) Rule_attribute (Some (ov_ref a)) (Some value) cond
 let ov_vondst attrs chars = ot "Vondst" (List.map (fun a -> (a, Some num0)) attrs) chars
 
 let ov_doc ?(strict = true) ?(consistencies = []) ?(defaults = []) types rules : Ir_v0.Ast.document =
@@ -15724,24 +15722,24 @@ let () =
          [ ov_attribution "toegewezen"
              (Role_membership
                 { fact_type = "vinding"; role = "vondst"; counterpart_type = None; negated = false; source_name = None });
-           rr "vondstaantal" Calculation (Some (aref "vondstaantal" "Jutter"))
+           rr "vondstaantal" Rule_attribute (Some (aref "vondstaantal" "Jutter"))
              (Some
                 (Function_call
                    { kind = Count; call_arguments = [ aref "vondsten" "Jutter" ]; element_object_type = Some "Vondst";
                      empty_fallback = None; filter = None; dimension_selections = None; typ = Some num0; source_name = None;
                      grain = None; source_role = Some vondst_rb; source_path = None; anchor = None }))
              None;
-           rr "vindend" Characteristic_attribution (Some (aref "vindend" "Jutter")) (Some (litv "waar" Boolean))
+           rr "vindend" Rule_characteristic (Some (aref "vindend" "Jutter")) (Some (litv "waar" Boolean))
              (Some
                 (Role_membership
                    { fact_type = "vinding"; role = "vinder"; counterpart_type = None; negated = false; source_name = None }));
-           rr "alle zwaar" Characteristic_attribution (Some (aref "alle zwaar" "Jutter")) (Some (litv "waar" Boolean))
+           rr "alle zwaar" Rule_characteristic (Some (aref "alle zwaar" "Jutter")) (Some (litv "waar" Boolean))
              (Some
                 (Quantifier_fold
                    { kv_quantifier = All; kv_threshold = None; kv_element_object_type = Some "Vondst"; kv_filter = None;
                      kv_test = Some (ov_cmp Greater "gewicht" "10"); kv_source = None; kv_source_role = Some vondst_rb;
                      kv_source_path = None; kv_anchor = None }));
-           rr "een zwaar" Characteristic_attribution (Some (aref "een zwaar" "Jutter")) (Some (litv "waar" Boolean))
+           rr "een zwaar" Rule_characteristic (Some (aref "een zwaar" "Jutter")) (Some (litv "waar" Boolean))
              (Some
                 (Quantifier_fold
                    { kv_quantifier = At_least; kv_threshold = Some 1; kv_element_object_type = Some "Vondst"; kv_filter = None;
@@ -15863,21 +15861,21 @@ let () =
                 { kv_quantifier = At_least; kv_threshold = Some 1; kv_element_object_type = Some "Jutter"; kv_filter = None;
                   kv_test = Some (ov_check "ervaren"); kv_source = None; kv_source_role = Some vinder; kv_source_path = None;
                   kv_anchor = None });
-           rr "loodsaantal" Calculation (Some (aref "loodsaantal" "Jutter"))
+           rr "loodsaantal" Rule_attribute (Some (aref "loodsaantal" "Jutter"))
              (Some
                 (Function_call
                    { kind = Filled_count; call_arguments = [ aref "capaciteit" "Loods" ]; element_object_type = Some "Loods";
                      empty_fallback = None; filter = None; dimension_selections = None; typ = Some num0; source_name = None;
                      grain = None; source_role = None; source_path = Some [ vondst_rb; bewaar_rb ]; anchor = None }))
              None;
-           rr "loodscapaciteit" Calculation (Some (aref "loodscapaciteit" "Jutter"))
+           rr "loodscapaciteit" Rule_attribute (Some (aref "loodscapaciteit" "Jutter"))
              (Some
                 (Function_call
                    { kind = Sum_function; call_arguments = [ aref "capaciteit" "Loods" ]; element_object_type = Some "Loods";
                      empty_fallback = None; filter = None; dimension_selections = None; typ = Some num0; source_name = None;
                      grain = None; source_role = None; source_path = Some [ vondst_rb; bewaar_rb ]; anchor = None }))
              None;
-           rr "alle loodsen ruim" Characteristic_attribution (Some (aref "alle loodsen ruim" "Jutter"))
+           rr "alle loodsen ruim" Rule_characteristic (Some (aref "alle loodsen ruim" "Jutter"))
              (Some (litv "waar" Boolean))
              (Some
                 (Quantifier_fold
@@ -15890,7 +15888,7 @@ let () =
                      kv_source = None; kv_source_role = None;
                      kv_source_path = Some [ vondst_rb; bewaar_rb ]; kv_anchor = None }))
            |> Fun.id;
-           rr "een loods ruim" Characteristic_attribution (Some (aref "een loods ruim" "Jutter"))
+           rr "een loods ruim" Rule_characteristic (Some (aref "een loods ruim" "Jutter"))
              (Some (litv "waar" Boolean))
              (Some
                 (Quantifier_fold
@@ -15963,24 +15961,24 @@ let () =
          [ ot "Vergunning"
              [ ("vergoeding", Some num0); ("vorige vergoeding", Some num0) ]
              [ "heeft vorige"; "heeft geen vorige"; "heeft volgende" ] ]
-         [ rr "vorige vergoeding" Calculation (Some (aref "vorige vergoeding" "Vergunning"))
+         [ rr "vorige vergoeding" Rule_attribute (Some (aref "vorige vergoeding" "Vergunning"))
              (Some
                 (Attribute_reference
                    { attribute_ref = Some "vergoeding"; object_type = Some "Vergunning"; source_name = None;
                      navigation_bindings = Some [ vorige_rb ]; anchor = None }))
              None;
-           rr "heeft vorige" Characteristic_attribution (Some (aref "heeft vorige" "Vergunning")) (Some (litv "waar" Boolean))
+           rr "heeft vorige" Rule_characteristic (Some (aref "heeft vorige" "Vergunning")) (Some (litv "waar" Boolean))
              (Some
                 (Role_membership
                    { fact_type = "opvolging"; role = "volgende vergunning"; counterpart_type = None; negated = false;
                      source_name = None }));
-           rr "heeft geen vorige" Characteristic_attribution (Some (aref "heeft geen vorige" "Vergunning"))
+           rr "heeft geen vorige" Rule_characteristic (Some (aref "heeft geen vorige" "Vergunning"))
              (Some (litv "waar" Boolean))
              (Some
                 (Role_membership
                    { fact_type = "opvolging"; role = "volgende vergunning"; counterpart_type = None; negated = true;
                      source_name = None }));
-           rr "heeft volgende" Characteristic_attribution (Some (aref "heeft volgende" "Vergunning"))
+           rr "heeft volgende" Rule_characteristic (Some (aref "heeft volgende" "Vergunning"))
              (Some (litv "waar" Boolean))
              (Some
                 (Role_membership
@@ -16022,7 +16020,7 @@ let () =
          [ ot "Jutter" [] [ "ervaren"; "heeft proef" ];
            ov_vondst [ "bewaarhuur" ] [ "opgeslagen"; "onopgeslagen" ];
            ot "Loods" [ ("huur", Some num0) ] [] ]
-         [ rr "heeft proef" Characteristic_attribution (Some (aref "heeft proef" "Jutter")) (Some (litv "waar" Boolean))
+         [ rr "heeft proef" Rule_characteristic (Some (aref "heeft proef" "Jutter")) (Some (litv "waar" Boolean))
              (Some
                 (Role_membership
                    { fact_type = "proefvangst"; role = "jutter"; counterpart_type = None; negated = false; source_name = None }));
@@ -16194,7 +16192,7 @@ let () =
     ov_complete [ "vindloon" ]
       (ov_doc
          [ ov_vondst [ "taxatie"; "vindloon" ] []; (fst sub, { (snd sub) with ot_supertype = Some "Vondst" }) ]
-         [ rr "vindloon van een strandvondst" Calculation (Some (aref "vindloon" "Strandvondst")) (Some (ov_lit "10"))
+         [ rr "vindloon van een strandvondst" Rule_attribute (Some (aref "vindloon" "Strandvondst")) (Some (ov_lit "10"))
              (Some
                 (Comparison
                    { op = Greater; left_side = Some (aref "taxatie" "Strandvondst"); right_side = Some (ov_lit "1000");
@@ -16263,7 +16261,7 @@ let () =
   let doc init_cond =
     ov_doc [ ov_vondst [ "vangst"; "strandloon" ] [ "gemeld" ] ]
       [ ov_calc ~cond:(ov_check "gemeld") "strandloon" (ov_bin Times (ov_ref "vangst") (ov_lit "2"));
-        rr "strandloon initialisatie" Initialisation (Some (ov_ref "strandloon")) (Some (ov_lit "5")) init_cond ]
+        rr "strandloon initialisatie" Rule_initialisation (Some (ov_ref "strandloon")) (Some (ov_lit "5")) init_cond ]
   in
   let strandloon id doc input = ov_attr (ov_run id doc input) "V1" "strandloon" in
   ov_expect "WV-1.5-initialisation (gemeld)"
@@ -16278,7 +16276,7 @@ let () =
     (strandloon "initialisation-condition-true" conditional (ov_v1 [ ("vangst", "4") ])) "5";
   let alone =
     ov_doc [ ov_vondst [ "strandloon" ] [] ]
-      [ rr "strandloon initialisatie" Initialisation (Some (ov_ref "strandloon")) (Some (ov_lit "5")) None ]
+      [ rr "strandloon initialisatie" Rule_initialisation (Some (ov_ref "strandloon")) (Some (ov_lit "5")) None ]
   in
   ov_expect "WV-1.5-initialisation-input (no value)" (strandloon "initialisation-input" alone (ov_v1 [])) "open";
   ov_expect "WV-1.5-initialisation-input (a value)"
@@ -16298,7 +16296,7 @@ let () =
   let doc =
     ov_doc
       [ ov_vondst [ "taxatie"; "vindloon" ] []; (fst sub, { (snd sub) with ot_supertype = Some "Vondst" }) ]
-      [ rr "vindloon van een strandvondst" Calculation (Some (aref "vindloon" "Strandvondst")) (Some (ov_lit "10"))
+      [ rr "vindloon van een strandvondst" Rule_attribute (Some (aref "vindloon" "Strandvondst")) (Some (ov_lit "10"))
           (Some
              (Comparison
                 { op = Greater; left_side = Some (aref "taxatie" "Strandvondst"); right_side = Some (ov_lit "1000");
@@ -16658,8 +16656,8 @@ let ov_qfold ?filter ?cutoff q test : Ir_v0.Ast.condition_expr =
     { kv_quantifier = q; kv_threshold = cutoff; kv_element_object_type = Some "Vondst"; kv_filter = filter;
       kv_test = Some test; kv_source = None; kv_source_role = Some ov_range; kv_source_path = None; kv_anchor = None }
 
-let ov_jcalc ?cond a value = rr a Calculation (Some (aref a "Jutter")) (Some value) cond
-let ov_jattribution k cond = rr k Characteristic_attribution (Some (aref k "Jutter")) (Some (litv "waar" Boolean)) (Some cond)
+let ov_jcalc ?cond a value = rr a Rule_attribute (Some (aref a "Jutter")) (Some value) cond
+let ov_jattribution k cond = rr k Rule_characteristic (Some (aref k "Jutter")) (Some (litv "waar" Boolean)) (Some cond)
 
 (* WV-1.5-quantifier-fold-member: a quantifier fold reads per member its filter
    and its matrix as a judgement, and counts the members by the table of the
@@ -17118,7 +17116,7 @@ let ov_two_initialisations =
     ~defaults:
       [ ov_stack ~subject:"Wrakvondst" ~attribute:"vindloon" [ ov_betwist; ov_dflt ~init:true ~consequence:(ov_lit "5") () ] ]
     [ ov_vondst [ "gewicht"; "vindloon" ] [ "betwist" ]; wrak ]
-    [ rr "vindloon aanvankelijk" Initialisation (Some (ov_ref "vindloon"))
+    [ rr "vindloon aanvankelijk" Rule_initialisation (Some (ov_ref "vindloon"))
         (Some (ov_bin Times (ov_lit "2") (ov_ref "gewicht")))
         (Some (ov_cmp Greater "gewicht" "10")) ]
 
@@ -17525,7 +17523,7 @@ let () =
   let doc =
     ov_doc [ ov_vondst [ "strandloon" ] [ "betwist" ] ]
       [ ov_calc ~cond:(ov_check "betwist") "strandloon" (ov_lit "5");
-        rr "strandloon aanvankelijk" Initialisation (Some (ov_ref "strandloon")) (Some (ov_lit "5")) None ]
+        rr "strandloon aanvankelijk" Rule_initialisation (Some (ov_ref "strandloon")) (Some (ov_lit "5")) None ]
   in
   let row name ?(complete = []) chars want =
     let id = "initialisation-beside-the-same-value-" ^ name in
@@ -17770,7 +17768,7 @@ let () =
   let base =
     ov_jdoc ~jutter:[ "hulptal" ] ~jchars:[ "gemeld" ] ~vondst:[ "gewicht" ] ~vchars:[ "geholpen" ]
       [ ov_jcalc "hulptal" (ov_count ~binding:{ rb_fact_type = "hulp"; rb_role = "hulpvondst" } ());
-        rr "geholpen" Characteristic_attribution (Some (aref "geholpen" "Vondst")) (Some (litv "waar" Boolean))
+        rr "geholpen" Rule_characteristic (Some (aref "geholpen" "Vondst")) (Some (litv "waar" Boolean))
           (Some
              (Role_membership
                 { fact_type = "hulp"; role = "hulpvondst"; counterpart_type = None; negated = false; source_name = None })) ]
@@ -18910,7 +18908,7 @@ let () =
   (* initialisation-only attribute in attributesEmpty: unconditional, conditional, and stack *)
   let init_doc cond strict =
     ov_doc ~strict [ ov_vondst [ "vangst"; "strandloon" ] [] ]
-      [ rr "strandloon initialisatie" Initialisation (Some (ov_ref "strandloon")) (Some (ov_lit "5")) cond ]
+      [ rr "strandloon initialisatie" Rule_initialisation (Some (ov_ref "strandloon")) (Some (ov_lit "5")) cond ]
   in
   holds "WV-1.5-case-attributes-empty (initialisation rule: at its turn)"
     (run_doc (init_doc None) (input ~empty:{|"strandloon"|} "") (attr_exp "strandloon" "5"));
@@ -18976,12 +18974,12 @@ let () =
            ov_attribution "verweesd"
              (Role_membership
                 { fact_type = "vangst"; role = "vondst"; counterpart_type = None; negated = true; source_name = None });
-           rr "heeft vorige" Characteristic_attribution (Some (aref "heeft vorige" "Vergunning")) (Some (litv "waar" Boolean))
+           rr "heeft vorige" Rule_characteristic (Some (aref "heeft vorige" "Vergunning")) (Some (litv "waar" Boolean))
              (Some
                 (Role_membership
                    { fact_type = "opvolging"; role = "volgende vergunning"; counterpart_type = None; negated = false;
                      source_name = None }));
-           rr "heeft volgende" Characteristic_attribution (Some (aref "heeft volgende" "Vergunning"))
+           rr "heeft volgende" Rule_characteristic (Some (aref "heeft volgende" "Vergunning"))
              (Some (litv "waar" Boolean))
              (Some
                 (Role_membership
@@ -19117,18 +19115,18 @@ let () =
           ot "Vergunning" [] [ "heeft vorige"; "heeft volgende" ] ];
       resolved_rules =
         base.resolved_rules
-        @ [ rr "vondstaantal" Calculation (Some (aref "vondstaantal" "Jutter"))
+        @ [ rr "vondstaantal" Rule_attribute (Some (aref "vondstaantal" "Jutter"))
               (Some
                  (Function_call
                     { kind = Count; call_arguments = [ aref "vondsten" "Jutter" ]; element_object_type = Some "Vondst";
                       empty_fallback = None; filter = None; dimension_selections = None; typ = Some num0;
                       source_name = None; grain = None; source_role = Some vondst_rb; source_path = None; anchor = None }))
               None;
-            rr "vindend" Characteristic_attribution (Some (aref "vindend" "Jutter")) (Some (litv "waar" Boolean))
+            rr "vindend" Rule_characteristic (Some (aref "vindend" "Jutter")) (Some (litv "waar" Boolean))
               (Some
                  (Role_membership
                     { fact_type = "vangst"; role = "vinder"; counterpart_type = None; negated = false; source_name = None }));
-            rr "alle kostbaar" Characteristic_attribution (Some (aref "alle kostbaar" "Jutter")) (Some (litv "waar" Boolean))
+            rr "alle kostbaar" Rule_characteristic (Some (aref "alle kostbaar" "Jutter")) (Some (litv "waar" Boolean))
               (Some
                  (Quantifier_fold
                     { kv_quantifier = All; kv_threshold = None; kv_element_object_type = Some "Vondst"; kv_filter = None;
@@ -19495,7 +19493,7 @@ let ov_readings ?(empty = []) ?(roles_empty = []) ?(roles_closed = []) (doc : Ir
 let () =
   let init_doc =
     ov_doc [ ov_vondst [ "strandloon" ] [] ]
-      [ rr "strandloon initialisatie" Initialisation (Some (ov_ref "strandloon")) (Some (ov_lit "5")) None ]
+      [ rr "strandloon initialisatie" Rule_initialisation (Some (ov_ref "strandloon")) (Some (ov_lit "5")) None ]
   in
   lines_equal "WV-5.12-attributes-empty (init rule omitted: DISPLACED)"
     (ov_readings init_doc (ov_v1 []))
@@ -19854,7 +19852,7 @@ let () =
              {"node": "ObjectType", "name": "Jutter", "animate": true, "plural": "Jutters",
               "attributes": [{"node": "Attribute", "name": "bonus", "datatype": {"node": "Number", "whole": true, "decimals": 0, "sign": "unspecified"}}],
               "characteristics": [{"node": "Characteristic", "name": "ervaren", "kind": "adjectival"}]},
-             {"node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+             {"node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
               "attributes": [{"node": "Attribute", "name": "premie", "datatype": {"node": "Number", "whole": true, "decimals": 0, "sign": "unspecified"}}],
               "characteristics": [
                 {"node": "Characteristic", "name": "deskundig", "kind": "adjectival"},
@@ -19872,20 +19870,20 @@ let () =
                "target": {"node": "AttributeReference", "attribute": "premie", "subjectType": "Vondst"},
                "value": {"node": "AttributeReference", "attribute": "bonus", "subjectType": "Jutter",
                          "path": [{"node": "RoleBinding", "factType": "vangst", "role": "vinder"}]},
-               "initialisation": false, "presentation": "calculation"}]},
+               "kind": "attribute", "presentation": "calculation"}]},
              {"node": "Rule", "name": "deskundig", "versions": [{
                "validity": {"node": "Validity"},
                "target": {"node": "AttributeReference", "attribute": "deskundig", "subjectType": "Vondst"},
                "value": {"node": "Literal", "value": {"boolean": true}, "type": {"node": "Boolean"}},
                "condition": {"node": "CharacteristicCheck", "characteristic": "ervaren", "negated": false,
                              "navigation": {"node": "RoleBinding", "factType": "vangst", "role": "vinder"}},
-               "initialisation": false}]},
+               "kind": "characteristic"}]},
              {"node": "Rule", "name": "toegewezen", "versions": [{
                "validity": {"node": "Validity"},
                "target": {"node": "AttributeReference", "attribute": "toegewezen", "subjectType": "Vondst"},
                "value": {"node": "Literal", "value": {"boolean": true}, "type": {"node": "Boolean"}},
                "condition": {"node": "RoleMembership", "factType": "vangst", "role": "vondst", "negated": false},
-               "initialisation": false}]},
+               "kind": "characteristic"}]},
              {"node": "Rule", "name": "alle ervaren", "versions": [{
                "validity": {"node": "Validity"},
                "target": {"node": "AttributeReference", "attribute": "alle ervaren", "subjectType": "Vondst"},
@@ -19893,7 +19891,7 @@ let () =
                "condition": {"node": "QuantifierFold", "quantifier": "all", "elementType": "Jutter",
                              "test": {"node": "CharacteristicCheck", "characteristic": "ervaren", "negated": false},
                              "sourceRole": {"node": "RoleBinding", "factType": "vangst", "role": "vinder"}},
-               "initialisation": false}]}],
+               "kind": "characteristic"}]}],
            "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [],
            "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": []},
          "diagnostics": []}|}
@@ -20045,7 +20043,7 @@ let () =
       {|{"format": "uchar-ir-v1", "inferFromEmpty": false,
          "model": {"objectTypes": [{"node": "ObjectType", "name": "Jutter", "animate": true, "attributes": [],
                                     "characteristics": [{"node": "Characteristic", "name": "vindend", "kind": "adjectival"}]},
-                                   {"node": "ObjectType", "name": "Vondst", "animate": false,
+                                   {"node": "ObjectType", "name": "Vondst",
                                     "attributes": [{"node": "Attribute", "name": "gewicht",
                                                     "datatype": {"node": "Number", "whole": true, "decimals": 0, "sign": "unspecified"}}],
                                     "characteristics": []}],
@@ -20058,7 +20056,7 @@ let () =
                                             "target": {"node": "AttributeReference", "attribute": "vindend", "subjectType": "Jutter"},
                                             "value": {"node": "Literal", "value": {"boolean": true}, "type": {"node": "Boolean"}},
                                             "condition": {"node": "RoleMembership", "factType": "vinding", "role": "vinder", "negated": false},
-                                            "initialisation": false}]}],
+                                            "kind": "characteristic"}]}],
                    "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [],
                    "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": []},
          "diagnostics": []}|}
@@ -20128,12 +20126,12 @@ let () =
     let named m = Ir_v0.Checks.norm m = Ir_v0.Checks.norm member in
     List.exists
       (fun (r : Ir_v0.Ast.resolved_rule) ->
-        r.rr_presentation <> Some Initialisation
+        r.rr_kind <> Rule_initialisation
         &&
         match r.objective with
         | Some (Attribute_reference { attribute_ref = Some a; object_type = Some t; _ }) ->
             named a
-            && (r.rr_presentation = Some Characteristic_attribution) = characteristic
+            && (r.rr_kind = Rule_characteristic) = characteristic
             && Eval.isa (env_of doc) i.ov_type t
         | _ -> false)
       doc.resolved_rules

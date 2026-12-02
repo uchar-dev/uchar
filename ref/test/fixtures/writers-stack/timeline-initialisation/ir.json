@@ -107,7 +107,7 @@
                 "snippet": "van dd. 01-03-2025 tot dd. 01-06-2025"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -151,7 +151,7 @@
                 "snippet": "hij kustwacht is"
               }
             },
-            "initialisation": true
+            "kind": "initialisation"
           }
         ]
       }

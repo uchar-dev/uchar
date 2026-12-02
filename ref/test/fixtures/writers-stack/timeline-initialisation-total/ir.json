@@ -78,7 +78,7 @@
                 "snippet": "5"
               }
             },
-            "initialisation": true
+            "kind": "initialisation"
           }
         ]
       },
@@ -122,7 +122,7 @@
                 "snippet": "het totaal van zijn strandloon"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

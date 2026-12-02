@@ -929,7 +929,7 @@ let rec is_period_arithmetic (e : expr) =
 let period_arithmetic_target (doc : document) ~otype ~attr =
   List.exists
     (fun (r : resolved_rule) ->
-      r.rr_presentation <> Some Characteristic_attribution
+      r.rr_kind <> Rule_characteristic
       && (match r.objective with
          | Some (Attribute_reference { attribute_ref = Some a; object_type = Some ot; _ }) ->
              norm a = norm attr && Ir_v0.Checks.populations_overlap doc ot otype
@@ -5456,7 +5456,7 @@ let rec period_bounds_not_case ctx ~seen ~otype ~attr : (string * string) option
             match r.objective with
             | Some (Attribute_reference { attribute_ref = Some b; object_type = Some o; _ })
               when norm b = norm attr && Ir_v0.Checks.populations_overlap ctx.doc o otype
-                   && r.rr_presentation <> Some Characteristic_attribution -> (
+                   && r.rr_kind <> Rule_characteristic -> (
                 match r.value_node with
                 | Some _ when Option.fold ~none:false ~some:(reads_timeline ctx.doc ~ot:o) r.rr_condition ->
                     (* a condition read per period cuts the timeline at the bounds of its periods, which a
@@ -12653,7 +12653,7 @@ let init_writers ctx ~ot ~a =
   let mine = native_types ctx ~ot ~a in
   let co_writes ot' = List.exists (fun t -> List.mem t mine) (native_types ctx ~ot:ot' ~a) in
   let on_target (r : resolved_rule) =
-    r.rr_presentation <> Some Characteristic_attribution
+    r.rr_kind <> Rule_characteristic
     &&
     match Ir_v0.Desugar.target_of r with
     | Some (ot', a') -> norm a' = norm a && co_writes ot'
@@ -12661,7 +12661,7 @@ let init_writers ctx ~ot ~a =
   in
   let inits, comps =
     List.partition
-      (fun (r : resolved_rule) -> r.rr_presentation = Some Initialisation)
+      (fun (r : resolved_rule) -> r.rr_kind = Rule_initialisation)
       (List.filter on_target ctx.doc.resolved_rules)
   in
   let group =
@@ -12684,9 +12684,9 @@ let init_writers ctx ~ot ~a =
    (ch. 5.1, 5.7), while a val/3 head per writer would give the target two
    values in one model. The index of a rule that computes nothing is None. *)
 let writer_index ctx (r : resolved_rule) =
-  match r.rr_presentation with
-  | Some (Calculation | Equation) -> List.find_index (fun r' -> r' == r) ctx.doc.resolved_rules
-  | _ -> None
+  match r.rr_kind with
+  | Rule_attribute -> List.find_index (fun r' -> r' == r) ctx.doc.resolved_rules
+  | Rule_characteristic | Rule_initialisation -> None
 
 (* The computing rules of a timeline target (ot, a) decide their own segments
    (RUNTIME-SEMANTICS ch. 3.11, 5.7 per day): writer [r] writes wtl/6 under its
@@ -12750,8 +12750,8 @@ let timeline_input ctx =
   if
     List.exists
       (fun (r : resolved_rule) ->
-        match (r.rr_presentation, Ir_v0.Desugar.target_of r) with
-        | Some (Calculation | Equation | Initialisation), Some (ot, a) -> attr_temporal ctx ~otype:ot ~attr:a
+        match (r.rr_kind, Ir_v0.Desugar.target_of r) with
+        | (Rule_attribute | Rule_initialisation), Some (ot, a) -> attr_temporal ctx ~otype:ot ~attr:a
         | _ -> false)
       ctx.doc.resolved_rules
     || List.exists
@@ -12842,7 +12842,7 @@ let defeasible_input ctx ~otype ~attr =
 let init_target ctx ~otype ~attr =
   List.exists
     (fun (r : resolved_rule) ->
-      r.rr_presentation = Some Initialisation
+      r.rr_kind = Rule_initialisation
       &&
       match Ir_v0.Desugar.target_of r with
       | Some (ot, a) -> norm a = norm attr && Ir_v0.Checks.subtype_of ctx.doc ~sub:otype ~super:ot
@@ -12885,7 +12885,7 @@ let translate_characteristic_timeline ctx (r : resolved_rule) ~ot ~k =
           k ot
   in
   let writes (r' : resolved_rule) =
-    r'.rr_presentation = Some Characteristic_attribution
+    r'.rr_kind = Rule_characteristic
     &&
     match r'.objective with
     | Some (Attribute_reference { attribute_ref = Some a; object_type = Some o; _ }) ->
@@ -12988,7 +12988,7 @@ let translate_timeline_initialisation ctx (r : resolved_rule) ~subject ~ot ~a ~c
 let written_on ctx ~otype ~characteristic member =
   List.exists
     (fun (r : resolved_rule) ->
-      (r.rr_presentation = Some Characteristic_attribution) = characteristic
+      (r.rr_kind = Rule_characteristic) = characteristic
       &&
       match target_member ctx.doc r.objective with
       | Some (ot, _, a) -> norm a = norm member && isa ctx otype ot
@@ -13009,7 +13009,7 @@ let written_on ctx ~otype ~characteristic member =
 let derived_on ctx ~otype member =
   List.exists
     (fun (r : resolved_rule) ->
-      (match r.rr_presentation with Some (Characteristic_attribution | Initialisation) -> false | _ -> true)
+      r.rr_kind = Rule_attribute
       &&
       match target_member ctx.doc r.objective with
       | Some (ot, _, a) -> norm a = norm member && isa ctx otype ot
@@ -13467,7 +13467,7 @@ let fills_nothing ctx (r : resolved_rule) ~subject ~ot ~cond ~fails ~valued ~wri
   emit ctx "#defined wnil%d/1." index;
   let (), opened = within_boundary ctx ~subject ~subject_ot:ot write in
   List.iter (fun f -> emit_rule ctx ~head ~body:(base :: f)) fails;
-  if r.rr_presentation <> Some Characteristic_attribution then begin
+  if r.rr_kind <> Rule_characteristic then begin
     ctx.fresh <- ctx.fresh + 1;
     let defined = Printf.sprintf "vdef%d(%s)" ctx.fresh subject in
     emit ctx "#defined vdef%d/1." ctx.fresh;
@@ -13499,7 +13499,7 @@ let translate_rule ctx (r : resolved_rule) =
          declaration is its attribute's ([find_decl]) *)
       (match target_member ctx.doc (Some objective) with
       | Some (ot, declared, a) ->
-          if a <> declared && r.rr_presentation = Some Characteristic_attribution then
+          if a <> declared && r.rr_kind = Rule_characteristic then
             fault
               "rule %S attributes a characteristic to the cell %S: a cell is a cell of an attribute, written \
                by a computation or an initialisation (WF-022)"
@@ -13513,9 +13513,9 @@ let translate_rule ctx (r : resolved_rule) =
              declares no group, which is every rule in a flat model, so the
              emitted program is unchanged there. *)
           let except =
-            match r.rr_presentation with
-            | Some Characteristic_attribution -> []
-            | _ ->
+            match r.rr_kind with
+            | Rule_characteristic -> []
+            | Rule_attribute | Rule_initialisation ->
                 List.map
                   (fun t -> Printf.sprintf "not is_a(%s,%s)" subject (str t))
                   (Ir_v0.Desugar.absorbed_on ctx.doc ~otype:ot ~attr:a)
@@ -13528,9 +13528,9 @@ let translate_rule ctx (r : resolved_rule) =
              translated, and through the walk ref uses (contains_time_window)
              rather than a second one that could drift from it. *)
           let target_timeline =
-            match r.rr_presentation with
-            | Some Characteristic_attribution -> characteristic_temporal ctx ~otype:ot ~characteristic:a
-            | _ -> attr_temporal ctx ~otype:ot ~attr:a
+            match r.rr_kind with
+            | Rule_characteristic -> characteristic_temporal ctx ~otype:ot ~characteristic:a
+            | Rule_attribute | Rule_initialisation -> attr_temporal ctx ~otype:ot ~attr:a
           in
           (* ch. 3.10's CLIP: on a timeline target the
              window is taken off the condition position — it gates nothing —
@@ -13540,9 +13540,10 @@ let translate_rule ctx (r : resolved_rule) =
              executor writes (ch. 3.11), and the window as a composite
              MEMBER, where the chapter says nothing about the other members. *)
           let clip =
-            match (r.rr_presentation, r.rr_condition) with
-            | Some Characteristic_attribution, _ -> None
-            | _, Some (Time_window { starting_at; up_to; to_inclusive; _ }) when target_timeline ->
+            match (r.rr_kind, r.rr_condition) with
+            | Rule_characteristic, _ -> None
+            | (Rule_attribute | Rule_initialisation), Some (Time_window { starting_at; up_to; to_inclusive; _ })
+              when target_timeline ->
                 Some (starting_at, up_to, to_inclusive)
             | _ -> None
           in
@@ -13556,36 +13557,36 @@ let translate_rule ctx (r : resolved_rule) =
              creation that made the object assigned it no open value (aopen/2)
              — and every computing rule fills nothing (wnila/2) *)
           let beside_writers =
-            r.rr_presentation = Some Initialisation
+            r.rr_kind = Rule_initialisation
             &&
             let _, comps, _ = init_writers ctx ~ot ~a in
             comps <> [] || List.exists (allocation_writes ctx ~ot ~a) ctx.doc.allocations
           in
           let init_guard =
-            match r.rr_presentation with
+            match r.rr_kind with
             (* on a timeline target the guard is read per day
                ([translate_timeline_initialisation]) *)
-            | Some Initialisation when target_timeline -> []
-            | Some Initialisation when ctx.strict ->
+            | Rule_initialisation when target_timeline -> []
+            | Rule_initialisation when ctx.strict ->
                 [ Printf.sprintf "not inputfilled(%s,%s)" subject (str a);
                   Printf.sprintf "wnila(%s,%s)" subject (str a);
                   Printf.sprintf "not iopen(%s,%s)" subject (str a);
                   Printf.sprintf "not aopen(%s,%s)" subject (str a) ]
-            | Some Initialisation ->
+            | Rule_initialisation ->
                 Printf.sprintf "not inputfilled(%s,%s)" subject (str a)
                 :: (if beside_writers then [ Printf.sprintf "not wdecides(%s,%s)" subject (str a) ] else [])
-            | _ -> []
+            | Rule_attribute | Rule_characteristic -> []
           in
           (* a condition that reads a timeline is read per period on a timeline
              target (ch. 3.10's clip generalised), in ref's question
              (reads_timeline); one that reads none gates the rule *)
           let per_period =
             target_timeline && clip = None
-            && r.rr_presentation <> Some Characteristic_attribution
+            && r.rr_kind <> Rule_characteristic
             && Option.fold ~none:false ~some:(read_per_period ctx.doc ~ot) r.rr_condition
           in
           let temporal_characteristic =
-            r.rr_presentation = Some Characteristic_attribution && target_timeline
+            r.rr_kind = Rule_characteristic && target_timeline
           in
           (* in a document with inferFromEmpty false the condition is judged
              (ch. 1.5): the rule decides where it is established true, and it
@@ -13624,8 +13625,8 @@ let translate_rule ctx (r : resolved_rule) =
             | None -> ()
           in
           let write () =
-          (match r.rr_presentation with
-          | Some Characteristic_attribution ->
+          (match r.rr_kind with
+          | Rule_characteristic ->
               (match r.value_node with
               | Some (Literal { variant = Lv_boolean true; _ }) -> ()
               | _ -> fault "characteristic attribution with a value other than the boolean constant true");
@@ -13633,7 +13634,7 @@ let translate_rule ctx (r : resolved_rule) =
                  true periods (ktl/4), and has/2 is the scalar reading *)
               if temporal_characteristic then translate_characteristic_timeline ctx r ~ot ~k:a
               else head_body ctx (Printf.sprintf "has(%s,%s)" subject (str a)) (base :: cond)
-          | Some (Calculation | Equation) when attr_sum_typed ctx ~otype:ot ~attr:a && not (attr_temporal ctx ~otype:ot ~attr:a) ->
+          | Rule_attribute when attr_sum_typed ctx ~otype:ot ~attr:a && not (attr_temporal ctx ~otype:ot ~attr:a) ->
               (* ch. 9.1: a Construct write to a sum-typed target. A sum value
                  carries no numeric scale, no unit and no fit — the constructor
                  term rides straight into the val head. A leeg argument binds no
@@ -13644,7 +13645,7 @@ let translate_rule ctx (r : resolved_rule) =
               let bindings, term, _ = expr_term ctx ~subject ~subject_ot:ot (req "RuleVersion.value" r.value_node) in
               ctx.rule_guard <- [];
               write_head term ((base :: cond) @ bindings)
-          | Some (Calculation | Equation) when attr_struct_typed ctx ~otype:ot ~attr:a ->
+          | Rule_attribute when attr_struct_typed ctx ~otype:ot ~attr:a ->
               (* ch. 11.1: a StructLiteral write to a struct-typed target. The
                  record term rides straight into the val head — no numeric scale,
                  no unit, no fit (value_scale 0), the Construct-write sibling. A
@@ -13655,7 +13656,7 @@ let translate_rule ctx (r : resolved_rule) =
               let bindings, term, _ = expr_term ctx ~subject ~subject_ot:ot (req "RuleVersion.value" r.value_node) in
               ctx.rule_guard <- [];
               write_head term ((base :: cond) @ bindings)
-          | Some (Calculation | Equation) when attr_datetime_typed ctx ~otype:ot ~attr:a ->
+          | Rule_attribute when attr_datetime_typed ctx ~otype:ot ~attr:a ->
               (* ch. 3.8 the millisecond layer: a datum-tijd computed target
                  (datetime ± duration) rides the pair term dt(D, MS) straight
                  into the val head — no numeric scale, no unit, no fit (the
@@ -13666,7 +13667,7 @@ let translate_rule ctx (r : resolved_rule) =
               let atoms, dd, dm = dt_term ctx ~subject ~subject_ot:ot (req "RuleVersion.value" r.value_node) in
               ctx.rule_guard <- [];
               write_head (Printf.sprintf "dt(%s,%s)" dd dm) ((base :: cond) @ atoms)
-          | Some (Calculation | Equation)
+          | Rule_attribute
             when (match attr_symbolic_datatype ctx ~otype:ot ~attr:a with
                  | Some (Text_type | Enumeration _) -> true
                  | _ -> false)
@@ -13681,7 +13682,7 @@ let translate_rule ctx (r : resolved_rule) =
               let bindings, term = symbolic_term ctx ~subject ~subject_ot:ot (req "RuleVersion.value" r.value_node) in
               ctx.rule_guard <- [];
               write_head term ((base :: cond) @ bindings)
-          | Some (Calculation | Equation)
+          | Rule_attribute
             when attr_symbolic_datatype ctx ~otype:ot ~attr:a = Some Boolean ->
               (* a boolean is a characteristic in v0: rule forms READ it
                  closed-world through has/2 (bool_atoms, the WF-027 guard),
@@ -13692,7 +13693,7 @@ let translate_rule ctx (r : resolved_rule) =
                 "a boolean computed target %S has no encoding here (the closed-world has/2 \
                  read and a derived val/3 would split; no corpus case)"
                 a
-          | Some (Calculation | Equation) when attr_temporal ctx ~otype:ot ~attr:a -> (
+          | Rule_attribute when attr_temporal ctx ~otype:ot ~attr:a -> (
               (* each writer of a timeline writes its own segments, also as
                  wtl/6 under its index in the document: the case input stands
                  on the days none decides ([timeline_input]), and two that
@@ -13750,7 +13751,7 @@ let translate_rule ctx (r : resolved_rule) =
                         "a temporal target takes only the ch. 3.7 pro-rata or ch. 3.8 day-count \
                          shape (a gedurende condition over an own temporal characteristic) or the \
                          period arithmetic of ch. 3.4/3.5; no corpus case for more"))
-          | Some (Calculation | Equation) ->
+          | Rule_attribute ->
               let target_scale = pow10 (attr_decimals ctx ~otype:ot ~attr:a) in
               units_identical_ok
                 ~what:(Printf.sprintf "the write to %S" a)
@@ -13776,7 +13777,7 @@ let translate_rule ctx (r : resolved_rule) =
                   let term, fit_guards = fitted ~unbounded ctx ~subject ~what:a ~body term scale target_scale in
                   write_head term (body @ fit_guards))
                 branches
-          | Some Initialisation ->
+          | Rule_initialisation ->
               (* RUNTIME-SEMANTICS ch. 5.4, natively: an initialisation
                  reaches this arm only outside the ch. 7.7 desugaring domain
                  (a conditional or a windowed one), where ref replays the v0
@@ -13845,8 +13846,7 @@ let translate_rule ctx (r : resolved_rule) =
                   let term, fit_guards = fitted ~unbounded ctx ~subject ~what:a ~body term scale target_scale in
                   write_head term (body @ fit_guards))
                 branches
-              end
-          | _ -> faultc "CLINGO-025" "rule kind not translated")
+              end)
           in
           if ctx.strict then fills_nothing ctx r ~subject ~ot ~cond ~fails ~valued ~write
           else write ();
@@ -13855,8 +13855,8 @@ let translate_rule ctx (r : resolved_rule) =
              arms above derive with the val head's body (a Let-nested
              IfThenElse decides where ANY branch does), and the input of the
              object stands where no writer of the target decides *)
-          (match (r.rr_presentation, writer) with
-          | Some (Calculation | Equation), Some i when not target_timeline ->
+          (match (r.rr_kind, writer) with
+          | Rule_attribute, Some i when not target_timeline ->
               head_body ctx
                 (Printf.sprintf "wdecides(%s,%s)" subject (str a))
                 [ Printf.sprintf "wval(%s,%s,_,%d)" subject (str a) i ];
@@ -16019,7 +16019,7 @@ let member_states ctx =
             | Some (ot, _, a)
               when isa ctx tname ot
                    && not
-                        (r.rr_presentation <> Some Characteristic_attribution
+                        (r.rr_kind <> Rule_characteristic
                         && List.exists (fun t -> isa ctx tname t) (Ir_v0.Desugar.absorbed_on ctx.doc ~otype:ot ~attr:a)) ->
                 Some (r, a, Printf.sprintf "%s(S)" p)
             | _ -> None)
@@ -16032,7 +16032,7 @@ let member_states ctx =
       in
       let members =
         List.sort_uniq compare
-          (List.map (fun ((r : resolved_rule), a, _) -> (r.rr_presentation = Some Characteristic_attribution, norm a)) writers
+          (List.map (fun ((r : resolved_rule), a, _) -> (r.rr_kind = Rule_characteristic, norm a)) writers
           @ List.map fst groups)
       in
       let is_a = Printf.sprintf "is_a(S,%s)" (str tname) in
@@ -16052,10 +16052,10 @@ let member_states ctx =
                 @ [ Printf.sprintf "not has(S,%s)" (str a); Printf.sprintf "not kopen(S,%s)" (str a) ])
           else begin
             emit_rule ctx ~head:(Printf.sprintf "wnila(S,%s)" (str a))
-              ~body:(is_a :: of_kind (fun r -> r.rr_presentation <> Some Initialisation));
+              ~body:(is_a :: of_kind (fun r -> r.rr_kind <> Rule_initialisation));
             emit_rule ctx ~head:(Printf.sprintf "settled(S,%s)" (str a))
               ~body:
-                ((is_a :: Printf.sprintf "wnila(S,%s)" (str a) :: of_kind (fun r -> r.rr_presentation = Some Initialisation))
+                ((is_a :: Printf.sprintf "wnila(S,%s)" (str a) :: of_kind (fun r -> r.rr_kind = Rule_initialisation))
                 @ of_groups
                 @ [ Printf.sprintf "not val(S,%s,_)" (str a); Printf.sprintf "not aopen(S,%s)" (str a);
                     Printf.sprintf "not iopen(S,%s)" (str a) ])
@@ -16743,7 +16743,7 @@ let refuse_creation_reads_on_a_cycle (doc : document) ~as_of =
         ||
         match rule_of p with
         | Some ({ rr_condition = None; value_node = Some (Function_call { kind = Count; _ } as v); _ } as r)
-          when r.rr_presentation <> Some Characteristic_attribution ->
+          when r.rr_kind <> Rule_characteristic ->
             growing ~assumed:(node :: assumed) ~subject:(rule_subject r) (Some v) = None
         | _ -> false
       (* a writer of the characteristic [node] that leaves it monotone: an
@@ -16754,7 +16754,7 @@ let refuse_creation_reads_on_a_cycle (doc : document) ~as_of =
         ||
         match rule_of p with
         | Some
-            ({ rr_presentation = Some Characteristic_attribution; value_node = Some (Literal { variant = Lv_boolean true; _ }); _ }
+            ({ rr_kind = Rule_characteristic; value_node = Some (Literal { variant = Lv_boolean true; _ }); _ }
              as r) -> (
             match r.rr_condition with
             | None -> true
@@ -17074,8 +17074,8 @@ let refuse_sum_type_forms (doc : document) =
      (ch. 7.7), as which this translation reads it *)
   List.iter
     (fun (r : resolved_rule) ->
-      match (r.rr_presentation, Ir_v0.Checks.written_reference r.objective) with
-      | Some Initialisation, Some (Attribute_reference { attribute_ref = Some a; object_type = Some otn; _ })
+      match (r.rr_kind, Ir_v0.Checks.written_reference r.objective) with
+      | Rule_initialisation, Some (Attribute_reference { attribute_ref = Some a; object_type = Some otn; _ })
         when sum_attribute otn a ->
           refuse "defaults-group"
       | _ -> ())

@@ -141,7 +141,7 @@
                 "snippet": "er aan alle volgende voorwaarden wordt voldaan: - zijn grondslag is gevuld - zijn toeslag is gevuld"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

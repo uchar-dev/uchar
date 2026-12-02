@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vangst",
-        "animate": false,
         "plural": "Vangsten",
         "attributes": [
           {
@@ -96,7 +95,7 @@
                 "snippet": "het ruwgewicht van de Vangst, met een minimum van de ondergrens van de Vangst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

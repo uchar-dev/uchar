@@ -61,7 +61,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -187,7 +186,7 @@
                 "role": "vondst"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -262,7 +261,7 @@
                 "role": "vondst"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -338,7 +337,7 @@
                 "role": "vondst"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -414,7 +413,7 @@
                 "role": "vondst"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -490,7 +489,7 @@
                 "role": "vondst"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -566,7 +565,7 @@
                 "role": "vondst"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -649,7 +648,7 @@
                 "role": "vondst"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -747,10 +746,10 @@
                 }
               ],
               "source": {
-                "snippet": "hij aan ten minste één van de volgende voorwaarden voldoet: - hij is niet kundig - hij is niet beginner - hij is niet vinder - hij is niet verzamelaar - hij is niet matig - hij is niet eenling - hij is niet keurder"
+                "snippet": "hij aan ten minste \u00e9\u00e9n van de volgende voorwaarden voldoet: - hij is niet kundig - hij is niet beginner - hij is niet vinder - hij is niet verzamelaar - hij is niet matig - hij is niet eenling - hij is niet keurder"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

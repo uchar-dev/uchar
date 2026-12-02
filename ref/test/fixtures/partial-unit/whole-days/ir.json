@@ -207,7 +207,7 @@
                 "snippet": "het totaal van zijn dagtarief gedurende de tijd dat hij wachtplichtig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

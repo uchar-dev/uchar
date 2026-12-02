@@ -2275,34 +2275,50 @@ let wf021 ctx =
         (forms_of entries))
     (form_arrays ctx)
 
-(* WF-022 (IR-SPEC ch. 3.1). Which member a version writes decides its kind
-   since L4 (delta B20): the version's own fields say which kind of member it
-   writes — a presentation tag or initialisation true computes an attribute,
-   a version with neither attributes a characteristic ([Ast], the loader's
-   reading) — and the target's declaration says which member it names. The
-   rule crosses the two, and a name that is an attribute AND a characteristic
-   of the subject type decides nothing, so it is refused before either kind
-   is read into it. *)
+(* WF-022 (IR-SPEC ch. 3.1). A rule version declares its core kind explicitly
+   (`attribute`, `characteristic`, `initialisation`), and the target's
+   declaration says which member it names. The rule crosses the two, checks
+   that `presentation` stands only on `attribute` versions (shared with every
+   executor at load via [rule_presentation_refusal]), and refuses a target
+   name that is both an attribute and a characteristic of the subject type. *)
+let rule_presentation_refusal_sentence kind =
+  "presentation on a '" ^ kind ^ "' rule version: a presentation tag stands only on an 'attribute' rule version"
+
+let rule_presentation_refusal (r : resolved_rule) : (string * string) option =
+  match (r.rr_kind, r.rr_presentation) with
+  | ((Rule_characteristic | Rule_initialisation) as k), Some _ ->
+      let kind = Spelling.encode Spelling.rule_kind k in
+      Some (r.rr_pointer ^ "/presentation", rule_presentation_refusal_sentence kind)
+  | _ -> None
+
 let wf022 ctx =
   List.concat_map
     (fun (r : resolved_rule) ->
       let at = r.rr_pointer in
+      let pres =
+        match (r.rr_kind, r.rr_presentation) with
+        | ((Rule_characteristic | Rule_initialisation) as k), Some _ ->
+            let kind = Spelling.encode Spelling.rule_kind k in
+            [ v ~params:[("kind", kind)] "WF-022.presentation-not-attribute" (at ^ "/presentation")
+                (rule_presentation_refusal_sentence kind) ]
+        | _ -> []
+      in
+      pres
+      @
       match written_reference r.objective with
       | Some (Attribute_reference { attribute_ref = Some a; object_type = Some otn; _ }) -> (
           match object_type ctx otn with
           | None -> [ v ~params:[("objectType", otn)] "WF-022.undeclared-object-type" (at ^ "/target") ("target object type '" ^ otn ^ "' is not declared") ]
           | Some ot -> (
-              let computes = r.rr_presentation <> Some Characteristic_attribution in
               match (has_attr ot a, has_characteristic ot a) with
               | true, true ->
                   [ v ~params:[("member", a); ("objectType", otn)] "WF-022.target-both-kinds" (at ^ "/target")
                       ("target '" ^ a ^ "' names both an attribute and a characteristic of '" ^ otn
-                     ^ "': which member a rule writes decides its kind, and this name decides \
-                        nothing") ]
-              | false, true when computes ->
-                  [ v ~params:[("member", a); ("objectType", otn)] "WF-022.writing-target-characteristic" (at ^ "/target")
-                      ("a version with a presentation or with initialisation true writes an \
-                        attribute, so its target MUST name one, and '" ^ a
+                     ^ "': a rule target MUST resolve unambiguously to one member") ]
+              | false, true when r.rr_kind <> Rule_characteristic ->
+                  let kind = Spelling.encode Spelling.rule_kind r.rr_kind in
+                  [ v ~params:[("member", a); ("objectType", otn); ("kind", kind)] "WF-022.writing-target-characteristic" (at ^ "/target")
+                      ("a rule version of kind '" ^ kind ^ "' writes an attribute, so its target MUST name one, and '" ^ a
                      ^ "' is a characteristic of '" ^ otn ^ "'") ]
               | false, true -> (
                   (* characteristic target: value must be the constant true *)
@@ -2311,10 +2327,9 @@ let wf022 ctx =
                   | _ ->
                       [ v "WF-022.value-not-true" (at ^ "/value")
                           "characteristic target's value must be the boolean constant true" ])
-              | true, false when not computes ->
+              | true, false when r.rr_kind = Rule_characteristic ->
                   [ v ~params:[("member", a); ("objectType", otn)] "WF-022.characteristic-target-attribute" (at ^ "/target")
-                      ("a version without a presentation and without initialisation attributes a \
-                        characteristic, so its target MUST name one, and '" ^ a
+                      ("a rule version of kind 'characteristic' attributes a characteristic, so its target MUST name one, and '" ^ a
                      ^ "' is an attribute of '" ^ otn ^ "'") ]
               | true, false -> []
               | false, false ->
@@ -8757,7 +8772,7 @@ let dep_forms ctx : dep_form list =
         | Some (Attribute_reference { attribute_ref = Some a; object_type = Some ot; _ }) ->
             let writes =
               member_writes ?labels:(written_labels r.objective) ctx ~over:`Extension
-                ~kind:(if r.rr_presentation = Some Characteristic_attribution then `Characteristic else `Attribute)
+                ~kind:(if r.rr_kind = Rule_characteristic then `Characteristic else `Attribute)
                 ot a
             in
             let subject = Some ot in
@@ -8766,7 +8781,7 @@ let dep_forms ctx : dep_form list =
                 (cond_at ~subject r.rr_condition) r.value_node
             in
             let reads =
-              if r.rr_presentation = Some Characteristic_attribution then strict_unless_char_at reads
+              if r.rr_kind = Rule_characteristic then strict_unless_char_at reads
               else if absorbing_types ctx.doc ~otype:ot ~attr:a <> [] then
                 (* a rule the ch. 7.10 fold takes into a stack reads there as
                    the default it becomes: its condition and value reads are
@@ -9791,8 +9806,8 @@ let wf050 ctx =
                           norm ot = norm l.pd_subject
                           && norm a = norm tn
                           &&
-                          (match (l.pd_characteristic, r.rr_presentation) with
-                          | Some _, Some Characteristic_attribution -> true
+                          (match (l.pd_characteristic, r.rr_kind) with
+                          | Some _, Rule_characteristic -> true
                           | Some _, _ -> false
                           | None, _ -> true)
                       | _ -> false)
@@ -10029,8 +10044,8 @@ let wf079 ctx =
   let computing =
     List.filter_map
       (fun (r : resolved_rule) ->
-        match (r.rr_presentation, written_reference r.objective, r.rr_condition) with
-        | ( Some (Equation | Calculation),
+        match (r.rr_kind, written_reference r.objective, r.rr_condition) with
+        | ( Rule_attribute,
             Some (Attribute_reference { attribute_ref = Some a; object_type = Some otn; _ }),
             None ) ->
             Some
@@ -10045,8 +10060,8 @@ let wf079 ctx =
   let initialisations =
     List.filter_map
       (fun (r : resolved_rule) ->
-        match (r.rr_presentation, written_reference r.objective) with
-        | Some Initialisation, Some (Attribute_reference { attribute_ref = Some a; object_type = Some otn; _ })
+        match (r.rr_kind, written_reference r.objective) with
+        | Rule_initialisation, Some (Attribute_reference { attribute_ref = Some a; object_type = Some otn; _ })
           ->
             Some
               ( Option.map strip_version r.rr_name,
@@ -10675,8 +10690,8 @@ let wf023_precision ctx =
   in
   List.concat_map
     (fun (r : resolved_rule) ->
-      match (r.rr_presentation, r.objective, r.value_node) with
-      | Some (Equation | Calculation | Initialisation), Some objective, Some w -> (
+      match (r.rr_kind, r.objective, r.value_node) with
+      | (Rule_attribute | Rule_initialisation), Some objective, Some w -> (
           let read =
             match objective with Dimension_cell_read { attribute_ref = Some inner; _ } -> inner | o -> o
           in
@@ -10755,8 +10770,8 @@ let wf023 ctx =
   List.concat_map
     (fun (r : resolved_rule) ->
       let at = r.rr_pointer in
-      match (r.rr_presentation, r.objective, r.value_node) with
-      | Some (Equation | Calculation | Initialisation), Some objective, Some w -> (
+      match (r.rr_kind, r.objective, r.value_node) with
+      | (Rule_attribute | Rule_initialisation), Some objective, Some w -> (
           match (resolved_attr_datatype ctx objective, expr_type ctx ~binders:[] w) with
           | Some dt, Some wt ->
               (* a day count writes days per unit of its bucket where its target
@@ -12860,10 +12875,10 @@ let wf126 ctx =
   in
   List.concat_map
     (fun (r : resolved_rule) ->
-      match (r.rr_presentation, r.objective) with
+      match (r.rr_kind, r.objective) with
       (* an initialisation on a timeline target is read per day as a computing
          version is (RUNTIME-SEMANTICS ch. 3.11, 7.8) *)
-      | ( Some (Equation | Calculation | Initialisation),
+      | ( (Rule_attribute | Rule_initialisation),
           Some (Attribute_reference { attribute_ref = Some a; object_type = Some otn; _ }) ) -> (
           match object_type ctx otn with
           | None -> []

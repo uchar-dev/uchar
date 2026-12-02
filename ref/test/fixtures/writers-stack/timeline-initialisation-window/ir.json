@@ -111,7 +111,7 @@
                 "snippet": "van dd. 01-03-2025 tot dd. 01-06-2025"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -180,7 +180,7 @@
                 "snippet": "van dd. 01-01-2025 tot dd. 01-01-2026"
               }
             },
-            "initialisation": true
+            "kind": "initialisation"
           }
         ]
       },
@@ -224,7 +224,7 @@
                 "snippet": "het totaal van zijn strandloon"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

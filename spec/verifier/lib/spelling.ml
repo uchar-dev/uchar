@@ -72,8 +72,18 @@ let granularity : grain family =
     refused = [];
   }
 
-(* The presentation tag of a computing rule version (IR-SPEC ch. 3.1). The
-   other two in-memory kinds are no tag, and [encode] refuses them. *)
+(* The core kind of a rule version (IR-SPEC ch. 3.1). *)
+let rule_kind : rule_kind family =
+  {
+    field = "kind";
+    values =
+      [ ("attribute", Rule_attribute); ("characteristic", Rule_characteristic);
+        ("initialisation", Rule_initialisation) ];
+    refused = [];
+  }
+
+(* The optional presentation tag of an `attribute` rule version (IR-SPEC
+   ch. 3.1, ch. 10). *)
 let presentation : rule_presentation family =
   {
     field = "presentation";
@@ -270,6 +280,7 @@ let () =
   bijective sign;
   bijective characteristic_kind;
   bijective granularity;
+  bijective rule_kind;
   bijective presentation;
   bijective method_;
   bijective comparison_op;

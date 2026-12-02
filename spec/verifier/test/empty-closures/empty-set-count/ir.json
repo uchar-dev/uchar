@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Keurploeg",
-        "animate": false,
         "plural": "Keurploegen",
         "attributes": [
           {
@@ -117,7 +116,7 @@
                 "snippet": "het aantal keurmeesters van de Keurploeg"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

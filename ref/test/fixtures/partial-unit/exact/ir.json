@@ -131,7 +131,7 @@
                 "snippet": "het totaal van zijn wachtvergoeding gedurende de tijd dat hij wachtplichtig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -175,7 +175,7 @@
                 "snippet": "hij wachtplichtig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -220,7 +220,7 @@
                 "snippet": "het totaal van zijn wachtpremie"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

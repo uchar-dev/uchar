@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -513,7 +512,7 @@
                 "snippet": "zijn a plus zijn b"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -589,7 +588,7 @@
                 "snippet": "zijn a min zijn b"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -665,7 +664,7 @@
                 "snippet": "zijn a verminderd met zijn b"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -741,7 +740,7 @@
                 "snippet": "zijn a maal zijn b"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -845,7 +844,7 @@
                 "snippet": "zijn a verminderd met 2 maal zijn b"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -917,7 +916,7 @@
                 "snippet": "zijn vinddag plus zijn duur"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -989,7 +988,7 @@
                 "snippet": "zijn vinddag min zijn duur"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1060,7 +1059,7 @@
                 "snippet": "zijn vinddag plus de wachttijd"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

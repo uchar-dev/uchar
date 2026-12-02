@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -128,7 +127,7 @@
                 "snippet": "zijn taxatie groter is dan 1000,00"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -164,7 +163,7 @@
                 "snippet": "hij kostbaar is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -294,7 +293,7 @@
                 "snippet": "zijn keurdag plus 30 dagen later is dan zijn vinddag plus 10 dagen"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -337,7 +336,7 @@
                 "snippet": "hij niet laat gekeurd is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

@@ -51,7 +51,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -213,7 +212,7 @@
                 "snippet": "zijn ervaring groter is dan 5"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -269,7 +268,7 @@
                 "snippet": "zijn waarde plus de bonus van de vinder van de Vondst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -339,7 +338,7 @@
                 "snippet": "het gewicht van de vinder van de Vondst ongelijk is aan 80,00"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -382,7 +381,7 @@
                 "snippet": "hij niet afwijkend gemeld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -428,7 +427,7 @@
                 "role": "vinder"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -471,7 +470,7 @@
                 "snippet": "hij niet deskundig gevonden is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -517,7 +516,7 @@
                 "role": "vinder"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -560,7 +559,7 @@
                 "snippet": "hij niet ongeschoold gevonden is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

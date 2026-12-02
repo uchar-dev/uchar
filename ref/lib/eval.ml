@@ -325,8 +325,8 @@ let refuse_sum_type_forms (doc : document) =
      (ch. 7.7) *)
   List.iter
     (fun (r : resolved_rule) ->
-      match (r.rr_presentation, Ir_v0.Checks.written_reference r.objective) with
-      | Some Initialisation, Some (Attribute_reference { attribute_ref = Some a; object_type = Some otn; _ })
+      match (r.rr_kind, Ir_v0.Checks.written_reference r.objective) with
+      | Rule_initialisation, Some (Attribute_reference { attribute_ref = Some a; object_type = Some otn; _ })
         when sum_attribute otn a ->
           refuse "defaults-group"
       | _ -> ())
@@ -1326,7 +1326,7 @@ let target_member env (target : expr option) =
 
 (* the member [name] a rule writes, as its open state names it (ch. 1.5) *)
 let written_member (r : resolved_rule) name =
-  if r.rr_presentation = Some Characteristic_attribution then World.characteristic name else World.attribute name
+  if r.rr_kind = Rule_characteristic then World.characteristic name else World.attribute name
 
 (* The value shapes of a rule on a temporal attribute target that ch. 3.4 and
    ch. 3.5 produce over all time: an operator of ch. 1.2 read per day (plus,
@@ -1350,7 +1350,7 @@ let rec is_period_arithmetic (e : expr) =
 let period_arithmetic_target (doc : document) ~otype ~attr =
   List.exists
     (fun (r : resolved_rule) ->
-      r.rr_presentation <> Some Characteristic_attribution
+      r.rr_kind <> Rule_characteristic
       && (match r.objective with
          | Some (Attribute_reference { attribute_ref = Some a; object_type = Some ot; _ }) ->
              norm a = norm attr && Ir_v0.Checks.populations_overlap doc ot otype
@@ -4208,7 +4208,7 @@ let clip_periods periods result = match periods with None -> result | Some ps ->
 let timeline_writers env ~ot ~attr =
   List.filter
     (fun (r : resolved_rule) ->
-      (match r.rr_presentation with Some (Equation | Calculation) -> true | _ -> false)
+      r.rr_kind = Rule_attribute
       &&
       match r.objective with
       | Some (Attribute_reference { attribute_ref = Some a; object_type = Some o; _ }) ->
@@ -4744,7 +4744,7 @@ let characteristic_window_refusals env (r : resolved_rule) ~ot ~attr =
          without one it is not executed (no corpus case)"
         attr ot);
   let writes (r' : resolved_rule) =
-    r'.rr_presentation = Some Characteristic_attribution
+    r'.rr_kind = Rule_characteristic
     && match target_member env r'.objective with
        | Some (ot', a, _) -> norm a = norm attr && Ir_v0.Checks.populations_overlap env.doc ot ot'
        | None -> false
@@ -4760,15 +4760,15 @@ let run_rule ?only env world (r : resolved_rule) =
         let env = { env with subj = Some ot } in
         (* [attr] is the declaration, [member] what the fact base holds: the
            attribute, or the cell the target names (ch. 5.8c, 2) *)
-        if member <> attr && r.rr_presentation = Some Characteristic_attribution then
+        if member <> attr && r.rr_kind = Rule_characteristic then
           Value.fault
             "rule %S attributes a characteristic to the cell %S: a cell is a cell of an attribute, written by a \
              computation or an initialisation (WF-022)"
             (rule_name r) member;
         let temporal_target =
-          match r.rr_presentation with
-          | Some Characteristic_attribution -> false
-          | _ -> Ir_v0.Checks.attr_temporal (object_type env ot) attr
+          match r.rr_kind with
+          | Rule_characteristic -> false
+          | Rule_attribute | Rule_initialisation -> Ir_v0.Checks.attr_temporal (object_type env ot) attr
         in
         (* ch. 3.10's case distinction asks whether the TARGET carries a
            timeline, and a CHARACTERISTIC target carries one through
@@ -4782,23 +4782,23 @@ let run_rule ?only env world (r : resolved_rule) =
            inside the window, absent outside it) while both Drools branches
            named it the §8.4.3 clip. So the two tables are asked apart. *)
         let target_timeline =
-          match r.rr_presentation with
-          | Some Characteristic_attribution -> characteristic_temporal (object_type env ot) attr
-          | _ -> temporal_target
+          match r.rr_kind with
+          | Rule_characteristic -> characteristic_temporal (object_type env ot) attr
+          | Rule_attribute | Rule_initialisation -> temporal_target
         in
         (* ch. 3.11: the implemented temporal writes are the ch. 3.7 pro-rata
            and ch. 3.8 day-count targets and the period arithmetic of ch. 3.4
            and 3.5; every other temporal target refuses — never silently coerce
            a scalar into a timeline *)
-        let temporal_characteristic = r.rr_presentation = Some Characteristic_attribution && target_timeline in
-        (match r.rr_presentation with
-        | Some Characteristic_attribution ->
+        let temporal_characteristic = r.rr_kind = Rule_characteristic && target_timeline in
+        (match r.rr_kind with
+        | Rule_characteristic ->
             characteristic_value_constant_true r ~ot ~attr;
             if temporal_characteristic then characteristic_window_refusals env r ~ot ~attr
         (* the lowest of the stack of its target, on a timeline target per day
            ([run_timeline_initialisation]) *)
-        | Some Initialisation -> ()
-        | _ ->
+        | Rule_initialisation -> ()
+        | Rule_attribute ->
             if temporal_target then
               match Option.map Ir_v0.Checks.let_bound_value r.value_node with
               | Some (Function_call { kind = Time_proportional_part | Day_count; _ }) -> ()
@@ -4823,23 +4823,23 @@ let run_rule ?only env world (r : resolved_rule) =
            type and empty on every target whose chain declares no group —
            which is every ordinary rule in a flat model. *)
         let except =
-          match r.rr_presentation with
-          | Some Characteristic_attribution -> []
-          | _ -> Ir_v0.Desugar.absorbed_on env.doc ~otype:ot ~attr
+          match r.rr_kind with
+          | Rule_characteristic -> []
+          | Rule_attribute | Rule_initialisation -> Ir_v0.Desugar.absorbed_on env.doc ~otype:ot ~attr
         in
         let form = r.rr_pointer in
         over_subjects ~except ?only env world ~form ~otype:ot ~rule:(rule_name r) (fun w self err ->
             (* where the rule does not decide, what it wrote on an earlier
                state is given back (ch. 5.2, 6.1) *)
             let release () =
-              match r.rr_presentation with
-              | Some Characteristic_attribution when temporal_characteristic ->
+              match r.rr_kind with
+              | Rule_characteristic when temporal_characteristic ->
                   World.release_char_timeline w ~form ~label:self.label ~char:attr
-              | Some Characteristic_attribution -> World.release_char w ~form ~label:self.label ~char:attr
-              | Some (Equation | Calculation) when temporal_target ->
+              | Rule_characteristic -> World.release_char w ~form ~label:self.label ~char:attr
+              | Rule_attribute when temporal_target ->
                   World.release_timeline_part w ~form ~label:self.label ~attr
-              | Some Initialisation when temporal_target -> World.release_timeline_init w ~form ~label:self.label ~attr
-              | _ -> World.release w ~form ~label:self.label ~attr:member
+              | Rule_initialisation when temporal_target -> World.release_timeline_init w ~form ~label:self.label ~attr
+              | Rule_attribute | Rule_initialisation -> World.release w ~form ~label:self.label ~attr:member
             in
             (* an initialisation is the lowest writer of its target: it is at its
                turn where its target holds no value but its own and it stands of
@@ -4848,7 +4848,7 @@ let run_rule ?only env world (r : resolved_rule) =
                decide, so neither its condition nor its value is evaluated (ch.
                5.4, 7.1, 7.3); on a timeline target the guard is read per day *)
             let blocked =
-              r.rr_presentation = Some Initialisation
+              r.rr_kind = Rule_initialisation
               && (not temporal_target)
               && ((not (World.init_may_write w ~label:self.label ~attr:member))
                  || World.open_beside_initialisation w ~form ~label:self.label ~attr:member)
@@ -4873,10 +4873,10 @@ let run_rule ?only env world (r : resolved_rule) =
             let value () = value_outcome ~err (fun err -> eval_expr env w self ~err (req "RuleVersion.value" r.value_node)) in
             match
               outcome_of judged (fun () ->
-              match r.rr_presentation with
+              match r.rr_kind with
               (* a time-dependent characteristic holds in the periods of its
                  condition, the window among them (ch. 3.11) *)
-              | Some Characteristic_attribution when temporal_characteristic ->
+              | Rule_characteristic when temporal_characteristic ->
                   let c = req "RuleVersion.condition" r.rr_condition in
                   let grid =
                     match Ir_v0.Checks.find_ci (object_type env ot).characteristic_granularity attr with
@@ -4892,8 +4892,8 @@ let run_rule ?only env world (r : resolved_rule) =
                   Decides (World.write_char_timeline_by w ~form ~label:self.label ~char:attr periods)
               (* the value is the constant waar, checked before any subject
                  was taken ([characteristic_value_constant_true]) *)
-              | Some Characteristic_attribution -> Decides (World.set_char_by w ~form ~label:self.label ~char:attr)
-              | Some (Equation | Calculation) when temporal_target ->
+              | Rule_characteristic -> Decides (World.set_char_by w ~form ~label:self.label ~char:attr)
+              | Rule_attribute when temporal_target ->
                   let periods =
                     match r.rr_condition with
                     | Some c when per_period ->
@@ -4905,7 +4905,7 @@ let run_rule ?only env world (r : resolved_rule) =
                   Decides
                     (if is_period_arithmetic value then run_period_arithmetic ?periods env w self ~err ~form ~ot ~attr value
                      else run_pro_rata ?periods env w self ~err ~form ~ot ~attr value)
-              | Some Initialisation when temporal_target ->
+              | Rule_initialisation when temporal_target ->
                   let periods =
                     match r.rr_condition with
                     | Some c when per_period ->
@@ -4921,7 +4921,7 @@ let run_rule ?only env world (r : resolved_rule) =
                  another writer, an initialisation or the input put there, or
                  stays leeg; channel deposits of the evaluation persist as in any
                  evaluation *)
-              | Some (Equation | Calculation) ->
+              | Rule_attribute ->
                   map_outcome
                     (World.write_attr_by w ~form ~label:self.label ~attr:member ~decl:(attr_decl env ~otype:ot ~attr))
                     (value ())
@@ -4934,11 +4934,10 @@ let run_rule ?only env world (r : resolved_rule) =
                  alone, the guard kept the value the initialisation computed
                  against a read that another rule had not yet written: the
                  document order decided *)
-              | Some Initialisation ->
+              | Rule_initialisation ->
                   map_outcome
                     (World.write_attr_init w ~form ~label:self.label ~attr:member ~decl:(attr_decl env ~otype:ot ~attr))
-                    (value ())
-              | None -> Value.fault "rule %S has no kind" (rule_name r))
+                    (value ()))
             with
             | Decides written -> written
             (* established false, or a settled leeg value *)
@@ -6443,7 +6442,7 @@ let open_inputs env ~closed_inputs (world : World.t) =
     let written ~otype (m : World.member) =
       List.exists
         (fun (r : resolved_rule) ->
-          r.rr_presentation <> Some Initialisation
+          r.rr_kind <> Rule_initialisation
           &&
           match target_member env r.objective with
           | Some (ot, a, _) -> written_member r a = m && isa env otype ot

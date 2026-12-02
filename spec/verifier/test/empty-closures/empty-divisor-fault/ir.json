@@ -97,7 +97,7 @@
                 "snippet": "zijn grondslag gedeeld door zijn ploegomvang"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

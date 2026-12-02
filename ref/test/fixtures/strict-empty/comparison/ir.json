@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -221,7 +220,7 @@
                 "snippet": "zijn gewicht groter is dan 100,00"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -264,7 +263,7 @@
                 "snippet": "hij niet zwaar is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -323,7 +322,7 @@
                 "snippet": "zijn gewicht ongelijk is aan zijn schatting"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -382,7 +381,7 @@
                 "snippet": "zijn gewicht gelijk is aan zijn schatting"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -447,7 +446,7 @@
                 "snippet": "zijn soort gelijk is aan 'wrakhout'"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -490,7 +489,7 @@
                 "snippet": "hij niet houtachtig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -551,7 +550,7 @@
                 "snippet": "zijn vinddatum eerder is dan 01-03-2026"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -594,7 +593,7 @@
                 "snippet": "hij niet vroeg is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -654,7 +653,7 @@
                 "snippet": "zijn merkteken gelijk is aan \"JW\""
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -697,7 +696,7 @@
                 "snippet": "hij niet gemerkt is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

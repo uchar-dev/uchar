@@ -283,8 +283,8 @@ let rec norm_expr ~tu ~to_finest (e : expr) : expr =
    conversion table. The LITERALS it restates are not held to the target's
    system — the table spans the declared systems by canonical name. *)
 let normalise_rule (doc : document) (r : resolved_rule) : resolved_rule =
-  match (r.rr_presentation, r.objective, r.value_node) with
-  | ( Some (Calculation | Equation),
+  match (r.rr_kind, r.objective, r.value_node) with
+  | ( Rule_attribute,
       Some (Attribute_reference { attribute_ref = Some a; object_type = Some ot; _ }),
       Some value_node ) -> (
       match target_unit doc ~ot ~attr:a with

@@ -460,7 +460,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -629,7 +628,7 @@
                 "snippet": "zijn heffingstarief maal zijn loonsom"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -735,7 +734,7 @@
                 "snippet": "(zijn loonsom verminderd met zijn korting) maal zijn heffingstarief"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -841,7 +840,7 @@
                 "snippet": "(zijn loonsom gedeeld door zijn werkduur) maal zijn werkduur"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -954,7 +953,7 @@
                 "snippet": "(10% van zijn loonsom) maal zijn heffingstarief"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1053,7 +1052,7 @@
                 "snippet": "(zijn loonsom rekenkundig afgerond op 0 decimalen) maal zijn heffingstarief"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1177,7 +1176,7 @@
                 "snippet": "(zijn loonsom, met een minimum van 0 \u20ac) maal zijn heffingstarief"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1277,7 +1276,7 @@
                 "snippet": "(de absolute waarde van (zijn loonsom)) maal zijn heffingstarief"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1383,7 +1382,7 @@
                 "snippet": "(de som van de waarde van alle vondsten van de Jutter) maal zijn heffingstarief"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1484,7 +1483,7 @@
                 "snippet": "(het totaal van zijn dagbedrag) maal zijn heffingstarief"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1590,7 +1589,7 @@
                 "snippet": "(de minimale waarde van de waarde van alle vondsten van de Jutter) maal zijn heffingstarief"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

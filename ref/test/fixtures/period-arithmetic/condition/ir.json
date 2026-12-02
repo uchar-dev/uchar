@@ -144,7 +144,7 @@
                 "snippet": "zijn leeftijd groter is dan 18"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

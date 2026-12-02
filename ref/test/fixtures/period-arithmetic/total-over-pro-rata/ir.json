@@ -136,7 +136,7 @@
                 "snippet": "het tijdsevenredig deel per maand van zijn jaartarief gedurende de tijd dat hij wachtplichtig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -193,7 +193,7 @@
                 "snippet": "zijn maanddeel plus 0"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -252,7 +252,7 @@
                 "snippet": "(het totaal van zijn maandloon) rekenkundig afgerond op 2 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

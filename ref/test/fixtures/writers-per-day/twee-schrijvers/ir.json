@@ -101,7 +101,7 @@
                 "snippet": "van dd. 01-03-2025 tot dd. 01-06-2025"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -170,7 +170,7 @@
                 "snippet": "van dd. 01-09-2025 tot dd. 01-11-2025"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

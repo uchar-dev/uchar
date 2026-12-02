@@ -90,7 +90,7 @@
                 "snippet": "zijn naam"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

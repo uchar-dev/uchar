@@ -97,7 +97,7 @@
                 "snippet": "hij aangesteld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -156,7 +156,7 @@
                 "snippet": "(het totaal van zijn aanstellingspremie) rekenkundig afgerond op 0 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

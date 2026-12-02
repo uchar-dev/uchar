@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -34,7 +33,6 @@
             "datatype": {
               "node": "Number",
               "whole": true,
-              "decimals": 0,
               "decimals": 2,
               "sign": "unspecified"
             }
@@ -238,7 +236,7 @@
                 "snippet": "de waardering van de Vondst maal de factor van de Vondst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -306,7 +304,7 @@
                 "snippet": "20% van de opbrengst van de Vondst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -370,7 +368,7 @@
                 "snippet": "(de opbrengst van de Vondst gedeeld door het aandeel van de Vondst) rekenkundig afgerond op 0 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -434,7 +432,7 @@
                 "snippet": "de opbrengst van de Vondst gedeeld door de weging van de Vondst naar beneden afgerond op 0 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -528,7 +526,7 @@
                 "snippet": "de waardering van de Vondst is groter of gelijk aan 100"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -592,7 +590,7 @@
                 "snippet": "(de koopsom van de Vondst gedeeld door de partijen van de Vondst) rekenkundig afgerond op 2 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -656,7 +654,7 @@
                 "snippet": "(de spanwijdte van de Vondst maal de rek van de Vondst) rekenkundig afgerond op 1 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -97,7 +97,7 @@
                 "snippet": "zijn grondslag verminderd met zijn korting"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

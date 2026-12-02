@@ -103,7 +103,7 @@
                 "snippet": "hij vindgerechtigd is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -147,7 +147,7 @@
                 "snippet": "hij niet vindgerechtigd is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

@@ -156,7 +156,7 @@
                 "snippet": "de vangst is zijn gewicht plus zijn schade"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -225,7 +225,7 @@
                 "snippet": "de vangst is het drempelgewicht van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -31,7 +31,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -48,7 +47,6 @@
       {
         "node": "ObjectType",
         "name": "Klacht",
-        "animate": false,
         "plural": "Klachten",
         "attributes": [
           {
@@ -199,7 +197,7 @@
                 "snippet": "de eerste van (de eerste van de vinddag van alle vondsten van de Jutter) en (de eerste van de klachtdag van alle klachten van de Jutter)"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -287,7 +285,7 @@
                 "snippet": "de laatste van (de laatste van de vinddag van alle vondsten van de Jutter) en (de laatste van de klachtdag van alle klachten van de Jutter)"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

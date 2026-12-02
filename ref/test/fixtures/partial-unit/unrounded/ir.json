@@ -106,7 +106,7 @@
                 "snippet": "het totaal van zijn jaarvergoeding gedurende de tijd dat hij wachtplichtig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

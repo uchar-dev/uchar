@@ -445,14 +445,14 @@ let rules json env ~world =
       match (r.objective, Eval.target_member env r.objective) with
       | ( Some (Attribute_reference { attribute_ref = Some _; object_type = Some _; _ } | Dimension_cell_read _),
           Some (ot, attr, member) )
-        when r.rr_condition <> None || r.rr_presentation <> Some Characteristic_attribution ->
+        when r.rr_condition <> None || r.rr_kind <> Rule_characteristic ->
           let condition = r.rr_condition in
           let form = r.rr_pointer in
           let env = { env with Eval.subj = Some ot } in
           let computes, except =
-            match r.rr_presentation with
-            | Some Characteristic_attribution -> (false, [])
-            | _ -> (true, Ir_v0.Desugar.absorbed_on env.doc ~otype:ot ~attr)
+            match r.rr_kind with
+            | Rule_characteristic -> (false, [])
+            | Rule_attribute | Rule_initialisation -> (true, Ir_v0.Desugar.absorbed_on env.doc ~otype:ot ~attr)
           in
           let value = if computes then r.value_node else None in
           let numbered =
@@ -469,7 +469,7 @@ let rules json env ~world =
           let temporal_characteristic =
             (not computes) && Eval.characteristic_temporal (Eval.object_type env ot) attr
           in
-          let initialisation = r.rr_presentation = Some Initialisation in
+          let initialisation = r.rr_kind = Rule_initialisation in
           in_window env r.rr_validity ~form (of_type env world ~except ot) (fun self ->
               (* an initialisation is not at its turn where its target holds a
                  value of the input or of another writer, or where a writer

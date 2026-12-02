@@ -55,7 +55,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -81,7 +80,6 @@
         "node": "ObjectType",
         "name": "Wrakvondst",
         "supertype": "Vondst",
-        "animate": false,
         "plural": "Wrakvondsten",
         "attributes": [
           {
@@ -153,7 +151,7 @@
                 "snippet": "zijn toeslag leeg is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -202,7 +200,7 @@
                 "snippet": "zijn grondslag gevuld is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -251,7 +249,7 @@
                 "snippet": "zijn grondslag plus zijn toeslag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -301,7 +299,7 @@
                 "snippet": "zijn gewicht leeg is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -357,7 +355,7 @@
                 "snippet": "zijn gewicht plus 5"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

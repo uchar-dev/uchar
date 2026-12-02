@@ -41,7 +41,6 @@
       {
         "node": "ObjectType",
         "name": "Kamer",
-        "animate": false,
         "plural": "Kamers",
         "attributes": [
           {
@@ -210,7 +209,7 @@
                 "snippet": "de Kamer is groot"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -247,7 +246,7 @@
                 "snippet": "de Kamer is niet groot"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -283,7 +282,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

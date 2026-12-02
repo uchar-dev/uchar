@@ -97,7 +97,7 @@
                 "snippet": "zijn grondslag plus zijn toeslag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

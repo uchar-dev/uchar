@@ -113,7 +113,7 @@
                 "snippet": "zijn wachtloon gedurende het gehele jaar groter is dan 5"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

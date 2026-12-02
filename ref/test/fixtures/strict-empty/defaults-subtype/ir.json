@@ -42,7 +42,6 @@
         "node": "ObjectType",
         "name": "Strandjutter",
         "supertype": "Jutter",
-        "animate": false,
         "plural": "Strandjutters",
         "attributes": [
           {
@@ -362,7 +361,7 @@
           }
         ],
         "source": {
-          "snippet": "eigen uitzonderingen van Strandjutter; de basis 'meldloon' is geërfd van Jutter"
+          "snippet": "eigen uitzonderingen van Strandjutter; de basis 'meldloon' is ge\u00ebrfd van Jutter"
         },
         "validity": {
           "node": "Validity"

@@ -108,7 +108,7 @@
                 "snippet": "zijn toeslag leeg is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -157,7 +157,7 @@
                 "snippet": "zijn grondslag gevuld is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -232,7 +232,7 @@
                 "snippet": "er aan alle volgende voorwaarden wordt voldaan: - hij is niet onvolledig - hij is aangegeven"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -290,7 +290,7 @@
                 "snippet": "hij is onvolledig"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

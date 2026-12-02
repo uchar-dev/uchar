@@ -99,7 +99,7 @@
                 "snippet": "zijn telling ongelijk is aan zijn opgave"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

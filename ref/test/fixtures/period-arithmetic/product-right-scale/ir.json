@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Afdracht",
-        "animate": false,
         "plural": "Afdrachten",
         "attributes": [
           {
@@ -281,7 +280,7 @@
                 "snippet": "zijn afdrachtbedrag maal de verzuimrentevoet"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -372,7 +371,7 @@
                 "snippet": "(het totaal van zijn dagrente gedurende de tijd dat hij rentedragend is) rekenkundig afgerond op 2 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

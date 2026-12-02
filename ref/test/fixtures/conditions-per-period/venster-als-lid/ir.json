@@ -148,7 +148,7 @@
                 "snippet": "er aan alle volgende voorwaarden wordt voldaan: - hij is aangesteld - het is de periode van dd. 01-03-2024 tot dd. 01-07-2024"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -20,7 +20,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -177,7 +176,7 @@
                 "snippet": "zijn gewicht gedeeld door zijn aantal getuigen ongelijk is aan zijn schatting"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -261,7 +260,7 @@
                 "snippet": "(zijn schatting plus zijn gewicht gedeeld door zijn aantal getuigen) naar beneden afgerond op 2 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -345,7 +344,7 @@
                 "snippet": "de minimale waarde van het gewicht van alle vondsten van de Jutter ongelijk is aan 5,00"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

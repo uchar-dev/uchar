@@ -221,7 +221,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -446,7 +445,7 @@
                 "snippet": "(10% van zijn loonsom) maal zijn heffingstarief"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -570,7 +569,7 @@
                 "snippet": "(de som van de waarde van alle vondsten van de Jutter) maal 2"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -738,7 +737,7 @@
                 "snippet": "((de som van de waarde van alle vondsten van de Jutter) verminderd met zijn vondstkorting) maal 2"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

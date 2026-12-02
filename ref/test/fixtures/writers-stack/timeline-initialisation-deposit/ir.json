@@ -139,7 +139,7 @@
                 "snippet": "(100 gedeeld door zijn deler) naar beneden afgerond op 0 decimalen"
               }
             },
-            "initialisation": true
+            "kind": "initialisation"
           }
         ]
       },
@@ -217,7 +217,7 @@
                 "snippet": "hij actief is"
               }
             },
-            "initialisation": true
+            "kind": "initialisation"
           }
         ]
       }

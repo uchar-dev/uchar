@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -170,7 +169,7 @@
                 "snippet": "hij aan geen van de volgende voorwaarden voldoet: - zijn gewicht is groter dan 100,00 - zijn schatting is groter dan 1000,00"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -273,7 +272,7 @@
                 "snippet": "hij aan geen van de volgende voorwaarden voldoet: - zijn gewicht is groter dan 100,00 - zijn schatting is groter dan 1000,00"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -316,7 +315,7 @@
                 "snippet": "hij niet gewoon is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

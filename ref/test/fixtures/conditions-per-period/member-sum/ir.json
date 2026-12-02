@@ -68,7 +68,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -140,7 +139,7 @@
               "num": 1,
               "den": 1
             },
-            "symbol": "€",
+            "symbol": "\u20ac",
             "spellings": [
               "euro",
               "euros"
@@ -195,7 +194,7 @@
                 ]
               },
               "source": {
-                "snippet": "5 €"
+                "snippet": "5 \u20ac"
               }
             },
             "condition": {
@@ -266,14 +265,14 @@
                   ]
                 },
                 "source": {
-                  "snippet": "100 €"
+                  "snippet": "100 \u20ac"
                 }
               },
               "source": {
-                "snippet": "de som van de opbrengst van alle vondsten van de Jutter groter is dan 100 €"
+                "snippet": "de som van de opbrengst van alle vondsten van de Jutter groter is dan 100 \u20ac"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

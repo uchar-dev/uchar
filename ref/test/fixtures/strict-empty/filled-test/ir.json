@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -156,10 +155,10 @@
                 }
               ],
               "source": {
-                "snippet": "hij aan ten minste één van de volgende voorwaarden voldoet: - zijn gewicht is leeg - zijn gewicht is kleiner dan 10,00"
+                "snippet": "hij aan ten minste \u00e9\u00e9n van de volgende voorwaarden voldoet: - zijn gewicht is leeg - zijn gewicht is kleiner dan 10,00"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -202,7 +201,7 @@
                 "snippet": "hij niet vrijgesteld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -265,7 +264,7 @@
                 "snippet": "zijn gewicht kleiner is dan 10,00"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -308,7 +307,7 @@
                 "snippet": "hij niet licht is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -361,7 +360,7 @@
                 "snippet": "zijn gewicht gevuld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

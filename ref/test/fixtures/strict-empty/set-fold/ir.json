@@ -101,7 +101,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -222,7 +221,7 @@
                 "snippet": "zijn gewicht groter is dan 10,00"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -271,7 +270,7 @@
                 "snippet": "de som van het gewicht van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -344,7 +343,7 @@
                 "snippet": "de som van het gewicht van alle vondsten van de Jutter die zwaar zijn of 0 als die er niet zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -394,7 +393,7 @@
                 "snippet": "de minimale waarde van het gewicht van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -452,7 +451,7 @@
                 "snippet": "de maximale waarde van het gewicht van alle vondsten van de Jutter die zwaar zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -500,7 +499,7 @@
                 "snippet": "de eerste van de vinddag van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -548,7 +547,7 @@
                 "snippet": "de laatste van de vinddag van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -598,7 +597,7 @@
                 "snippet": "het aantal vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -656,7 +655,7 @@
                 "snippet": "het aantal vondsten van de Jutter die zwaar zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -706,7 +705,7 @@
                 "snippet": "het aantal gevulde waarden van het gewicht van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -227,7 +227,7 @@
                 "snippet": "10% van zijn loonsom"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -340,7 +340,7 @@
                 "snippet": "(10% van zijn loonsom) maal zijn heffingstarief"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

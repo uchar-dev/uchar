@@ -128,7 +128,6 @@ let doc_json left_unit =
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -168,7 +167,7 @@ let doc_json left_unit =
       {
         "node": "Rule",
         "name": "vindersloon van een vondst",
-        "versions": [ { "initialisation": false, "presentation": "calculation",
+        "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": {
           "node": "AttributeReference",
           "attribute": "vindersloon",
@@ -406,7 +405,7 @@ let duration_doc =
   "model": {
     "objectTypes": [
       {
-        "node": "ObjectType", "name": "Bergingsvergunning", "animate": false,
+        "node": "ObjectType", "name": "Bergingsvergunning",
         "plural": "Bergingsvergunningen",
         "attributes": [
           {
@@ -447,7 +446,7 @@ let duration_doc =
     "rules": [
       {
         "node": "Rule", "name": "looptijd van een bergingsvergunning",
-        "versions": [ { "initialisation": false, "presentation": "calculation",
+        "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": {
           "node": "AttributeReference", "attribute": "looptijd", "subjectType": "Bergingsvergunning",
           "source": { "snippet": "De looptijd van een Bergingsvergunning" }
@@ -630,7 +629,6 @@ let cross_doc ~mcanon ~tonf =
       {
         "node": "ObjectType",
         "name": "Weging",
-        "animate": false,
         "plural": "Wegingen",
         "attributes": [
           {
@@ -721,7 +719,7 @@ let cross_doc ~mcanon ~tonf =
       {
         "node": "Rule",
         "name": "ondergewicht van een weging",
-        "versions": [ { "initialisation": false, "presentation": "calculation",
+        "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": {
           "node": "AttributeReference",
           "attribute": "ondergewicht",
@@ -764,7 +762,7 @@ let cross_doc ~mcanon ~tonf =
       {
         "node": "Rule",
         "name": "spiegelgewicht van een weging",
-        "versions": [ { "initialisation": false, "presentation": "calculation",
+        "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": {
           "node": "AttributeReference",
           "attribute": "spiegelgewicht",
@@ -784,7 +782,7 @@ let cross_doc ~mcanon ~tonf =
       {
         "node": "Rule",
         "name": "somgewicht van een weging",
-        "versions": [ { "initialisation": false, "presentation": "calculation",
+        "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": {
           "node": "AttributeReference",
           "attribute": "somgewicht",
@@ -822,7 +820,7 @@ let cross_doc ~mcanon ~tonf =
       {
         "node": "Rule",
         "name": "keurgewicht van een weging",
-        "versions": [ { "initialisation": false, "presentation": "calculation",
+        "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": {
           "node": "AttributeReference",
           "attribute": "keurgewicht",
@@ -999,7 +997,7 @@ let unknown_binary_doc =
   "model": {
     "objectTypes": [
       {
-        "node": "ObjectType", "name": "Meting", "animate": false, "plural": "Metingen",
+        "node": "ObjectType", "name": "Meting", "plural": "Metingen",
         "attributes": [
           {
             "node": "Attribute", "name": "tarief",
@@ -1027,7 +1025,7 @@ let unknown_binary_doc =
   "rules": {
     "rules": [
       {
-        "node": "Rule", "name": "kosten van een meting", "versions": [ { "initialisation": false, "presentation": "calculation",
+        "node": "Rule", "name": "kosten van een meting", "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": {
           "node": "AttributeReference", "attribute": "kosten", "subjectType": "Meting",
           "source": { "snippet": "De kosten van een Meting" }
@@ -1135,7 +1133,7 @@ let split_doc ~attributes ~parameters ~rule_def =
   {|{ "format": "uchar-ir-v1",
   "model": {
     "objectTypes": [
-      { "node": "ObjectType", "name": "Meldplicht", "animate": false, "plural": "Meldplichten",
+      { "node": "ObjectType", "name": "Meldplicht", "plural": "Meldplichten",
         "attributes": [ |} ^ attributes
   ^ {| ],
         "characteristics": [] } ],
@@ -1237,7 +1235,7 @@ let plist_init_doc =
           "datatype": { "node": "ListType", "element": |} ^ gebeurtenis
      ^ {| } }|})
     ~rule_def:
-      ({|{ "node": "Rule", "name": "meldpositie van een meldplicht", "versions": [ { "initialisation": false, "presentation": "calculation",
+      ({|{ "node": "Rule", "name": "meldpositie van een meldplicht", "versions": [ { "kind": "attribute", "presentation": "calculation",
       "target": |} ^ target_meldpositie
      ^ {|,
       "value": { "node": "Fold", "type": |} ^ meldstatus
@@ -1279,7 +1277,7 @@ let param_payload_doc =
       ({|{ "node": "Parameter", "name": "volle termijn",
           "datatype": |} ^ num0 ^ {| }|})
     ~rule_def:
-      ({|{ "node": "Rule", "name": "meldpositie van een meldplicht", "versions": [ { "initialisation": false, "presentation": "calculation",
+      ({|{ "node": "Rule", "name": "meldpositie van een meldplicht", "versions": [ { "kind": "attribute", "presentation": "calculation",
       "target": |} ^ target_meldpositie
      ^ {|,
       "value": { "node": "Construct", "type": |} ^ meldstatus
@@ -1309,7 +1307,7 @@ let sum_operand_doc =
      ^ attribute_ref "boete" num0)
     ~parameters:""
     ~rule_def:
-      ({|{ "node": "Rule", "name": "boete van een meldplicht", "versions": [ { "initialisation": false, "presentation": "calculation",
+      ({|{ "node": "Rule", "name": "boete van een meldplicht", "versions": [ { "kind": "attribute", "presentation": "calculation",
       "target": { "node": "AttributeReference", "attribute": "boete", "subjectType": "Meldplicht",
         "source": { "snippet": "De boete van een Meldplicht" } },
       "value": { "node": "Literal", "value": { "number": "100" }, "type": |} ^ num0 ^ {|, "source": { "snippet": "100" } },
@@ -1350,7 +1348,7 @@ let closed_attr_doc =
      ^ ", " ^ attribute_ref "meldpositie" meldstatus)
     ~parameters:""
     ~rule_def:
-      ({|{ "node": "Rule", "name": "meldpositie van een meldplicht", "versions": [ { "initialisation": false, "presentation": "calculation",
+      ({|{ "node": "Rule", "name": "meldpositie van een meldplicht", "versions": [ { "kind": "attribute", "presentation": "calculation",
       "target": |} ^ target_meldpositie
      ^ {|,
       "value": { "node": "Fold", "type": |} ^ meldstatus
@@ -1442,7 +1440,7 @@ let sumfold_doc =
      ^ ", " ^ attribute_ref "meldpositie" meldstatus)
     ~parameters:""
     ~rule_def:
-      ({|{ "node": "Rule", "name": "meldpositie van een meldplicht", "versions": [ { "initialisation": false, "presentation": "calculation",
+      ({|{ "node": "Rule", "name": "meldpositie van een meldplicht", "versions": [ { "kind": "attribute", "presentation": "calculation",
       "target": |} ^ target_meldpositie
      ^ {|,
       "value": { "node": "Aggregation", "kind": "first",
@@ -1500,7 +1498,7 @@ let dagduur_lie_doc =
      ^ ", " ^ attribute_ref "vervaldatum" date_ty)
     ~parameters:""
     ~rule_def:
-      ({|{ "node": "Rule", "name": "vervaldatum van een meldplicht", "versions": [ { "initialisation": false, "presentation": "calculation",
+      ({|{ "node": "Rule", "name": "vervaldatum van een meldplicht", "versions": [ { "kind": "attribute", "presentation": "calculation",
       "target": |} ^ aref "vervaldatum"
      ^ {|,
       "value": { "node": "Binary", "op": "plus",
@@ -1532,7 +1530,7 @@ let dt_duration_lie_doc =
      ^ ", " ^ attribute_ref "vervalmoment" date_time_t)
     ~parameters:""
     ~rule_def:
-      ({|{ "node": "Rule", "name": "vervalmoment van een meldplicht", "versions": [ { "initialisation": false, "presentation": "calculation",
+      ({|{ "node": "Rule", "name": "vervalmoment van een meldplicht", "versions": [ { "kind": "attribute", "presentation": "calculation",
       "target": |} ^ aref "vervalmoment"
      ^ {|,
       "value": { "node": "Binary", "op": "plus",
@@ -1605,7 +1603,7 @@ let total_doc ?(source_role = false) ~vondst_attribute ~operand () =
             "timeline": { "node": "TimelineFacet", "granularity": "year", "count": 1,
               "timelineName": "penningjaar" } } ],
         "characteristics": [] },
-      { "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+      { "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
         "attributes": [
           { "node": "Attribute", "name": "bewaarlast", "datatype": |} ^ year_num ^ {| },
           { "node": "Attribute", "name": "|} ^ vondst_attribute ^ {|",
@@ -1626,7 +1624,7 @@ let total_doc ?(source_role = false) ~vondst_attribute ~operand () =
     "dayKinds": [] },
   "rules": {
     "rules": [ { "node": "Rule", "name": "bewaarlast van een vondst", "versions": [ {
-      "initialisation": false, "presentation": "calculation",
+      "kind": "attribute", "presentation": "calculation",
       "target": { "node": "AttributeReference", "attribute": "bewaarlast", "subjectType": "Vondst",
         "source": { "snippet": "De bewaarlast van een Vondst" } },
       "value": { "node": "Aggregation", "kind": "total", "arguments": [ |}
@@ -1906,13 +1904,13 @@ let set_fold_doc ~kind ~operand_ot ~rate_unit ~objective_unit =
         "attributes": [
           { "node": "Attribute", "name": "bewaarlast", "datatype": |} ^ euro_num objective_unit ^ {| } ],
         "characteristics": [] },
-      { "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+      { "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
         "attributes": [
           { "node": "Attribute", "name": "bewaartarief", "datatype": |} ^ tariff ^ {|,
             "plural": "bewaartarieven",
             "timeline": { "node": "TimelineFacet", "granularity": "month", "count": 1 } } ],
         "characteristics": [] },
-      { "node": "ObjectType", "name": "Kist", "animate": false, "plural": "Kisten",
+      { "node": "ObjectType", "name": "Kist", "plural": "Kisten",
         "attributes": [
           { "node": "Attribute", "name": "bewaartarief", "datatype": |} ^ tariff ^ {| } ],
         "characteristics": [] } ],
@@ -1936,7 +1934,7 @@ let set_fold_doc ~kind ~operand_ot ~rate_unit ~objective_unit =
     "dimensions": [], "timelines": [], "dayKinds": [] },
   "rules": {
     "rules": [ { "node": "Rule", "name": "bewaarlast van een jutter", "versions": [ {
-      "initialisation": false, "presentation": "calculation",
+      "kind": "attribute", "presentation": "calculation",
       "target": { "node": "AttributeReference", "attribute": "bewaarlast", "subjectType": "Jutter",
         "source": { "snippet": "De bewaarlast van een Jutter" } },
       "value": { "node": "Aggregation", "kind": "|}
@@ -2282,7 +2280,7 @@ let () =
       ~oud:{|"rules": [ { "node": "Rule", "name": "bewaarlast van een jutter",|}
       ~created:
         {|"rules": [
-    { "node": "Rule", "name": "gekeurd bij tarief", "versions": [ { "initialisation": false,
+    { "node": "Rule", "name": "gekeurd bij tarief", "versions": [ { "kind": "characteristic",
       "target": { "node": "AttributeReference", "attribute": "gekeurd", "subjectType": "Vondst",
         "source": { "snippet": "Een Vondst is gekeurd" } },
       "value": { "node": "Literal", "value": { "boolean": true }, "type": { "node": "Boolean" },
@@ -2416,7 +2414,7 @@ let clip_doc ~aangesteld_gran ~filter =
     "timelines": [], "dayKinds": [] },
   "rules": {
     "rules": [ { "node": "Rule", "name": "dubbelwachtsom van een jutter", "versions": [ {
-      "initialisation": false, "presentation": "calculation",
+      "kind": "attribute", "presentation": "calculation",
       "target": { "node": "AttributeReference", "attribute": "dubbelwachtsom", "subjectType": "Jutter",
         "source": { "snippet": "De dubbelwachtsom van een Jutter" } },
       "value": { "node": "Aggregation", "kind": "total",
@@ -2537,7 +2535,7 @@ let date_clip_doc =
     "timelines": [], "dayKinds": [] },
   "rules": {
     "rules": [ { "node": "Rule", "name": "peilsom van een jutter", "versions": [ {
-      "initialisation": false, "presentation": "calculation",
+      "kind": "attribute", "presentation": "calculation",
       "target": { "node": "AttributeReference", "attribute": "peilsom", "subjectType": "Jutter",
         "source": { "snippet": "De peilsom van een Jutter" } },
       "value": { "node": "Aggregation", "kind": "total",
@@ -2607,7 +2605,7 @@ let dt_doc ~attributes ~characteristics ~rule_defs =
   "model": {
     "objectTypes": [
       {
-        "node": "ObjectType", "name": "Wachtpost", "animate": false, "plural": "Wachtposten",
+        "node": "ObjectType", "name": "Wachtpost", "plural": "Wachtposten",
         "attributes": [ %s ],
         "characteristics": [ %s ]
       }
@@ -2644,7 +2642,7 @@ let dt_lit lex =
 
 let dt_rule ~op ~left_side ~right_side =
   Printf.sprintf
-    {|{ "node": "Rule", "name": "tijdig", "versions": [ { "initialisation": false,
+    {|{ "node": "Rule", "name": "tijdig", "versions": [ { "kind": "characteristic",
       "target": { "node": "AttributeReference", "attribute": "tijdig", "subjectType": "Wachtpost",
         "source": { "snippet": "Een Wachtpost is tijdig" } },
       "value": { "node": "Literal", "value": { "boolean": true }, "type": { "node": "Boolean" },
@@ -2874,7 +2872,7 @@ let characteristic_delivery_doc =
   "model": {
     "objectTypes": [
       {
-        "node": "ObjectType", "name": "Wachtpost", "animate": false, "plural": "Wachtposten",
+        "node": "ObjectType", "name": "Wachtpost", "plural": "Wachtposten",
         "attributes": [
           {
             "node": "Attribute", "name": "bezetting",
@@ -2974,7 +2972,7 @@ let attribute_delivery_doc ~grain =
   "model": {
     "objectTypes": [
       {
-        "node": "ObjectType", "name": "Wachtpost", "animate": false, "plural": "Wachtposten",
+        "node": "ObjectType", "name": "Wachtpost", "plural": "Wachtposten",
         "attributes": [
           {
             "node": "Attribute", "name": "wachtvergoeding",
@@ -3079,7 +3077,7 @@ let characteristic_granularity_doc ~grain =
   "model": {
     "objectTypes": [
       {
-        "node": "ObjectType", "name": "Wachtpost", "animate": false, "plural": "Wachtposten",
+        "node": "ObjectType", "name": "Wachtpost", "plural": "Wachtposten",
         "attributes": [],
         "characteristics": [
           { "node": "Characteristic", "name": "dienstdoend", "kind": "adjectival"%s }
@@ -3152,7 +3150,7 @@ let owner_doc ?(navigates = false) ?holder () =
   "format": "uchar-ir-v1",
   "model": {
     "objectTypes": [
-      { "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+      { "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
         "attributes": [
           { "node": "Attribute", "name": "afslag", "datatype": { "node": "Text" } } ],
         "characteristics": [
@@ -3168,7 +3166,7 @@ let owner_doc ?(navigates = false) ?holder () =
   "rules": {
     "rules": [
       { "node": "Rule", "name": "afslag", "versions": [ {
-        "initialisation": false, "presentation": "equation",
+        "kind": "attribute", "presentation": "equation",
         "target": { "node": "AttributeReference", "attribute": "afslag", "subjectType": "Vondst",
           "source": { "snippet": "De afslag van een Vondst" } },
         "value": { "node": "Literal", "value": { "text": "zeeveiling" }, "type": { "node": "Text" },
@@ -3321,7 +3319,7 @@ let host_doc ?(extra_type = "") ?(kustvak_own = simple) ?(sein_own = simple) ?ho
             "datatype": { "node": "Number", "whole": true, "decimals": 0,
               "sign": "unspecified" } } ],
         "characteristics": [ %s ] },
-      { "node": "ObjectType", "name": "Post", "animate": false, "plural": "Posten",
+      { "node": "ObjectType", "name": "Post", "plural": "Posten",
         "attributes": [],
         "characteristics": [
           { "node": "Characteristic", "name": "gehesen", "kind": "adjectival" } ] },
@@ -3344,7 +3342,7 @@ let host_doc ?(extra_type = "") ?(kustvak_own = simple) ?(sein_own = simple) ?ho
   "rules": {
     "rules": [
       { "node": "Rule", "name": "vakseinaantal van een kustvak", "versions": [ {
-        "initialisation": false, "presentation": "calculation",
+        "kind": "attribute", "presentation": "calculation",
         "target": { "node": "AttributeReference", "attribute": "vakseinaantal", "subjectType": "Kustvak",
           "source": { "snippet": "Het vakseinaantal van een Kustvak" } },
         "value": { "node": "Aggregation", "kind": "count", "arguments": [
@@ -3438,7 +3436,7 @@ let () =
        it; a unit row does not need to. *)
 
 let baken_type =
-  {|{ "node": "ObjectType", "name": "Baken", "animate": false, "plural": "Bakens",
+  {|{ "node": "ObjectType", "name": "Baken", "plural": "Bakens",
         "attributes": [],
         "characteristics": [
           { "node": "Characteristic", "name": "gehesen", "kind": "adjectival" } ] },|}
@@ -3528,11 +3526,11 @@ let gp_doc ?(year = true) ?(not_flag = "false") ?(negation = "false")
   "format": "uchar-ir-v1",
   "model": {
     "objectTypes": [
-      { "node": "ObjectType", "name": "Werf", "animate": false, "plural": "Werven",
+      { "node": "ObjectType", "name": "Werf", "plural": "Werven",
         "attributes": [],
         "characteristics": [
           { "node": "Characteristic", "name": "bedrijvig", "kind": "adjectival"%s } ] },
-      { "node": "ObjectType", "name": "Schuit", "animate": false, "plural": "Schuiten",
+      { "node": "ObjectType", "name": "Schuit", "plural": "Schuiten",
         "attributes": [
           { "node": "Attribute", "name": "lengte",
             "datatype": { "node": "Number", "whole": true, "decimals": 0, "sign": "unspecified" } },
@@ -3551,7 +3549,7 @@ let gp_doc ?(year = true) ?(not_flag = "false") ?(negation = "false")
   },
   "rules": {
     "rules": [
-      { "node": "Rule", "name": "toeslag van een schuit", "versions": [ { "initialisation": false, "presentation": "calculation",
+      { "node": "Rule", "name": "toeslag van een schuit", "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": { "node": "AttributeReference", "attribute": "toeslag", "subjectType": "Schuit",
           "source": { "snippet": "De toeslag van een Schuit" } },
         "value": { "node": "AttributeReference", "attribute": "lengte", "subjectType": "Schuit",
@@ -3607,7 +3605,7 @@ let gp_own_doc =
   "format": "uchar-ir-v1",
   "model": {
     "objectTypes": [
-      { "node": "ObjectType", "name": "Werf", "animate": false, "plural": "Werven",
+      { "node": "ObjectType", "name": "Werf", "plural": "Werven",
         "attributes": [
           { "node": "Attribute", "name": "opslag",
             "datatype": { "node": "Number", "whole": true, "decimals": 0, "sign": "unspecified" } },
@@ -3622,7 +3620,7 @@ let gp_own_doc =
   },
   "rules": {
     "rules": [
-      { "node": "Rule", "name": "opslag", "versions": [ { "initialisation": false, "presentation": "calculation",
+      { "node": "Rule", "name": "opslag", "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": { "node": "AttributeReference", "attribute": "opslag", "subjectType": "Werf",
           "source": { "snippet": "De opslag van een Werf" } },
         "value": { "node": "Literal", "value": { "number": "7" },
@@ -3631,7 +3629,7 @@ let gp_own_doc =
         "condition": { "node": "CharacteristicCheck", "characteristic": "bedrijvig", "negated": false, "wholePeriod": { "node": "WholePeriod", "granularity": "year", "negated": false },
           "source": { "snippet": "de Werf gedurende het gehele jaar bedrijvig is" } },
         "validity": { "node": "Validity" } } ] },
-      { "node": "Rule", "name": "aftrek", "versions": [ { "initialisation": false, "presentation": "calculation",
+      { "node": "Rule", "name": "aftrek", "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": { "node": "AttributeReference", "attribute": "aftrek", "subjectType": "Werf",
           "source": { "snippet": "De aftrek van een Werf" } },
         "value": { "node": "Literal", "value": { "number": "7" },
@@ -3765,7 +3763,6 @@ let bp_doc =
       {
         "node": "ObjectType",
         "name": "Boot",
-        "animate": false,
         "plural": "Boten",
         "attributes": [],
         "characteristics": []
@@ -3773,7 +3770,6 @@ let bp_doc =
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -3846,7 +3842,7 @@ let bp_doc =
       {
         "node": "Rule",
         "name": "laagste vondstgewicht van een jutter",
-        "versions": [ { "initialisation": false, "presentation": "calculation",
+        "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": {
           "node": "AttributeReference",
           "attribute": "laagste vondstgewicht",
@@ -4158,7 +4154,6 @@ let bp_to_one_doc =
       {
         "node": "ObjectType",
         "name": "Boot",
-        "animate": false,
         "plural": "Boten",
         "attributes": [],
         "characteristics": []
@@ -4166,7 +4161,6 @@ let bp_to_one_doc =
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -4256,7 +4250,7 @@ let bp_to_one_doc =
       {
         "node": "Rule",
         "name": "laagste vondstgewicht van een jutter",
-        "versions": [ { "initialisation": false, "presentation": "calculation",
+        "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": {
           "node": "AttributeReference",
           "attribute": "laagste vondstgewicht",
@@ -4370,10 +4364,10 @@ let kv_num0 =
   {|{ "node": "Number", "whole": true, "decimals": 0, "sign": "unspecified" }|}
 
 let kv_object_types =
-  {|{ "node": "ObjectType", "name": "Werf", "animate": false, "plural": "Werven",
+  {|{ "node": "ObjectType", "name": "Werf", "plural": "Werven",
       "attributes": [ { "node": "Attribute", "name": "keur", "datatype": |} ^ kv_num0 ^ {| } ],
       "characteristics": [] },
-    { "node": "ObjectType", "name": "Schuit", "animate": false, "plural": "Schuiten",
+    { "node": "ObjectType", "name": "Schuit", "plural": "Schuiten",
       "attributes": [
         { "node": "Attribute", "name": "vangst", "datatype": |} ^ kv_num0 ^ {|,
           "timeline": { "node": "TimelineFacet", "granularity": "month", "count": 1 } },
@@ -4431,7 +4425,7 @@ let kv_doc ?(quantifier_kind = "all") ?cutoff ?(test = kv_whole ()) ?filter
   },
   "rules": {
     "rules": [
-      { "node": "Rule", "name": "keur van een werf", "versions": [ { "initialisation": false, "presentation": "calculation",
+      { "node": "Rule", "name": "keur van een werf", "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": { "node": "AttributeReference", "attribute": "keur", "subjectType": "Werf",
           "source": { "snippet": "De keur van een Werf" } },
         "value": { "node": "Literal", "value": { "number": "5" }, "type": %s, "source": { "snippet": "5" } },
@@ -4463,7 +4457,7 @@ let gpv_doc ?(object_types = kv_object_types) ?(test = kv_whole ()) () =
   },
   "rules": {
     "rules": [
-      { "node": "Rule", "name": "toeslag van een schuit", "versions": [ { "initialisation": false, "presentation": "calculation",
+      { "node": "Rule", "name": "toeslag van een schuit", "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": { "node": "AttributeReference", "attribute": "toeslag", "subjectType": "Schuit",
           "source": { "snippet": "De toeslag van een Schuit" } },
         "value": { "node": "Literal", "value": { "number": "5" }, "type": %s, "source": { "snippet": "5" } },
@@ -4539,10 +4533,10 @@ let gpv_bound_types ~vangst_decimals ~grens_decimals =
   let num d =
     Printf.sprintf {|{ "node": "Number", "whole": %b, "decimals": %d, "sign": "unspecified" }|} (d = 0) d
   in
-  {|{ "node": "ObjectType", "name": "Werf", "animate": false, "plural": "Werven",
+  {|{ "node": "ObjectType", "name": "Werf", "plural": "Werven",
       "attributes": [ { "node": "Attribute", "name": "keur", "datatype": |} ^ kv_num0 ^ {| } ],
       "characteristics": [] },
-    { "node": "ObjectType", "name": "Schuit", "animate": false, "plural": "Schuiten",
+    { "node": "ObjectType", "name": "Schuit", "plural": "Schuiten",
       "attributes": [
         { "node": "Attribute", "name": "vangst", "datatype": |} ^ num vangst_decimals ^ {|,
           "timeline": { "node": "TimelineFacet", "granularity": "month", "count": 1 } },
@@ -5203,7 +5197,7 @@ let arm_doc ~attributes ~parameters ~value_node =
   },
   "rules": {
     "rules": [
-      { "node": "Rule", "name": "heffing van een jutter", "versions": [ { "initialisation": false, "presentation": "calculation",
+      { "node": "Rule", "name": "heffing van een jutter", "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": { "node": "AttributeReference", "attribute": "heffing", "subjectType": "Jutter",
                   "source": { "snippet": "De heffing van een Jutter" } },
         "value": %s,
@@ -5596,7 +5590,7 @@ let cb_doc ?(rounded = false) ~cutoff ~lambda_body () =
     "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": [] },
   "rules": {
     "rules": [
-      { "node": "Rule", "name": "delertotaal van een jutter", "versions": [ { "initialisation": false, "presentation": "calculation",
+      { "node": "Rule", "name": "delertotaal van een jutter", "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": { "node": "AttributeReference", "attribute": "delertotaal", "subjectType": "Jutter",
                   "source": { "snippet": "Het delertotaal van een Jutter" } },
         "value": %s,
@@ -6319,7 +6313,7 @@ let with_vondsten ir =
     ~by:
       (Printf.sprintf
          {|"objectTypes": [
-      { "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+      { "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
         "attributes": [ { "node": "Attribute", "name": "waarde", "datatype": %s } ],
         "characteristics": [] },|}
          arm_ob)
@@ -6441,7 +6435,7 @@ let window_doc ~kind ~attribute_ref ~objective =
         "attributes": [
           { "node": "Attribute", "name": "%s", "datatype": { "node": "Date", "precision": "day" } } ],
         "characteristics": [] },
-      { "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+      { "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
         "attributes": [
           { "node": "Attribute", "name": "vondstdatum", "datatype": { "node": "Date", "precision": "day" },
             "plural": "vondstdata" } ],
@@ -6458,7 +6452,7 @@ let window_doc ~kind ~attribute_ref ~objective =
     "dayKinds": [] },
   "rules": {
     "rules": [ { "node": "Rule", "name": "%s van een jutter", "versions": [ {
-      "initialisation": false, "presentation": "calculation",
+      "kind": "attribute", "presentation": "calculation",
       "target": { "node": "AttributeReference", "attribute": "%s", "subjectType": "Jutter",
         "source": { "snippet": "De %s van een Jutter" } },
       "value": { "node": "Aggregation", "kind": "%s", "arguments": [
@@ -6689,13 +6683,13 @@ let () =
    casus bepaalt alleen wat de vertaling te lezen krijgt. *)
 
 let timeline_total_date_doc =
-  {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"bewaarvergoeding per maand","datatype":{"node":"Date","precision":"day"},"timeline":{"node":"TimelineFacet","granularity":"month","count":1}},{"node":"Attribute","name":"bewaargeld","datatype":{"node":"Date","precision":"day"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[{"node":"UnitSystem","name":"Munt","units":[{"node":"Unit","abbreviation":"EUR","system":"Munt","canonical":"EUR","factorToCanonical":{"num":1,"den":1},"symbol":"\u20ac","spellings":["euro","euros"]}]},{"node":"UnitSystem","name":"Bewaartijd","units":[{"node":"Unit","abbreviation":"mnd","system":"Bewaartijd","canonical":"mnd","factorToCanonical":{"num":1,"den":1},"spellings":["maand"]}]}],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"bewaargeld van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"bewaargeld","subjectType":"Jutter","source":{"snippet":"Het bewaargeld van een Jutter"}},"value":{"node":"Aggregation","kind":"total","arguments":[{"node":"AttributeReference","attribute":"bewaarvergoeding per maand","subjectType":"Jutter","source":{"snippet":"zijn bewaarvergoeding per maand"}}],"elementType":"Jutter","type":{"node":"Date","precision":"day"},"source":{"snippet":"het totaal van zijn bewaarvergoeding per maand"}},"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+  {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"bewaarvergoeding per maand","datatype":{"node":"Date","precision":"day"},"timeline":{"node":"TimelineFacet","granularity":"month","count":1}},{"node":"Attribute","name":"bewaargeld","datatype":{"node":"Date","precision":"day"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[{"node":"UnitSystem","name":"Munt","units":[{"node":"Unit","abbreviation":"EUR","system":"Munt","canonical":"EUR","factorToCanonical":{"num":1,"den":1},"symbol":"\u20ac","spellings":["euro","euros"]}]},{"node":"UnitSystem","name":"Bewaartijd","units":[{"node":"Unit","abbreviation":"mnd","system":"Bewaartijd","canonical":"mnd","factorToCanonical":{"num":1,"den":1},"spellings":["maand"]}]}],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"bewaargeld van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"bewaargeld","subjectType":"Jutter","source":{"snippet":"Het bewaargeld van een Jutter"}},"value":{"node":"Aggregation","kind":"total","arguments":[{"node":"AttributeReference","attribute":"bewaarvergoeding per maand","subjectType":"Jutter","source":{"snippet":"zijn bewaarvergoeding per maand"}}],"elementType":"Jutter","type":{"node":"Date","precision":"day"},"source":{"snippet":"het totaal van zijn bewaarvergoeding per maand"}},"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
 
 let clip_fold_date_doc =
-  {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"wachtvergoeding per maand","datatype":{"node":"Date","precision":"day"},"timeline":{"node":"TimelineFacet","granularity":"month","count":1}}],"characteristics":[{"node":"Characteristic","name":"wachtplichtig","kind":"adjectival","timeline":{"node":"TimelineFacet","granularity":"month","count":1}}]},{"node":"ObjectType","name":"Klipjutter","supertype":"Jutter","animate":true,"plural":"Klipjutters","attributes":[{"node":"Attribute","name":"wachtsom","datatype":{"node":"Date","precision":"day"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"wachtsom van een klipjutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"wachtsom","subjectType":"Klipjutter","source":{"snippet":"De wachtsom van een Klipjutter"}},"value":{"node":"Aggregation","kind":"total","arguments":[{"node":"AttributeReference","attribute":"wachtvergoeding per maand","subjectType":"Klipjutter","source":{"snippet":"zijn wachtvergoeding per maand"}}],"elementType":"Klipjutter","filter":{"node":"CharacteristicCheck","characteristic":"wachtplichtig","negated":false,"source":{"snippet":"gedurende de tijd dat hij wachtplichtig is"}},"type":{"node":"Date","precision":"day"},"source":{"snippet":"het totaal van zijn wachtvergoeding per maand gedurende de tijd dat hij wachtplichtig is"}},"initialisation":false,"presentation":"equation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+  {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"wachtvergoeding per maand","datatype":{"node":"Date","precision":"day"},"timeline":{"node":"TimelineFacet","granularity":"month","count":1}}],"characteristics":[{"node":"Characteristic","name":"wachtplichtig","kind":"adjectival","timeline":{"node":"TimelineFacet","granularity":"month","count":1}}]},{"node":"ObjectType","name":"Klipjutter","supertype":"Jutter","animate":true,"plural":"Klipjutters","attributes":[{"node":"Attribute","name":"wachtsom","datatype":{"node":"Date","precision":"day"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"wachtsom van een klipjutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"wachtsom","subjectType":"Klipjutter","source":{"snippet":"De wachtsom van een Klipjutter"}},"value":{"node":"Aggregation","kind":"total","arguments":[{"node":"AttributeReference","attribute":"wachtvergoeding per maand","subjectType":"Klipjutter","source":{"snippet":"zijn wachtvergoeding per maand"}}],"elementType":"Klipjutter","filter":{"node":"CharacteristicCheck","characteristic":"wachtplichtig","negated":false,"source":{"snippet":"gedurende de tijd dat hij wachtplichtig is"}},"type":{"node":"Date","precision":"day"},"source":{"snippet":"het totaal van zijn wachtvergoeding per maand gedurende de tijd dat hij wachtplichtig is"}},"kind": "attribute","presentation":"equation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
 
 let pro_rata_date_base_doc =
-  {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"borgtarief","datatype":{"node":"Date","precision":"day"},"timeline":{"node":"TimelineFacet","granularity":"year","count":1}},{"node":"Attribute","name":"borgdeel","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"timeline":{"node":"TimelineFacet","granularity":"month","count":1}}],"characteristics":[{"node":"Characteristic","name":"borgplichtig","kind":"adjectival","timeline":{"node":"TimelineFacet","granularity":"month","count":1}}]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"borgdeel van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"borgdeel","subjectType":"Jutter","source":{"snippet":"Het borgdeel van een Jutter"}},"value":{"node":"BuiltinCall","kind":"timeProportionalPart","arguments":[{"node":"AttributeReference","attribute":"borgtarief","subjectType":"Jutter","source":{"snippet":"zijn borgtarief"}}],"filter":{"node":"CharacteristicCheck","characteristic":"borgplichtig","negated":false,"source":{"snippet":"gedurende de tijd dat hij borgplichtig is"}},"granularity":"month","type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"het tijdsevenredig deel per maand van zijn borgtarief gedurende de tijd dat hij borgplichtig is"}},"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+  {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"borgtarief","datatype":{"node":"Date","precision":"day"},"timeline":{"node":"TimelineFacet","granularity":"year","count":1}},{"node":"Attribute","name":"borgdeel","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"timeline":{"node":"TimelineFacet","granularity":"month","count":1}}],"characteristics":[{"node":"Characteristic","name":"borgplichtig","kind":"adjectival","timeline":{"node":"TimelineFacet","granularity":"month","count":1}}]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"borgdeel van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"borgdeel","subjectType":"Jutter","source":{"snippet":"Het borgdeel van een Jutter"}},"value":{"node":"BuiltinCall","kind":"timeProportionalPart","arguments":[{"node":"AttributeReference","attribute":"borgtarief","subjectType":"Jutter","source":{"snippet":"zijn borgtarief"}}],"filter":{"node":"CharacteristicCheck","characteristic":"borgplichtig","negated":false,"source":{"snippet":"gedurende de tijd dat hij borgplichtig is"}},"granularity":"month","type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"het tijdsevenredig deel per maand van zijn borgtarief gedurende de tijd dat hij borgplichtig is"}},"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
 
 let () =
   work @@ fun () ->
@@ -6762,7 +6756,7 @@ let unresolved_condition_doc =
   "model": {
     "objectTypes": [
       {
-        "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+        "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
         "attributes": [
           {
             "node": "Attribute", "name": "waardering",
@@ -6778,7 +6772,7 @@ let unresolved_condition_doc =
   },
   "rules": {
     "rules": [
-      { "node": "Rule", "name": "waardering van een vondst", "versions": [ { "initialisation": false, "presentation": "calculation",
+      { "node": "Rule", "name": "waardering van een vondst", "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": { "node": "AttributeReference", "attribute": "waardering", "subjectType": "Vondst",
                   "source": { "snippet": "De waardering van een Vondst" } },
         "value": { "node": "Literal", "value": { "number": "1" },
@@ -6881,7 +6875,7 @@ let listed_fold_doc ?(dimensions = "") ?(attribute_dimensions = "")
     {|{ "format": "uchar-ir-v1",
   "model": {
     "objectTypes": [
-      { "node": "ObjectType", "name": "Vangst", "animate": false, "plural": "Vangsten",
+      { "node": "ObjectType", "name": "Vangst", "plural": "Vangsten",
         "attributes": [
           { "node": "Attribute", "name": "deelvangst", "datatype": %s%s },
           { "node": "Attribute", "name": "teller", "datatype": %s },
@@ -6891,7 +6885,7 @@ let listed_fold_doc ?(dimensions = "") ?(attribute_dimensions = "")
     "timelines": [], "dayKinds": [] },
   "rules": {
     "rules": [
-      { "node": "Rule", "name": "vangstsom van een vangst", "versions": [ { "initialisation": false, "presentation": "calculation",
+      { "node": "Rule", "name": "vangstsom van een vangst", "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": { "node": "AttributeReference", "attribute": "vangstsom", "subjectType": "Vangst",
                   "source": { "snippet": "De vangstsom van een Vangst" } },
         "value": { "node": "Aggregation", "kind": "%s", "arguments": [ %s ],
@@ -6989,7 +6983,7 @@ let sourceless_fold_doc ~objective_type ~kind ~call_arguments ~value_range =
       { "node": "ObjectType", "name": "Jutter", "animate": true, "plural": "Jutters",
         "attributes": [ { "node": "Attribute", "name": "vondstvouw", "datatype": %s } ],
         "characteristics": [] },
-      { "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+      { "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
         "attributes": [ { "node": "Attribute", "name": "gewicht", "datatype": %s } ],
         "characteristics": [] } ],
     "factTypes": [
@@ -7002,7 +6996,7 @@ let sourceless_fold_doc ~objective_type ~kind ~call_arguments ~value_range =
     "dayKinds": [] },
   "rules": {
     "rules": [ { "node": "Rule", "name": "vondstvouw van een jutter", "versions": [ {
-      "initialisation": false, "presentation": "calculation",
+      "kind": "attribute", "presentation": "calculation",
       "target": { "node": "AttributeReference", "attribute": "vondstvouw", "subjectType": "Jutter",
         "source": { "snippet": "De vondstvouw van een Jutter" } },
       "value": { "node": "Aggregation", "kind": "%s", "arguments": [ %s ],
@@ -7195,7 +7189,7 @@ let dk_doc ?(day_kinds = {|{ "node": "DayKind", "name": "nevelsdag", "plural": "
   "format": "uchar-ir-v1",
   "model": {
     "objectTypes": [
-      { "node": "ObjectType", "name": "Baken", "animate": false, "plural": "Bakens",
+      { "node": "ObjectType", "name": "Baken", "plural": "Bakens",
         "attributes": [
           { "node": "Attribute", "name": "peildatum", "datatype": %s },
           { "node": "Attribute", "name": "termijn",
@@ -7209,7 +7203,7 @@ let dk_doc ?(day_kinds = {|{ "node": "DayKind", "name": "nevelsdag", "plural": "
   },
   "rules": {
     "rules": [
-      { "node": "Rule", "name": "uitkomst van een baken", "versions": [ { "initialisation": false, "presentation": "calculation",
+      { "node": "Rule", "name": "uitkomst van een baken", "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": { "node": "AttributeReference", "attribute": "uitkomst", "subjectType": "Baken",
                   "source": { "snippet": "De uitkomst van een Baken" } },
         "value": %s,
@@ -7538,7 +7532,7 @@ let filled_count_doc ~vondst_granularity =
           { "node": "Attribute", "name": "aantal gevulde vondstgewichten",
             "datatype": |} ^ num0 ^ {| } ],
         "characteristics": [] },
-      { "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+      { "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
         "attributes": [
           { "node": "Attribute", "name": "gewicht",
             "datatype": { "node": "Number", "whole": false, "decimals": 2,
@@ -7556,7 +7550,7 @@ let filled_count_doc ~vondst_granularity =
     "dayKinds": [] },
   "rules": {
     "rules": [
-      { "node": "Rule", "name": "aantal gevulde vondstgewichten", "versions": [ { "initialisation": false, "presentation": "calculation",
+      { "node": "Rule", "name": "aantal gevulde vondstgewichten", "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": { "node": "AttributeReference", "attribute": "aantal gevulde vondstgewichten",
                   "subjectType": "Jutter", "source": { "snippet": "Het aantal gevulde vondstgewichten van een Jutter" } },
         "value": { "node": "Aggregation", "kind": "filledCount",
@@ -7646,7 +7640,7 @@ let () =
    A counterpart outside the other role's declared filler would narrow to
    nobody and is refused by name instead of answering false. *)
 let counterpart_rule ~ident ?counterpart () =
-  {|{ "node": "Rule", "name": "|} ^ ident ^ {|", "versions": [ { "initialisation": false,
+  {|{ "node": "Rule", "name": "|} ^ ident ^ {|", "versions": [ { "kind": "characteristic",
         "target": { "node": "AttributeReference", "attribute": "|} ^ ident
   ^ {|", "subjectType": "Wachtpost", "source": { "snippet": "Een Wachtpost is |} ^ ident ^ {|" } },
         "value": { "node": "Literal", "value": { "boolean": true }, "type": { "node": "Boolean" }, "source": { "snippet": "waar" } },
@@ -7664,7 +7658,7 @@ let counterpart_doc ?(counterpart = "Strandjutter") () =
         "attributes": [], "characteristics": [] },
       { "node": "ObjectType", "name": "Strandjutter", "supertype": "Jutter", "animate": true,
         "plural": "Strandjutters", "attributes": [], "characteristics": [] },
-      { "node": "ObjectType", "name": "Wachtpost", "animate": false, "plural": "Wachtposten",
+      { "node": "ObjectType", "name": "Wachtpost", "plural": "Wachtposten",
         "attributes": [],
         "characteristics": [ { "node": "Characteristic", "name": "bemand", "kind": "adjectival" },
                              { "node": "Characteristic", "name": "strandbemand", "kind": "adjectival" } ] } ],
@@ -7817,7 +7811,7 @@ let gemiddelde_kg_doc =
           { "node": "Attribute", "name": "puntensom", "datatype": |} ^ num0 ^ {| },
           { "node": "Attribute", "name": "puntendeel", "datatype": |} ^ num0 ^ {| } ],
         "characteristics": [] },
-      { "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+      { "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
         "attributes": [
           { "node": "Attribute", "name": "gewicht",
             "datatype": { "node": "Number", "whole": false, "decimals": 2,
@@ -7839,7 +7833,7 @@ let gemiddelde_kg_doc =
     "dimensions": [], "timelines": [], "dayKinds": [] },
   "rules": {
     "rules": [
-      { "node": "Rule", "name": "aantal gewogen vondsten", "versions": [ { "initialisation": false, "presentation": "calculation",
+      { "node": "Rule", "name": "aantal gewogen vondsten", "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": { "node": "AttributeReference", "attribute": "aantal gewogen vondsten",
                   "subjectType": "Jutter", "source": { "snippet": "Het aantal gewogen vondsten van een Jutter" } },
         "value": { "node": "Aggregation", "kind": "filledCount",
@@ -7851,7 +7845,7 @@ let gemiddelde_kg_doc =
   ^ {|,
           "source": { "snippet": "het aantal gevulde waarden van het gewicht van alle vondsten van de Jutter" } },
         "validity": { "node": "Validity" } } ] },
-      { "node": "Rule", "name": "puntendeel", "versions": [ { "initialisation": false, "presentation": "calculation",
+      { "node": "Rule", "name": "puntendeel", "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": { "node": "AttributeReference", "attribute": "puntendeel", "subjectType": "Jutter",
                   "source": { "snippet": "Het puntendeel van een Jutter" } },
         "value": { "node": "Binary", "op": "dividedBy",
@@ -7921,7 +7915,7 @@ let window_doc ~attributes ~parameters ~rule_def =
   {|{ "format": "uchar-ir-v1",
   "model": {
     "objectTypes": [
-      { "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+      { "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
         "attributes": [ |} ^ attributes
   ^ {| ],
         "characteristics": [] } ],
@@ -7960,7 +7954,7 @@ let () =
         "source": { "snippet": "De vondstpremie van een Vondst" } }|}
   in
   let rule_def precondition =
-    {|{ "node": "Rule", "name": "vondstpremie van een vondst", "versions": [ { "initialisation": false, "presentation": "calculation",
+    {|{ "node": "Rule", "name": "vondstpremie van een vondst", "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": |} ^ objective
     ^ {|, "value": { "node": "Literal", "value": { "number": "50" }, "type": |} ^ num_whole
     ^ {|, "source": { "snippet": "50" } }, "condition": |} ^ precondition
@@ -8018,7 +8012,7 @@ let clip_doc precondition =
   {|{ "format": "uchar-ir-v1",
   "model": {
     "objectTypes": [
-      { "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+      { "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
         "attributes": [
           { "node": "Attribute", "name": "vergoeding", "datatype": |} ^ num ^ {|,
             "timeline": { "node": "TimelineFacet", "granularity": "year", "count": 1 } },
@@ -8031,7 +8025,7 @@ let clip_doc precondition =
     "timelines": [], "dayKinds": [] },
   "rules": {
     "rules": [ { "node": "Rule", "name": "vergoeding van een vondst", "versions": [ {
-        "initialisation": false, "presentation": "equation",
+        "kind": "attribute", "presentation": "equation",
         "target": { "node": "AttributeReference", "attribute": "vergoeding", "subjectType": "Vondst",
           "source": { "snippet": "De vergoeding van een Vondst" } },
         "value": { "node": "BuiltinCall", "kind": "timeProportionalPart",
@@ -8151,7 +8145,7 @@ let () =
     {|{ "format": "uchar-ir-v1",
   "model": {
     "objectTypes": [
-      { "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+      { "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
         "attributes": [],
         "characteristics": [
           { "node": "Characteristic", "name": "geborgen", "kind": "adjectival",
@@ -8160,7 +8154,7 @@ let () =
     "timelines": [], "dayKinds": [] },
   "rules": {
     "rules": [ { "node": "Rule", "name": "berging van een vondst",
-        "versions": [ { "initialisation": false,
+        "versions": [ { "kind": "characteristic",
         "target": { "node": "AttributeReference", "attribute": "geborgen", "subjectType": "Vondst",
           "source": { "snippet": "Een Vondst is geborgen" } },
         "value": { "node": "Literal", "value": { "boolean": true }, "type": { "node": "Boolean" }, "source": { "snippet": "waar" } },
@@ -8200,7 +8194,7 @@ let union_body ~value_node =
           { "node": "Attribute", "name": "aantal strandvondsten",
             "datatype": { "node": "Number", "whole": true, "decimals": 0, "sign": "nonNegative" } } ],
         "characteristics": [] },
-      { "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+      { "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
         "attributes": [], "characteristics": [] } ],
     "factTypes": [
       { "node": "FactType", "name": "vondstaanmelding", "reciprocal": false,
@@ -8212,7 +8206,7 @@ let union_body ~value_node =
     "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [],
     "dayKinds": [] },
   "rules": {
-    "rules": [ { "node": "Rule", "name": "aantal strandvondsten", "versions": [ { "initialisation": false, "presentation": "calculation",
+    "rules": [ { "node": "Rule", "name": "aantal strandvondsten", "versions": [ { "kind": "attribute", "presentation": "calculation",
       "target": { "node": "AttributeReference", "attribute": "aantal strandvondsten", "subjectType": "Jutter",
         "source": { "snippet": "Het aantal strandvondsten van een Jutter" } },
       "value": %s,
@@ -8377,10 +8371,10 @@ let empty_doc_full ~parameters ~consistencies ~werf_attrs ~rule_defs =
   {|{ "format": "uchar-ir-v1",
   "model": {
     "objectTypes": [
-      { "node": "ObjectType", "name": "Werf", "animate": false, "plural": "Werven",
+      { "node": "ObjectType", "name": "Werf", "plural": "Werven",
         "attributes": [ |} ^ attribute_ref "tarief" empty_num ^ werf_attrs ^ {| ],
         "characteristics": [] },
-      { "node": "ObjectType", "name": "Schuit", "animate": false, "plural": "Schuiten",
+      { "node": "ObjectType", "name": "Schuit", "plural": "Schuiten",
         "attributes": [ |} ^ attribute_ref "lengte" empty_num ^ {|, |} ^ attribute_ref "meldpremie" empty_num
   ^ {| ],
         "characteristics": [] } ],
@@ -8421,7 +8415,7 @@ let empty_pred ?time_period ~variety ~negation operand =
 
 let empty_rule ~ident ~ot ~objective ~value_node precondition =
   ( ident,
-    {|{ "node": "Rule", "name": "|} ^ ident ^ {|", "versions": [ { "initialisation": false, "presentation": "calculation",
+    {|{ "node": "Rule", "name": "|} ^ ident ^ {|", "versions": [ { "kind": "attribute", "presentation": "calculation",
       "target": { "node": "AttributeReference", "attribute": "|} ^ objective ^ {|", "subjectType": "|} ^ ot
     ^ {|", "source": { "snippet": "De |} ^ objective ^ {|" } },
       "value": { "node": "Literal", "value": { "number": "|} ^ value_node ^ {|" }, "type": |} ^ empty_num
@@ -8601,13 +8595,13 @@ let () =
     {|{ "format": "uchar-ir-v1",
   "model": {
     "objectTypes": [
-      { "node": "ObjectType", "name": "Haven", "animate": false, "plural": "Havens",
+      { "node": "ObjectType", "name": "Haven", "plural": "Havens",
         "attributes": [ { "node": "Attribute", "name": "havengeld", "datatype": |} ^ empty_num
     ^ {|, "timeline": { "node": "TimelineFacet", "granularity": "month", "count": 1 } } ],
         "characteristics": [] },
-      { "node": "ObjectType", "name": "Werf", "animate": false, "plural": "Werven",
+      { "node": "ObjectType", "name": "Werf", "plural": "Werven",
         "attributes": [], "characteristics": [] },
-      { "node": "ObjectType", "name": "Schuit", "animate": false, "plural": "Schuiten",
+      { "node": "ObjectType", "name": "Schuit", "plural": "Schuiten",
         "attributes": [ |} ^ attribute_ref "meldpremie" empty_num ^ {| ], "characteristics": [] } ],
     "factTypes": [
       { "node": "FactType", "name": "ligplaats", "reciprocal": false,
@@ -8900,7 +8894,7 @@ let () =
 "many":false},{"node":"Role","name":"opvolger","objectType":"Wachter",
 "plural":"opvolgers","many":false}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],
 "timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule",
-"name":"merk van een wachter","versions": [ { "initialisation": false, "presentation": "calculation",
+"name":"merk van een wachter","versions": [ { "kind": "attribute", "presentation": "calculation",
 "target":{"node":"AttributeReference","attribute":"merk","subjectType":"Wachter","source":{"snippet":"merk"}},"value":{"node":"Literal","value": { "number": "1" },
 "type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"1"}},
 "condition":{"node":"Predicate","kind":"@RSOORT@","operand":{"node":"AttributeReference","attribute":"rang",
@@ -8971,7 +8965,7 @@ let () =
       ~characteristics:{|{ "node": "Characteristic", "name": "tijdig", "kind": "adjectival" }|}
       ~rule_defs:
         (Printf.sprintf
-           {|{ "node": "Rule", "name": "tijdig", "versions": [ { "initialisation": false,
+           {|{ "node": "Rule", "name": "tijdig", "versions": [ { "kind": "characteristic",
       "target": { "node": "AttributeReference", "attribute": "tijdig", "subjectType": "Wachtpost",
         "source": { "snippet": "Een Wachtpost is tijdig" } },
       "value": { "node": "Literal", "value": { "boolean": true }, "type": { "node": "Boolean" },
@@ -9115,13 +9109,14 @@ let pf_decl ?(typ = pf_n2) n =
 let pf_rule ?(ot = "Jutter") ?(objective = "heffing") ?(presentation = Some "calculation")
     ?(precondition = "null") value_node =
   let ident = objective ^ " van een " ^ String.lowercase_ascii ot in
+  let kind = match presentation with Some _ -> "attribute" | None -> "characteristic" in
   ( ident,
     Printf.sprintf
-      {|{ "node": "Rule", "name": "%s", "versions": [ { "initialisation": false,%s
+      {|{ "node": "Rule", "name": "%s", "versions": [ { "kind": "%s",%s
       "target": { "node": "AttributeReference", "attribute": "%s", "subjectType": "%s", "source": { "snippet": "De %s" } },
       "value": %s,%s
       "validity": { "node": "Validity" } } ] }|}
-      ident
+      ident kind
       (match presentation with None -> "" | Some p -> Printf.sprintf {| "presentation": "%s",|} p)
       objective ot objective value_node
       (if precondition = "null" then "" else Printf.sprintf {| "condition": %s,|} precondition) )
@@ -9674,7 +9669,7 @@ let () =
       ~ident value_node =
     ( ident,
       Printf.sprintf
-        {|{ "node": "Rule", "name": "%s", "versions": [ { "initialisation": true,
+        {|{ "node": "Rule", "name": "%s", "versions": [ { "kind": "initialisation",
       "target": { "node": "AttributeReference", "attribute": "%s", "subjectType": "%s", "source": { "snippet": "Het %s van een %s" } },
       "value": %s,%s
       "validity": %s } ] }|}
@@ -10117,7 +10112,7 @@ let () =
    the fence. *)
 let () =
   work @@ fun () ->
-  let ir = {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"keurlast","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified","unit":[{"node":"Unit","abbreviation":"EUR","system":"Munt","canonical":"EUR","factorToCanonical":{"num":1,"den":1}}]}}],"characteristics":[]},{"node":"ObjectType","name":"Vondst","animate":false,"plural":"Vondsten","attributes":[{"node":"Attribute","name":"keurtarief","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified","unit":[{"node":"Unit","abbreviation":"EUR","system":"Munt","canonical":"EUR","factorToCanonical":{"num":1,"den":1}},{"node":"Unit","abbreviation":"mnd","system":"Keurtijd","canonical":"mnd","factorToCanonical":{"num":1,"den":1},"exponent":-1}]},"plural":"keurtarieven","timeline":{"node":"TimelineFacet","granularity":"month","count":1}},{"node":"Attribute","name":"gewicht","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[{"node":"Characteristic","name":"gekeurd","kind":"adjectival"}]}],"factTypes":[{"node":"FactType","name":"keuring","reciprocal":false,"roles":[{"node":"Role","name":"keurende jutter","objectType":"Jutter","many":false},{"node":"Role","name":"vondst","objectType":"Vondst","plural":"vondsten","many":true}]}],"parameters":[{"node":"Parameter","name":"minimumgewicht","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"domains":[],"unitSystems":[{"node":"UnitSystem","name":"Munt","units":[{"node":"Unit","abbreviation":"EUR","system":"Munt","canonical":"EUR","factorToCanonical":{"num":1,"den":1},"symbol":"€","spellings":["euro","euros"]}]},{"node":"UnitSystem","name":"Keurtijd","units":[{"node":"Unit","abbreviation":"mnd","system":"Keurtijd","canonical":"mnd","factorToCanonical":{"num":1,"den":1},"spellings":["maand"]}]}],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"keurlast van een jutter","versions": [ { "initialisation": false, "presentation": "calculation","target":{"node":"AttributeReference","attribute":"keurlast","subjectType":"Jutter","source":{"snippet":"De keurlast van een Jutter"}},"value":{"node":"Aggregation","kind":"total","arguments":[{"node":"AttributeReference","attribute":"keurtarief","subjectType":"Vondst","source":{"snippet":"het keurtarief van alle vondsten van de Jutter die gekeurd zijn"}}],"elementType":"Vondst","filter":{"node":"Comparison","op":"greater","left":{"node":"AttributeReference","attribute":"gewicht","subjectType":"Vondst","source":{"snippet":"gewicht"}},"right":{"node":"ParameterReference","parameter":"minimumgewicht","source":{"snippet":"het minimumgewicht"}},"source":{"snippet":"zwaarder dan het minimumgewicht"}},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified","unit":[{"node":"Unit","abbreviation":"EUR","system":"Munt","canonical":"EUR","factorToCanonical":{"num":1,"den":1}}]},"source":{"snippet":"het totaal van het keurtarief van alle vondsten van de Jutter die gekeurd zijn"},"sourceRole":{"node":"RoleBinding","factType":"keuring","role":"vondst"}},"validity":{"node":"Validity"} } ]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|} in
+  let ir = {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"keurlast","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified","unit":[{"node":"Unit","abbreviation":"EUR","system":"Munt","canonical":"EUR","factorToCanonical":{"num":1,"den":1}}]}}],"characteristics":[]},{"node":"ObjectType","name":"Vondst","plural":"Vondsten","attributes":[{"node":"Attribute","name":"keurtarief","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified","unit":[{"node":"Unit","abbreviation":"EUR","system":"Munt","canonical":"EUR","factorToCanonical":{"num":1,"den":1}},{"node":"Unit","abbreviation":"mnd","system":"Keurtijd","canonical":"mnd","factorToCanonical":{"num":1,"den":1},"exponent":-1}]},"plural":"keurtarieven","timeline":{"node":"TimelineFacet","granularity":"month","count":1}},{"node":"Attribute","name":"gewicht","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[{"node":"Characteristic","name":"gekeurd","kind":"adjectival"}]}],"factTypes":[{"node":"FactType","name":"keuring","reciprocal":false,"roles":[{"node":"Role","name":"keurende jutter","objectType":"Jutter","many":false},{"node":"Role","name":"vondst","objectType":"Vondst","plural":"vondsten","many":true}]}],"parameters":[{"node":"Parameter","name":"minimumgewicht","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"domains":[],"unitSystems":[{"node":"UnitSystem","name":"Munt","units":[{"node":"Unit","abbreviation":"EUR","system":"Munt","canonical":"EUR","factorToCanonical":{"num":1,"den":1},"symbol":"€","spellings":["euro","euros"]}]},{"node":"UnitSystem","name":"Keurtijd","units":[{"node":"Unit","abbreviation":"mnd","system":"Keurtijd","canonical":"mnd","factorToCanonical":{"num":1,"den":1},"spellings":["maand"]}]}],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"keurlast van een jutter","versions": [ { "kind": "attribute", "presentation": "calculation","target":{"node":"AttributeReference","attribute":"keurlast","subjectType":"Jutter","source":{"snippet":"De keurlast van een Jutter"}},"value":{"node":"Aggregation","kind":"total","arguments":[{"node":"AttributeReference","attribute":"keurtarief","subjectType":"Vondst","source":{"snippet":"het keurtarief van alle vondsten van de Jutter die gekeurd zijn"}}],"elementType":"Vondst","filter":{"node":"Comparison","op":"greater","left":{"node":"AttributeReference","attribute":"gewicht","subjectType":"Vondst","source":{"snippet":"gewicht"}},"right":{"node":"ParameterReference","parameter":"minimumgewicht","source":{"snippet":"het minimumgewicht"}},"source":{"snippet":"zwaarder dan het minimumgewicht"}},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified","unit":[{"node":"Unit","abbreviation":"EUR","system":"Munt","canonical":"EUR","factorToCanonical":{"num":1,"den":1}}]},"source":{"snippet":"het totaal van het keurtarief van alle vondsten van de Jutter die gekeurd zijn"},"sourceRole":{"node":"RoleBinding","factType":"keuring","role":"vondst"}},"validity":{"node":"Validity"} } ]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|} in
   let case_text params rows =
     Printf.sprintf
       {|{ "format": "uchar-case-v0", "asOfDate": "2026-03-15", "input": { "instances": [
@@ -10158,9 +10153,9 @@ let () =
   (* where the rule's condition fails ref never reads the filter, and neither
      does this backend *)
   let behind =
-    replace_first ~needle:{|"initialisation": false, "presentation": "calculation",|}
+    replace_first ~needle:{|"kind": "attribute", "presentation": "calculation",|}
       ~by:
-        (Printf.sprintf {|"initialisation": false, "presentation": "calculation", "condition": %s,|}
+        (Printf.sprintf {|"kind": "attribute", "presentation": "calculation", "condition": %s,|}
            (pf_cmp "greater" (pf_l ~typ:pf_n0 "1") (pf_l ~typ:pf_n0 "2")))
       ir
   in
@@ -12058,9 +12053,9 @@ let () =
         {|{ "node": "Parameter", "name": "grensdatum",
             "datatype": { "node": "Date", "precision": "day" } }|}
       ~value_node:(step_item ()) ()
-    |> replace_first ~needle:{|"initialisation": false, "presentation": "calculation",|}
+    |> replace_first ~needle:{|"kind": "attribute", "presentation": "calculation",|}
          ~by:
-           (Printf.sprintf {|"initialisation": false, "presentation": "calculation", "condition": %s,|}
+           (Printf.sprintf {|"kind": "attribute", "presentation": "calculation", "condition": %s,|}
               (pf_cmp "greater" (pf_l ~typ:pf_n0 "1") (pf_l ~typ:pf_n0 "2")))
   in
   let case_text =
@@ -12091,7 +12086,7 @@ let keurtermijn_doc ~creation =
     (replace ~tok:"@RAPPORT@"
        ~by:
          (if creation then
-            {|, { "node": "ObjectType", "name": "Keurrapport", "animate": false, "plural": "Keurrapporten",
+            {|, { "node": "ObjectType", "name": "Keurrapport", "plural": "Keurrapporten",
                 "attributes": [], "characteristics": [] }|}
           else "")
        (replace ~tok:"@RAPPORTAGE@"
@@ -12104,7 +12099,7 @@ let keurtermijn_doc ~creation =
           {|{ "format": "uchar-ir-v1",
   "model": {
     "objectTypes": [
-      { "node": "ObjectType", "name": "Ploeg", "animate": false, "plural": "Ploegen",
+      { "node": "ObjectType", "name": "Ploeg", "plural": "Ploegen",
         "attributes": [ { "node": "Attribute", "name": "wachttal",
           "datatype": { "node": "Number", "whole": true, "decimals": 0, "sign": "unspecified" } } ],
         "characteristics": [ { "node": "Characteristic", "name": "inzetbaar", "kind": "adjectival" } ] },
@@ -12139,7 +12134,7 @@ let keurtermijn_doc ~creation =
                 "right": { "node": "ContextValue", "name": "evaluationDate",
                   "type": { "node": "Date", "precision": "day" } } } ] },
             "sourceRole": { "node": "RoleBinding", "factType": "ploegindeling", "role": "wacht" } },
-          "initialisation": false } ] } ],
+          "kind": "characteristic" } ] } ],
     "dayKindDefinitions": [
       { "node": "DayKindDefinition", "dayKind": "keurdag",
         "condition": { "node": "Comparison", "op": "equal",
@@ -12463,7 +12458,7 @@ let () =
       {|{ "format": "uchar-ir-v1",
   "model": {
     "objectTypes": [
-      { "node": "ObjectType", "name": "Wachtpost", "animate": false, "plural": "Wachtposten",
+      { "node": "ObjectType", "name": "Wachtpost", "plural": "Wachtposten",
         "attributes": [
           { "node": "Attribute", "name": "extra", "datatype": %s },
           { "node": "Attribute", "name": "wachttijd", "datatype": %s } ],
@@ -12473,7 +12468,7 @@ let () =
     "dimensions": [], "timelines": [], "dayKinds": [] },
   "rules": {
     "rules": [
-      { "node": "Rule", "name": "wachttijd van een wachtpost", "versions": [ { "initialisation": false, "presentation": "calculation",
+      { "node": "Rule", "name": "wachttijd van een wachtpost", "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": { "node": "AttributeReference", "attribute": "wachttijd", "subjectType": "Wachtpost",
                   "source": { "snippet": "De wachttijd van een Wachtpost" } },
         "value": { "node": "Binary", "op": "plus",
@@ -12550,7 +12545,7 @@ let () =
     "dayKinds": [ { "node": "DayKind", "name": "nevelsdag", "plural": "nevelsdagen" } ] },
   "rules": {
     "rules": [
-      { "node": "Rule", "name": "afstand van een jutter", "versions": [ { "initialisation": false, "presentation": "calculation",
+      { "node": "Rule", "name": "afstand van een jutter", "versions": [ { "kind": "attribute", "presentation": "calculation",
         "target": { "node": "AttributeReference", "attribute": "afstand", "subjectType": "Jutter", "source": { "snippet": "De afstand van een Jutter" } },
         "value": { "node": "Literal", "value": { "number": "3" }, "type": { "node": "Number", "whole": true, "decimals": 0, "sign": "unspecified", "unit": [%s] }, "source": { "snippet": "3 km" } },
         "validity": { "node": "Validity" } } ] } ],
@@ -12742,7 +12737,7 @@ let () =
           { "node": "Attribute", "name": "naam", "datatype": { "node": "Text" } },
           { "node": "Attribute", "name": "peildatum", "datatype": %s } ],
         "characteristics": [ { "node": "Characteristic", "name": "vrijgesteld", "kind": "adjectival" } ] },
-      { "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+      { "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
         "attributes": [
           { "node": "Attribute", "name": "gewicht", "datatype": %s },
           { "node": "Attribute", "name": "waarde", "datatype": %s } ],
@@ -12767,7 +12762,7 @@ let () =
             "left": { "node": "AttributeReference", "attribute": "inkomen", "subjectType": "Jutter", "source": { "snippet": "zijn inkomen" } },
             "right": { "node": "Literal", "value": { "number": "10" }, "type": %s, "source": { "snippet": "10" } },
             "source": { "snippet": "zijn inkomen groter is dan 10" } },
-          "initialisation": false, "presentation": "calculation" } ],
+          "kind": "attribute", "presentation": "calculation" } ],
         "statuteAnnotations": [ "art. 1" ] },
       { "node": "Rule", "name": "absolute heffing van een jutter", "versions": [ {
           "validity": %s,
@@ -12775,17 +12770,17 @@ let () =
           "value": { "node": "BuiltinCall", "kind": "absoluteValue", "arguments": [
               { "node": "AttributeReference", "attribute": "inkomen", "subjectType": "Jutter", "source": { "snippet": "zijn inkomen" } } ],
             "type": %s, "source": { "snippet": "de absolute waarde van zijn inkomen" } },
-          "initialisation": false, "presentation": "equation" } ] },
+          "kind": "attribute", "presentation": "equation" } ] },
       { "node": "Rule", "name": "vrijstelling", "versions": [ {
           "validity": %s,
           "target": { "node": "AttributeReference", "attribute": "vrijgesteld", "subjectType": "Jutter", "source": { "snippet": "vrijgesteld" } },
           "value": { "node": "Literal", "value": { "boolean": true }, "type": { "node": "Boolean" }, "source": { "snippet": "waar" } },
-          "initialisation": false } ] },
+          "kind": "characteristic" } ] },
       { "node": "Rule", "name": "peildatum van een jutter", "versions": [ {
           "validity": %s,
           "target": { "node": "AttributeReference", "attribute": "peildatum", "subjectType": "Jutter", "source": { "snippet": "De peildatum" } },
           "value": { "node": "ContextValue", "name": "evaluationDate", "type": %s, "source": { "snippet": "de rekendatum" } },
-          "initialisation": true } ] } ],
+          "kind": "initialisation" } ] } ],
     "dayKindDefinitions": [
       { "node": "DayKindDefinition", "dayKind": "nevelsdag",
         "condition": { "node": "Comparison", "op": "equal",
@@ -12850,9 +12845,12 @@ let () =
   | Ok doc ->
       (* and it reads what it carries onto the in-memory records *)
       check "L4-load-table: the base document loads" true;
-      check "L4-load-table: the rule kinds from the flag and the tag"
-        (List.map (fun (r : Ir_v0.Ast.resolved_rule) -> r.rr_presentation) doc.resolved_rules
-        = [ Some Calculation; Some Equation; Some Characteristic_attribution; Some Initialisation ]);
+      check "L4-load-table: the rule kinds and optional presentation tags"
+        (List.map (fun (r : Ir_v0.Ast.resolved_rule) -> (r.rr_kind, r.rr_presentation)) doc.resolved_rules
+        = [ (Rule_attribute, Some Calculation); (Rule_attribute, Some Equation);
+            (Rule_characteristic, None); (Rule_initialisation, None) ]);
+      check "L4-load-table: animate true vs omitted"
+        (List.map (fun (_, (o : Ir_v0.Ast.object_type)) -> o.animate) doc.object_types = [ true; false ]);
       check "L4-load-table: the wire pointer of every version"
         (List.map (fun (r : Ir_v0.Ast.resolved_rule) -> r.rr_pointer) doc.resolved_rules
         = List.init 4 (Printf.sprintf "/rules/rules/%d/versions/0"));
@@ -12947,17 +12945,29 @@ let () =
       ("RuleVersion.voorwaarde", appended rule_def {|"voorwaarde": null,|}, "unknown field 'voorwaarde'");
       ("RuleVersion.geldigheid", appended rule_def {|"geldigheid": null,|}, "unknown field 'geldigheid'");
       ("RuleVersion.node", appended rule_def {|"node": "RuleVersion",|}, "unknown field 'node'");
-      ( "RuleVersion zonder initialisation", ({|"initialisation": false, "presentation": "calculation"|}, {|"presentation": "calculation"|}),
-        "missing field 'initialisation'" );
+      ("RuleVersion.initialisation", ({|"kind": "attribute", "presentation": "calculation"|}, {|"initialisation": false, "kind": "attribute", "presentation": "calculation"|}),
+        "unknown field 'initialisation'");
+      ( "RuleVersion zonder kind", ({|"kind": "attribute", "presentation": "calculation"|}, {|"presentation": "calculation"|}),
+        "missing field 'kind'" );
+      ( "onbekende RuleVersion.kind", ({|"kind": "attribute", "presentation": "calculation"|}, {|"kind": "calculation", "presentation": "calculation"|}),
+        {|unknown kind value "calculation"|} );
       ("RuleVersion.validity null", ({|"validity": { "node": "Validity" },
           "target": { "node": "AttributeReference", "attribute": "heffing"|}, {|"validity": null,
           "target": { "node": "AttributeReference", "attribute": "heffing"|}), "expected object, got null");
-      ("RuleVersion.condition null", ({|"initialisation": false } ]|}, {|"initialisation": false, "condition": null } ]|}),
+      ("RuleVersion.condition null", ({|"kind": "characteristic" } ]|}, {|"kind": "characteristic", "condition": null } ]|}),
         "expected object, got null");
-      ( "initialisation naast presentation", ({|"initialisation": false, "presentation": "calculation"|}, {|"initialisation": true, "presentation": "calculation"|}),
-        "presentation beside initialisation true: a presentation tags a computing version, never an initialisation" );
-      ( "KENMERKTOEKENNING als presentation", ({|"initialisation": false, "presentation": "calculation"|}, {|"initialisation": false, "presentation": "KENMERKTOEKENNING"|}),
+      ( "presentation op initialisation", ({|"kind": "attribute", "presentation": "calculation"|}, {|"kind": "initialisation", "presentation": "calculation"|}),
+        "presentation on a 'initialisation' rule version: a presentation tag stands only on an 'attribute' rule version" );
+      ( "presentation op characteristic", ({|"kind": "characteristic" } ]|}, {|"kind": "characteristic", "presentation": "equation" } ]|}),
+        "presentation on a 'characteristic' rule version: a presentation tag stands only on an 'attribute' rule version" );
+      ( "KENMERKTOEKENNING als presentation", ({|"kind": "attribute", "presentation": "calculation"|}, {|"kind": "attribute", "presentation": "KENMERKTOEKENNING"|}),
         {|unknown presentation value "KENMERKTOEKENNING"|} );
+      ( "ObjectType.animate false", ({|"name": "Jutter", "animate": true|}, {|"name": "Jutter", "animate": false|}),
+        "expected true, the one spelling of an animate object type, got false" );
+      ( "ObjectType.animate null", ({|"name": "Jutter", "animate": true|}, {|"name": "Jutter", "animate": null|}),
+        "expected true, the one spelling of an animate object type, got null" );
+      ( "Characteristic.kind null", ({|"name": "vrijgesteld", "kind": "adjectival"|}, {|"name": "vrijgesteld", "kind": null|}),
+        "expected string, got null" );
       ( "een doel dat geen AttribuutRef is", ({|"target": { "node": "AttributeReference", "attribute": "heffing", "subjectType": "Jutter", "source": { "snippet": "De heffing" } }|}, {|"target": { "node": "ParameterReference", "parameter": "heffing", "source": { "snippet": "De heffing" } }|}),
         "the target of a rule version is an AttributeReference or a DimensionCellRead" );
       ( "een vormnaam als versienaam", ({|"name": "heffing van een jutter"|}, {|"name": "heffing van een jutter #2"|}),
@@ -12966,7 +12976,7 @@ let () =
           "validity": { "node": "Validity" },
           "target": { "node": "AttributeReference", "attribute": "vrijgesteld", "subjectType": "Jutter", "source": { "snippet": "vrijgesteld" } },
           "value": { "node": "Literal", "value": { "boolean": true }, "type": { "node": "Boolean" }, "source": { "snippet": "waar" } },
-          "initialisation": false } ]|}, {|"name": "vrijstelling", "versions": []|}),
+          "kind": "characteristic" } ]|}, {|"name": "vrijstelling", "versions": []|}),
         "a form carries at least one version" );
       ("Allocation.methode", ({|"method": "proportional"|}, {|"methode": "NAAR_RATO"|}), "unknown field 'methode'");
       ("Allocation.bronType", ({|"sourceType": "Jutter"|}, {|"bronType": "Jutter"|}), "unknown field 'bronType'");
@@ -13090,7 +13100,48 @@ let () =
       | exception Ir_v0.Loader.Error (at, m) ->
           check (ident ^ " (" ^ at ^ ": " ^ m ^ ")")
             (finding = [ (wf, at, m) ]))
-    spelling_set
+    spelling_set;
+  (* optional presentation fields: omitting Characteristic.kind and
+     RuleVersion.presentation on an attribute version loads cleanly; a
+     presentation on characteristic or initialisation loads for the verifier
+     (WF-022.presentation-not-attribute) and is refused at load for an
+     executor in the exact same pointer and sentence *)
+  let minimal_pres =
+    substitute
+      (substitute base
+         ~truth:{|"name": "vrijgesteld", "kind": "adjectival"|}
+         ~via:{|"name": "vrijgesteld"|})
+      ~truth:{|"kind": "attribute", "presentation": "calculation"|}
+      ~via:{|"kind": "attribute"|}
+  in
+  let doc_min = Ir_v0.Loader.document (Yojson.Safe.from_string minimal_pres) in
+  check "L4-laadtabel: Characteristic zonder kind laadt schoon"
+    ((snd (List.hd doc_min.object_types)).characteristic_kinds = []);
+  check "L4-laadtabel: attribute-regelversie zonder presentation laadt schoon"
+    (let r = List.hd doc_min.resolved_rules in
+     r.rr_kind = Rule_attribute && r.rr_presentation = None);
+  List.iter
+    (fun (label, truth, via) ->
+      let j = Yojson.Safe.from_string (substitute base ~truth ~via) in
+      let finding =
+        List.map
+          (fun (x : Ir_v0.Checks.violation) -> (x.key, x.at, x.reason))
+          (List.filter
+             (fun (x : Ir_v0.Checks.violation) -> x.key = "WF-022.presentation-not-attribute")
+             (Ir_v0.Checks.all (Ir_v0.Loader.document ~reader:Ir_v0.Loader.Verifier j)))
+      in
+      let ident = "L4-laadtabel: " ^ label ^ " is de WF-022-bevinding van de verifier" in
+      match Ir_v0.Loader.document j with
+      | (_ : Ir_v0.Ast.document) -> check (ident ^ " (the document loads)") false
+      | exception Ir_v0.Loader.Error (at, m) ->
+          check (ident ^ " (" ^ at ^ ": " ^ m ^ ")")
+            (finding = [ ("WF-022.presentation-not-attribute", at, m) ]))
+    [ ( "presentation op initialisation",
+        {|"kind": "attribute", "presentation": "calculation"|},
+        {|"kind": "initialisation", "presentation": "calculation"|} );
+      ( "presentation op characteristic",
+        {|"kind": "characteristic" } ]|},
+        {|"kind": "characteristic", "presentation": "equation" } ]|} ) ]
 
 (* A fact creation's two named roles, over the wire: the loader reads a
    creation whose target role does not resolve (its target type stays empty,
@@ -13130,7 +13181,7 @@ let () =
     {|{ "format": "uchar-ir-v1",
   "model": {
     "objectTypes": [
-      { "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+      { "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
         "attributes": [
           { "node": "Attribute", "name": "meldjaar",
             "datatype": { "node": "Number", "whole": true, "decimals": 0, "sign": "unspecified" } } ],
@@ -13146,7 +13197,7 @@ let () =
           "value": { "node": "ContextValue", "name": "evaluationYear",
             "type": { "node": "Number", "whole": true, "decimals": 0, "sign": "unspecified" },
             "source": { "snippet": "het Rekenjaar" } },
-          "initialisation": false, "presentation": "equation" } ] } ],
+          "kind": "attribute", "presentation": "equation" } ] } ],
     "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [],
     "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": [] },
   "diagnostics": [] }|}
@@ -13192,15 +13243,15 @@ let () =
   "model": {
     "objectTypes": [
       {"node": "ObjectType", "name": "Jutter", "animate": true, "plural": "Jutters", "attributes": [], "characteristics": [{"node": "Characteristic", "name": "vondstrijk", "kind": "adjectival"}, {"node": "Characteristic", "name": "vondstarm", "kind": "adjectival"}]},
-      {"node": "ObjectType", "name": "Boot", "animate": false, "plural": "Boten", "attributes": [], "characteristics": []},
-      {"node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten", "attributes": [{"node": "Attribute", "name": "gewicht", "datatype": {"node": "Number", "whole": false, "decimals": 2, "sign": "unspecified"}}], "characteristics": []} ],
+      {"node": "ObjectType", "name": "Boot", "plural": "Boten", "attributes": [], "characteristics": []},
+      {"node": "ObjectType", "name": "Vondst", "plural": "Vondsten", "attributes": [{"node": "Attribute", "name": "gewicht", "datatype": {"node": "Number", "whole": false, "decimals": 2, "sign": "unspecified"}}], "characteristics": []} ],
     "factTypes": [
       {"node": "FactType", "name": "bemanning", "reciprocal": false, "roles": [{"node": "Role", "name": "schipper", "objectType": "Jutter", "many": false}, {"node": "Role", "name": "gevoerde boot", "objectType": "Boot", "plural": "gevoerde boten", "many": true}]},
       {"node": "FactType", "name": "berging", "reciprocal": false, "roles": [{"node": "Role", "name": "bergende boot", "objectType": "Boot", "plural": "bergende boten", "many": true}, {"node": "Role", "name": "geborgen vondst", "objectType": "Vondst", "plural": "geborgen vondsten", "many": true}]} ],
     "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": [] },
   "rules": {
     "rules": [
-      {"node": "Rule", "name": "vondstrijk", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "vondstrijk", "subjectType": "Jutter", "source": { "snippet": "Een Jutter is vondstrijk" }}, "value": {"node": "Literal", "value": {"boolean": true}, "type": {"node": "Boolean"}, "source": { "snippet": "waar" }}, "condition": {"node": "QuantifierFold", "quantifier": "atLeast", "threshold": 4, "elementType": "Vondst", "test": {"node": "Comparison", "op": "greater", "left": {"node": "AttributeReference", "attribute": "gewicht", "subjectType": "Vondst", "source": { "snippet": "het gewicht van ten minste 4 van de geborgen vondsten van alle gevoerde boten van de Jutter" }}, "right": {"node": "Literal", "value": {"number": "1.00"}, "type": {"node": "Number", "whole": true, "decimals": 0, "sign": "unspecified"}, "source": { "snippet": "1,00" }}, "source": { "snippet": "het gewicht van ten minste 4 van de geborgen vondsten van alle gevoerde boten van de Jutter groter is dan 1,00" }}, "source": { "snippet": "het gewicht van ten minste 4 van de geborgen vondsten van alle gevoerde boten van de Jutter groter is dan 1,00" }, "sourcePath": [{"node": "RoleBinding", "factType": "berging", "role": "geborgen vondst"}]}, "initialisation": false}]} ],
+      {"node": "Rule", "name": "vondstrijk", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "vondstrijk", "subjectType": "Jutter", "source": { "snippet": "Een Jutter is vondstrijk" }}, "value": {"node": "Literal", "value": {"boolean": true}, "type": {"node": "Boolean"}, "source": { "snippet": "waar" }}, "condition": {"node": "QuantifierFold", "quantifier": "atLeast", "threshold": 4, "elementType": "Vondst", "test": {"node": "Comparison", "op": "greater", "left": {"node": "AttributeReference", "attribute": "gewicht", "subjectType": "Vondst", "source": { "snippet": "het gewicht van ten minste 4 van de geborgen vondsten van alle gevoerde boten van de Jutter" }}, "right": {"node": "Literal", "value": {"number": "1.00"}, "type": {"node": "Number", "whole": true, "decimals": 0, "sign": "unspecified"}, "source": { "snippet": "1,00" }}, "source": { "snippet": "het gewicht van ten minste 4 van de geborgen vondsten van alle gevoerde boten van de Jutter groter is dan 1,00" }}, "source": { "snippet": "het gewicht van ten minste 4 van de geborgen vondsten van alle gevoerde boten van de Jutter groter is dan 1,00" }, "sourcePath": [{"node": "RoleBinding", "factType": "berging", "role": "geborgen vondst"}]}, "kind": "characteristic"}]} ],
     "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [],
     "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": [] },
   "diagnostics": [] }|}
@@ -13345,7 +13396,7 @@ let () =
               "type": { "node": "Number", "whole": false, "decimals": 2, "sign": "unspecified" }, "source": { "snippet": "het tijdsevenredig deel" } },
             "right": { "node": "Literal", "value": { "number": "1" }, "type": { "node": "Number", "whole": true, "decimals": 0, "sign": "unspecified" }, "source": { "snippet": "1" } },
             "type": { "node": "Number", "whole": false, "decimals": 2, "sign": "unspecified" }, "source": { "snippet": "som" } },
-          "initialisation": false, "presentation": "calculation" } ] } ],
+          "kind": "attribute", "presentation": "calculation" } ] } ],
     "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [],
     "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": [] },
   "diagnostics": [] }|}
@@ -13403,12 +13454,12 @@ let () =
           "target": { "node": "AttributeReference", "attribute": "heffing", "subjectType": "Jutter", "source": { "snippet": "De heffing" } },
           "value": { "node": "Unresolved", "type": %s, "source": { "snippet": "de vondstheffing" } },
           "condition": { "node": "Unresolved", "source": { "snippet": "de vondst is geborgen" } },
-          "initialisation": false, "presentation": "calculation" } ] },
+          "kind": "attribute", "presentation": "calculation" } ] },
       { "node": "Rule", "name": "inkomen", "versions": [ {
           "validity": %s,
           "target": { "node": "AttributeReference", "attribute": "inkomen", "subjectType": "Jutter" },
           "value": { "node": "Literal", "value": { "number": "10" }, "type": %s, "source": { "snippet": "10", "line": 7 } },
-          "initialisation": false, "presentation": "equation" } ] } ],
+          "kind": "attribute", "presentation": "equation" } ] } ],
     "dayKindDefinitions": [], "objectCreations": [], "allocations": [],
     "consistencies": [
       { "node": "Consistency", "name": "inkomen is positief", "versions": [ {
@@ -13648,7 +13699,6 @@ let () =
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -13778,7 +13828,7 @@ let () =
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -13801,7 +13851,7 @@ let () =
               ],
               "type": {"node": "Text"}
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -13820,7 +13870,7 @@ let () =
               "path": [{"node": "RoleBinding", "factType": "vondstregistratie", "role": "vondst"}]
             },
             "condition": {"node": "Unresolved", "source": {"snippet": "de vondst is verjaard"}},
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -13837,7 +13887,7 @@ let () =
               "attribute": {"node": "AttributeReference", "attribute": "vakgewicht", "subjectType": "Jutter"},
               "labels": ["noord"]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -13854,7 +13904,7 @@ let () =
               "type": {"node": "Number", "whole": true, "decimals": 0, "sign": "unspecified"},
               "source": {"snippet": "de vondstheffing"}
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -13873,7 +13923,7 @@ let () =
               "dimensionSelections": [{"node": "DimensionSelection", "dimension": "kustvak", "labels": ["noord", "zuid"]}],
               "type": {"node": "Number", "whole": true, "decimals": 0, "sign": "unspecified"}
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -13919,7 +13969,7 @@ let () =
               },
               "sourceRole": {"node": "RoleBinding", "factType": "vondstregistratie", "role": "vondst"}
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -13939,7 +13989,7 @@ let () =
               "type": {"node": "Number", "whole": true, "decimals": 0, "sign": "unspecified"}
             },
             "condition": {"node": "CharacteristicCheck", "characteristic": "aangemeld", "negated": false},
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -13952,7 +14002,7 @@ let () =
             "validity": {"node": "Validity"},
             "target": {"node": "AttributeReference", "attribute": "uitkering", "subjectType": "Jutter"},
             "value": {"node": "BinderRef", "name": "x"},
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -14643,7 +14693,7 @@ let rate_frame ?(op = "times") ?(rounding_spec = "2") ~rate_t ~left ~right ~prod
             "mode": "halfAwayFromZero", "decimals": @AFR@,
             "type": { "node": "Number", "whole": false, "decimals": @AFR@, "sign": "unspecified" },
             "source": { "snippet": "het product rekenkundig afgerond" } },
-          "initialisation": false, "presentation": "calculation" } ] } ],
+          "kind": "attribute", "presentation": "calculation" } ] } ],
     "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [],
     "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": [] },
   "diagnostics": []
@@ -14770,7 +14820,7 @@ let rate_fold_frame ~left ~right =
               "type": { "node": "Number", "whole": false, "decimals": 2, "sign": "unspecified" },
               "source": { "snippet": "0,00" } },
             "source": { "snippet": "de kindertallen gevouwen tot de heffing" } },
-          "initialisation": false, "presentation": "calculation" } ] } ],
+          "kind": "attribute", "presentation": "calculation" } ] } ],
     "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [],
     "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": [] },
   "diagnostics": []
@@ -15255,7 +15305,7 @@ let () =
   let objective ident = Printf.sprintf {|{"node":"AttributeReference","attribute":"%s","subjectType":"Jutter","source":{"snippet":"%s"}}|} ident ident in
   let rule_def ident value_node precondition =
     Printf.sprintf
-      {|{"node":"Rule","name":"%s","versions":[{"validity":{"node":"Validity"},"target":%s,"value":%s%s,"initialisation":false,"presentation":"calculation"}]}|}
+      {|{"node":"Rule","name":"%s","versions":[{"validity":{"node":"Validity"},"target":%s,"value":%s%s,"kind": "attribute","presentation":"calculation"}]}|}
       ident (objective ident) value_node
       (match precondition with Some c -> {|,"condition":|} ^ c | None -> "")
   in
@@ -15335,7 +15385,7 @@ let () =
   let ref_ ident = Printf.sprintf {|{"node":"AttributeReference","attribute":"%s","subjectType":"Jutter","source":{"snippet":"%s"}}|} ident ident in
   let grand_total objective source_name =
     Printf.sprintf
-      {|{"node":"Rule","name":"%s","versions":[{"validity":{"node":"Validity"},"target":%s,"value":{"node":"Aggregation","kind":"total","arguments":[%s],"elementType":"Jutter","type":%s,"source":{"snippet":"het totaal van zijn %s"}},"initialisation":false,"presentation":"equation"}]}|}
+      {|{"node":"Rule","name":"%s","versions":[{"validity":{"node":"Validity"},"target":%s,"value":{"node":"Aggregation","kind":"total","arguments":[%s],"elementType":"Jutter","type":%s,"source":{"snippet":"het totaal van zijn %s"}},"kind": "attribute","presentation":"equation"}]}|}
       objective (ref_ objective) (ref_ source_name) number_value source_name
   in
   (* two temporal members, [a] and [b], each totalled over the asOfDate bucket *)
@@ -15377,7 +15427,7 @@ let () =
   let number_value = {|{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}|} in
   let ir ~facet ~timelines ~provisions =
     Printf.sprintf
-      {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Schouwveld","animate":false,"plural":"Schouwvelden","attributes":[{"node":"Attribute","name":"meetdatum","datatype":{"node":"Date","precision":"day"}},{"node":"Attribute","name":"waterstand","datatype":%s,"timeline":%s},{"node":"Attribute","name":"t","datatype":%s}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[%s],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"t","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"t","subjectType":"Schouwveld","source":{"snippet":"t"}},"value":{"node":"Aggregation","kind":"total","arguments":[{"node":"AttributeReference","attribute":"waterstand","subjectType":"Schouwveld","source":{"snippet":"zijn waterstand"}}],"elementType":"Schouwveld","type":%s,"source":{"snippet":"het totaal van zijn waterstand"}},"initialisation":false,"presentation":"equation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[%s],"ruleGroups":[]},"diagnostics":[]}|}
+      {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Schouwveld","plural":"Schouwvelden","attributes":[{"node":"Attribute","name":"meetdatum","datatype":{"node":"Date","precision":"day"}},{"node":"Attribute","name":"waterstand","datatype":%s,"timeline":%s},{"node":"Attribute","name":"t","datatype":%s}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[%s],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"t","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"t","subjectType":"Schouwveld","source":{"snippet":"t"}},"value":{"node":"Aggregation","kind":"total","arguments":[{"node":"AttributeReference","attribute":"waterstand","subjectType":"Schouwveld","source":{"snippet":"zijn waterstand"}}],"elementType":"Schouwveld","type":%s,"source":{"snippet":"het totaal van zijn waterstand"}},"kind": "attribute","presentation":"equation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[%s],"ruleGroups":[]},"diagnostics":[]}|}
       number_value facet number_value timelines number_value provisions
   in
   let varying =
@@ -15430,7 +15480,7 @@ let () =
   in
   let doc ~objective ~base_expr =
     Printf.sprintf
-      {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"borgtarief","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"timeline":%s},{"node":"Attribute","name":"borgdeel","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"timeline":%s}],"characteristics":[{"node":"Characteristic","name":"borgplichtig","kind":"adjectival","timeline":{"node":"TimelineFacet","granularity":"month","count":1}}]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"borgdeel van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"borgdeel","subjectType":"Jutter","source":{"snippet":"Het borgdeel van een Jutter"}},"value":{"node":"BuiltinCall","kind":"timeProportionalPart","arguments":[{"node":"AttributeReference","attribute":"borgtarief","subjectType":"Jutter","source":{"snippet":"zijn borgtarief"}}],"filter":{"node":"CharacteristicCheck","characteristic":"borgplichtig","negated":false,"source":{"snippet":"gedurende de tijd dat hij borgplichtig is"}},"granularity":"month","type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"het tijdsevenredig deel per maand van zijn borgtarief gedurende de tijd dat hij borgplichtig is"}},"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+      {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"borgtarief","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"timeline":%s},{"node":"Attribute","name":"borgdeel","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"timeline":%s}],"characteristics":[{"node":"Characteristic","name":"borgplichtig","kind":"adjectival","timeline":{"node":"TimelineFacet","granularity":"month","count":1}}]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"borgdeel van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"borgdeel","subjectType":"Jutter","source":{"snippet":"Het borgdeel van een Jutter"}},"value":{"node":"BuiltinCall","kind":"timeProportionalPart","arguments":[{"node":"AttributeReference","attribute":"borgtarief","subjectType":"Jutter","source":{"snippet":"zijn borgtarief"}}],"filter":{"node":"CharacteristicCheck","characteristic":"borgplichtig","negated":false,"source":{"snippet":"gedurende de tijd dat hij borgplichtig is"}},"granularity":"month","type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"het tijdsevenredig deel per maand van zijn borgtarief gedurende de tijd dat hij borgplichtig is"}},"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
       (facet "year" base_expr) (facet "month" objective)
   in
   let case_data van up_to =
@@ -15482,7 +15532,7 @@ let () =
   work @@ fun () ->
   let doc ?(precondition = "") lit =
     Printf.sprintf
-      {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vondst","animate":false,"plural":"Vondsten","attributes":[{"node":"Attribute","name":"gewicht","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"nonNegative"}},{"node":"Attribute","name":"strandgeld","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"strandgeld van een vondst","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"strandgeld","subjectType":"Vondst","source":{"snippet":"Het strandgeld van een Vondst"}},"value":{"node":"Binary","op":"times","left":{"node":"AttributeReference","attribute":"gewicht","subjectType":"Vondst","source":{"snippet":"zijn gewicht"}},"right":{"node":"Literal","value":{"number":"%s"},"type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"%s"}},"type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"zijn gewicht maal %s"}}%s,"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+      {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vondst","plural":"Vondsten","attributes":[{"node":"Attribute","name":"gewicht","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"nonNegative"}},{"node":"Attribute","name":"strandgeld","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"strandgeld van een vondst","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"strandgeld","subjectType":"Vondst","source":{"snippet":"Het strandgeld van een Vondst"}},"value":{"node":"Binary","op":"times","left":{"node":"AttributeReference","attribute":"gewicht","subjectType":"Vondst","source":{"snippet":"zijn gewicht"}},"right":{"node":"Literal","value":{"number":"%s"},"type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"%s"}},"type":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"},"source":{"snippet":"zijn gewicht maal %s"}}%s,"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
       lit lit lit precondition
   in
   (* V1 weighs 7, V2 weighs 6: the comparison threshold 13/2 lies between them *)
@@ -15527,7 +15577,7 @@ let () =
   work @@ fun () ->
   let ir value =
     Printf.sprintf
-      {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vondst","animate":false,"plural":"Vondsten","attributes":[{"node":"Attribute","name":"gewicht","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"herwogen","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"herwogen gewicht","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"herwogen","subjectType":"Vondst","source":{"snippet":"Het herwogen van een Vondst"}},"value":%s,"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+      {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vondst","plural":"Vondsten","attributes":[{"node":"Attribute","name":"gewicht","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"herwogen","datatype":{"node":"Number","whole":false,"decimals":2,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"herwogen gewicht","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"herwogen","subjectType":"Vondst","source":{"snippet":"Het herwogen van een Vondst"}},"value":%s,"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
       value
   in
   let third =
@@ -15579,7 +15629,7 @@ let () =
    needs "an explicit rounding", neither of which the declaration says. *)
 let () =
   work @@ fun () ->
-  let ir = {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vondst","animate":false,"plural":"Vondsten","attributes":[{"node":"Attribute","name":"sleepafstand","datatype":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"dubbele sleepafstand","datatype":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"gedeelde sleepafstand","datatype":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"dubbele sleepafstand","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"dubbele sleepafstand","subjectType":"Vondst","source":{"snippet":"De dubbele sleepafstand van een Vondst"}},"value":{"node":"Binary","op":"times","left":{"node":"AttributeReference","attribute":"sleepafstand","subjectType":"Vondst","source":{"snippet":"zijn sleepafstand"}},"right":{"node":"Literal","value":{"number":"2"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"2"}},"type":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"},"source":{"snippet":"zijn sleepafstand maal 2"}},"initialisation":false,"presentation":"calculation"}]},{"node":"Rule","name":"gedeelde sleepafstand","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"gedeelde sleepafstand","subjectType":"Vondst","source":{"snippet":"De gedeelde sleepafstand van een Vondst"}},"value":{"node":"Binary","op":"dividedBy","left":{"node":"AttributeReference","attribute":"sleepafstand","subjectType":"Vondst","source":{"snippet":"zijn sleepafstand"}},"right":{"node":"Literal","value":{"number":"4"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"4"}},"type":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"},"source":{"snippet":"zijn sleepafstand gedeeld door 4"}},"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|} in
+  let ir = {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vondst","plural":"Vondsten","attributes":[{"node":"Attribute","name":"sleepafstand","datatype":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"dubbele sleepafstand","datatype":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"gedeelde sleepafstand","datatype":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"dubbele sleepafstand","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"dubbele sleepafstand","subjectType":"Vondst","source":{"snippet":"De dubbele sleepafstand van een Vondst"}},"value":{"node":"Binary","op":"times","left":{"node":"AttributeReference","attribute":"sleepafstand","subjectType":"Vondst","source":{"snippet":"zijn sleepafstand"}},"right":{"node":"Literal","value":{"number":"2"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"2"}},"type":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"},"source":{"snippet":"zijn sleepafstand maal 2"}},"kind": "attribute","presentation":"calculation"}]},{"node":"Rule","name":"gedeelde sleepafstand","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"gedeelde sleepafstand","subjectType":"Vondst","source":{"snippet":"De gedeelde sleepafstand van een Vondst"}},"value":{"node":"Binary","op":"dividedBy","left":{"node":"AttributeReference","attribute":"sleepafstand","subjectType":"Vondst","source":{"snippet":"zijn sleepafstand"}},"right":{"node":"Literal","value":{"number":"4"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"4"}},"type":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"},"source":{"snippet":"zijn sleepafstand gedeeld door 4"}},"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|} in
   let case_data input_data duplicate shared =
     Printf.sprintf
       {|{"format":"uchar-case-v0","asOfDate":null,"input":{"instances":[{"label":"V1","objectType":"Vondst","attributes":{"sleepafstand":{"number":"%s"}},"roles":{},"characteristics":[]}],"parameters":{}},"expected":[{"kind":"attributeValue","label":"V1","attribute":"dubbele sleepafstand","value":{"number":"%s"}},{"kind":"attributeValue","label":"V1","attribute":"gedeelde sleepafstand","value":{"number":"%s"}}]}|}
@@ -15881,7 +15931,7 @@ let () =
       value_node =
     ( ident,
       Printf.sprintf
-        {|{"node": "Rule", "name": "%s", "versions": [{"validity": %s, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "Wachter", "source": {"snippet": "%s %s van een Wachter"}}, "value": %s%s, "initialisation": false, "presentation": "%s"}]}|}
+        {|{"node": "Rule", "name": "%s", "versions": [{"validity": %s, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "Wachter", "source": {"snippet": "%s %s van een Wachter"}}, "value": %s%s, "kind": "attribute", "presentation": "%s"}]}|}
         ident validity_window objective article objective value_node
         (match precondition with Some c -> {|, "condition": |} ^ c | None -> "")
         presentation_kind )
@@ -16080,12 +16130,12 @@ let () =
   let characteristic_rule ident objective precondition =
     ( ident,
       Printf.sprintf
-        {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "Wachter", "source": {"snippet": "Een Wachter is %s"}}, "value": %s, "condition": %s, "initialisation": false}]}|}
+        {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "Wachter", "source": {"snippet": "Een Wachter is %s"}}, "value": %s, "condition": %s, "kind": "characteristic"}]}|}
         ident objective objective truth precondition )
   and haven_rule ident objective value_node presentation_kind =
     ( ident,
       Printf.sprintf
-        {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "Haven", "source": {"snippet": "Het %s van een Haven"}}, "value": %s, "initialisation": false, "presentation": "%s"}]}|}
+        {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "Haven", "source": {"snippet": "Het %s van een Haven"}}, "value": %s, "kind": "attribute", "presentation": "%s"}]}|}
         ident objective objective value_node presentation_kind )
   in
   let ervaren =
@@ -16115,7 +16165,7 @@ let () =
   let doc ?(ranking = false) ?(characteristics = []) ?(haven = []) ?(werf = false)
       ?(pass_on = {|{"node": "Validity"}|}) ~quantity rule_defs =
     Printf.sprintf
-      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Wachter", "animate": true, "plural": "Wachters", "attributes": [%s], "characteristics": [%s]}, {"node": "ObjectType", "name": "Haven", "animate": false, "plural": "Havens", "attributes": [%s], "characteristics": []}, {"node": "ObjectType", "name": "Rapport", "animate": false, "plural": "Rapporten", "attributes": [%s], "characteristics": []}], "factTypes": [{"node": "FactType", "name": "opvolging", "reciprocal": false, "roles": [{"node": "Role", "name": "voorganger", "objectType": "Wachter", "plural": "voorgangers", "many": false}, {"node": "Role", "name": "opvolger", "objectType": "Wachter", "plural": "opvolgers", "many": false}]}, {"node": "FactType", "name": "maatschap", "reciprocal": false, "roles": [{"node": "Role", "name": "maatgever", "objectType": "Wachter", "plural": "maatgevers", "many": true}, {"node": "Role", "name": "leerling", "objectType": "Wachter", "plural": "leerlingen", "many": true}]}, {"node": "FactType", "name": "bezetting", "reciprocal": false, "roles": [{"node": "Role", "name": "haven", "objectType": "Haven", "plural": "havens", "many": false}, {"node": "Role", "name": "wachter", "objectType": "Wachter", "plural": "wachters", "many": true}]}, {"node": "FactType", "name": "havenrapport", "reciprocal": false, "roles": [{"node": "Role", "name": "haven", "objectType": "Haven", "plural": "havens", "many": false}, {"node": "Role", "name": "rapport", "objectType": "Rapport", "plural": "rapporten", "many": false}]}], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [%s], "dayKindDefinitions": [], "objectCreations": [{"node": "ObjectCreation", "name": "rapport van een haven", "versions": [{"createdType": "Rapport", "subject": "Haven", "assignments": [{"node": "MemberAssignment", "member": "aantal", "value": %s, "characteristic": false}], "validity": {"node": "Validity"}, "connectingRole": {"node": "RoleBinding", "factType": "havenrapport", "role": "rapport"}}]}%s], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [{"node": "FactCreation", "name": "geef door", "versions": [{"factType": "maatschap", "anchorRole": "maatgever", "targetRole": "leerling", "anchor": "Wachter", "path": [{"node": "RoleBinding", "factType": "opvolging", "role": "opvolger"}], "condition": {"node": "CharacteristicCheck", "characteristic": "ervaren", "negated": false, "source": {"snippet": "hij is ervaren"}}, "validity": %s}]}], "startPointDeterminations": [], "ruleGroups": [{"node": "RuleGroup", "name": "doorgeven", "recursive": true, "members": ["geef door"], "source": {"snippet": "doorgeven"}}%s], "prioritizedDefaults": []}, "diagnostics": []}|}
+      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Wachter", "animate": true, "plural": "Wachters", "attributes": [%s], "characteristics": [%s]}, {"node": "ObjectType", "name": "Haven", "plural": "Havens", "attributes": [%s], "characteristics": []}, {"node": "ObjectType", "name": "Rapport", "plural": "Rapporten", "attributes": [%s], "characteristics": []}], "factTypes": [{"node": "FactType", "name": "opvolging", "reciprocal": false, "roles": [{"node": "Role", "name": "voorganger", "objectType": "Wachter", "plural": "voorgangers", "many": false}, {"node": "Role", "name": "opvolger", "objectType": "Wachter", "plural": "opvolgers", "many": false}]}, {"node": "FactType", "name": "maatschap", "reciprocal": false, "roles": [{"node": "Role", "name": "maatgever", "objectType": "Wachter", "plural": "maatgevers", "many": true}, {"node": "Role", "name": "leerling", "objectType": "Wachter", "plural": "leerlingen", "many": true}]}, {"node": "FactType", "name": "bezetting", "reciprocal": false, "roles": [{"node": "Role", "name": "haven", "objectType": "Haven", "plural": "havens", "many": false}, {"node": "Role", "name": "wachter", "objectType": "Wachter", "plural": "wachters", "many": true}]}, {"node": "FactType", "name": "havenrapport", "reciprocal": false, "roles": [{"node": "Role", "name": "haven", "objectType": "Haven", "plural": "havens", "many": false}, {"node": "Role", "name": "rapport", "objectType": "Rapport", "plural": "rapporten", "many": false}]}], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [%s], "dayKindDefinitions": [], "objectCreations": [{"node": "ObjectCreation", "name": "rapport van een haven", "versions": [{"createdType": "Rapport", "subject": "Haven", "assignments": [{"node": "MemberAssignment", "member": "aantal", "value": %s, "characteristic": false}], "validity": {"node": "Validity"}, "connectingRole": {"node": "RoleBinding", "factType": "havenrapport", "role": "rapport"}}]}%s], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [{"node": "FactCreation", "name": "geef door", "versions": [{"factType": "maatschap", "anchorRole": "maatgever", "targetRole": "leerling", "anchor": "Wachter", "path": [{"node": "RoleBinding", "factType": "opvolging", "role": "opvolger"}], "condition": {"node": "CharacteristicCheck", "characteristic": "ervaren", "negated": false, "source": {"snippet": "hij is ervaren"}}, "validity": %s}]}], "startPointDeterminations": [], "ruleGroups": [{"node": "RuleGroup", "name": "doorgeven", "recursive": true, "members": ["geef door"], "source": {"snippet": "doorgeven"}}%s], "prioritizedDefaults": []}, "diagnostics": []}|}
       (if ranking then one_member "rang" else "")
       (String.concat ", " (List.map characteristic ("ervaren" :: characteristics)))
       (String.concat ", " (List.map one_member ("rapportaantal" :: haven)))
@@ -16293,11 +16343,13 @@ let () =
   in
   let gemerkt = {|{"node": "CharacteristicCheck", "characteristic": "gemerkt", "negated": false, "source": {"snippet": "gemerkt"}}|} in
   let rule ?condition ?(value_node = "") ident objective =
+    let kind = if value_node = "" then "characteristic" else "attribute" in
     Printf.sprintf
-      {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "Wachter", "source": {"snippet": "%s van een Wachter"}}, "value": %s%s, "initialisation": false%s}]}|}
+      {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "Wachter", "source": {"snippet": "%s van een Wachter"}}, "value": %s%s, "kind": "%s"%s}]}|}
       ident objective objective
       (if value_node = "" then truth else value_node)
       (match condition with Some c -> {|, "condition": |} ^ c | None -> "")
+      kind
       (if value_node = "" then "" else {|, "presentation": "calculation"|})
   in
   let merk_counts = rule ~value_node:successors "merk van een wachter" "merk" in
@@ -16700,10 +16752,10 @@ let () =
     ~ir:(three_strata_at 101) ~case_text:three_strata_case;
   (* document L, in both orders of its creations *)
   let copy =
-    {|{"node": "Rule", "name": "kopie van een boei", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "kopie", "subjectType": "Boei", "source": {"snippet": "De kopie van een Boei"}}, "value": {"node": "AttributeReference", "attribute": "nummer", "subjectType": "Boei", "source": {"snippet": "zijn nummer"}}, "initialisation": false, "presentation": "equation"}]}|}
+    {|{"node": "Rule", "name": "kopie van een boei", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "kopie", "subjectType": "Boei", "source": {"snippet": "De kopie van een Boei"}}, "value": {"node": "AttributeReference", "attribute": "nummer", "subjectType": "Boei", "source": {"snippet": "zijn nummer"}}, "kind": "attribute", "presentation": "equation"}]}|}
   and numbered =
     Printf.sprintf
-      {|{"node": "Rule", "name": "genummerd", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "genummerd", "subjectType": "Boei", "source": {"snippet": "Een Boei is genummerd"}}, "value": {"node": "Literal", "value": {"boolean": true}, "type": {"node": "Boolean"}, "source": {"snippet": "waar"}}, "condition": %s, "initialisation": false}]}|}
+      {|{"node": "Rule", "name": "genummerd", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "genummerd", "subjectType": "Boei", "source": {"snippet": "Een Boei is genummerd"}}, "value": {"node": "Literal", "value": {"boolean": true}, "type": {"node": "Boolean"}, "source": {"snippet": "waar"}}, "condition": %s, "kind": "characteristic"}]}|}
       (comparison "greater" (fetch "Boei" "nummer") (literal 0))
   in
   List.iter
@@ -16725,7 +16777,7 @@ let () =
       ("without a rule", 101, [], []) ];
   (* a closure of 102 hops, laid by a recursive fact creation *)
   let inheritance_line =
-    {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Wachter", "animate": true, "plural": "Wachters", "attributes": [{"node": "Attribute", "name": "erfvolgeraantal", "datatype": {"node": "Number", "whole": true, "decimals": 0, "sign": "unspecified"}}], "characteristics": []}], "factTypes": [{"node": "FactType", "name": "opvolging", "reciprocal": false, "roles": [{"node": "Role", "name": "voorganger", "objectType": "Wachter", "plural": "voorgangers", "many": false}, {"node": "Role", "name": "opvolger", "objectType": "Wachter", "plural": "opvolgers", "many": false}]}, {"node": "FactType", "name": "erflijn", "reciprocal": false, "roles": [{"node": "Role", "name": "erflater", "objectType": "Wachter", "plural": "erflaters", "many": true}, {"node": "Role", "name": "erfvolger", "objectType": "Wachter", "plural": "erfvolgers", "many": true}]}], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [{"node": "Rule", "name": "erfvolgeraantal van een wachter", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "erfvolgeraantal", "subjectType": "Wachter", "source": {"snippet": "Het erfvolgeraantal van een Wachter"}}, "value": {"node": "Aggregation", "kind": "count", "arguments": [{"node": "AttributeReference", "attribute": "erfvolgers", "subjectType": "Wachter", "source": {"snippet": "alle erfvolgers van de Wachter"}}], "elementType": "Wachter", "sourceRole": {"node": "RoleBinding", "factType": "erflijn", "role": "erfvolger"}, "type": {"node": "Number", "whole": true, "decimals": 0, "sign": "unspecified"}, "source": {"snippet": "het aantal erfvolgers van de Wachter"}}, "initialisation": false, "presentation": "equation"}]}], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [{"node": "FactCreation", "name": "erf de directe opvolger", "versions": [{"factType": "erflijn", "anchorRole": "erflater", "targetRole": "erfvolger", "anchor": "Wachter", "path": [{"node": "RoleBinding", "factType": "opvolging", "role": "opvolger"}], "validity": {"node": "Validity"}}]}, {"node": "FactCreation", "name": "erf de lijn door", "versions": [{"factType": "erflijn", "anchorRole": "erflater", "targetRole": "erfvolger", "anchor": "Wachter", "path": [{"node": "RoleBinding", "factType": "erflijn", "role": "erfvolger"}, {"node": "RoleBinding", "factType": "opvolging", "role": "opvolger"}], "validity": {"node": "Validity"}}]}], "startPointDeterminations": [], "ruleGroups": [{"node": "RuleGroup", "name": "erfestafette", "recursive": true, "members": ["erf de lijn door"]}]}, "diagnostics": []}|}
+    {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Wachter", "animate": true, "plural": "Wachters", "attributes": [{"node": "Attribute", "name": "erfvolgeraantal", "datatype": {"node": "Number", "whole": true, "decimals": 0, "sign": "unspecified"}}], "characteristics": []}], "factTypes": [{"node": "FactType", "name": "opvolging", "reciprocal": false, "roles": [{"node": "Role", "name": "voorganger", "objectType": "Wachter", "plural": "voorgangers", "many": false}, {"node": "Role", "name": "opvolger", "objectType": "Wachter", "plural": "opvolgers", "many": false}]}, {"node": "FactType", "name": "erflijn", "reciprocal": false, "roles": [{"node": "Role", "name": "erflater", "objectType": "Wachter", "plural": "erflaters", "many": true}, {"node": "Role", "name": "erfvolger", "objectType": "Wachter", "plural": "erfvolgers", "many": true}]}], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [{"node": "Rule", "name": "erfvolgeraantal van een wachter", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "erfvolgeraantal", "subjectType": "Wachter", "source": {"snippet": "Het erfvolgeraantal van een Wachter"}}, "value": {"node": "Aggregation", "kind": "count", "arguments": [{"node": "AttributeReference", "attribute": "erfvolgers", "subjectType": "Wachter", "source": {"snippet": "alle erfvolgers van de Wachter"}}], "elementType": "Wachter", "sourceRole": {"node": "RoleBinding", "factType": "erflijn", "role": "erfvolger"}, "type": {"node": "Number", "whole": true, "decimals": 0, "sign": "unspecified"}, "source": {"snippet": "het aantal erfvolgers van de Wachter"}}, "kind": "attribute", "presentation": "equation"}]}], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [{"node": "FactCreation", "name": "erf de directe opvolger", "versions": [{"factType": "erflijn", "anchorRole": "erflater", "targetRole": "erfvolger", "anchor": "Wachter", "path": [{"node": "RoleBinding", "factType": "opvolging", "role": "opvolger"}], "validity": {"node": "Validity"}}]}, {"node": "FactCreation", "name": "erf de lijn door", "versions": [{"factType": "erflijn", "anchorRole": "erflater", "targetRole": "erfvolger", "anchor": "Wachter", "path": [{"node": "RoleBinding", "factType": "erflijn", "role": "erfvolger"}, {"node": "RoleBinding", "factType": "opvolging", "role": "opvolger"}], "validity": {"node": "Validity"}}]}], "startPointDeterminations": [], "ruleGroups": [{"node": "RuleGroup", "name": "erfestafette", "recursive": true, "members": ["erf de lijn door"]}]}, "diagnostics": []}|}
   and inheritance_line_case =
     let wachter i =
       Printf.sprintf
@@ -16794,7 +16846,7 @@ let () =
    ligmaand and ligdag, its ligtijdstip the datum-tijd of those plus its
    liguur, ligminuut, ligseconde and ligmilliseconde. *)
 let date_with_ir =
-  {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Schuit","animate":false,"plural":"Schuiten","attributes":[{"node":"Attribute","name":"ligjaar","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"ligmaand","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"ligdag","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"liguur","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"ligminuut","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"ligseconde","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"ligmilliseconde","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"ligdatum","datatype":{"node":"Date","precision":"day"}},{"node":"Attribute","name":"ligtijdstip","datatype":{"node":"Date","precision":"millisecond"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"ligdatum","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"ligdatum","subjectType":"Schuit","source":{"snippet":"De ligdatum van een Schuit"}},"value":{"node":"BuiltinCall","kind":"dateWith","arguments":[{"node":"AttributeReference","attribute":"ligjaar","subjectType":"Schuit","source":{"snippet":"zijn ligjaar"}},{"node":"AttributeReference","attribute":"ligmaand","subjectType":"Schuit","source":{"snippet":"zijn ligmaand"}},{"node":"AttributeReference","attribute":"ligdag","subjectType":"Schuit","source":{"snippet":"zijn ligdag"}}],"type":{"node":"Date","precision":"day"},"source":{"snippet":"de datum met jaar: zijn ligjaar, maand: zijn ligmaand en dag: zijn ligdag"}},"initialisation":false,"presentation":"equation"}]},{"node":"Rule","name":"ligtijdstip","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"ligtijdstip","subjectType":"Schuit","source":{"snippet":"Het ligtijdstip van een Schuit"}},"value":{"node":"BuiltinCall","kind":"dateTimeWith","arguments":[{"node":"AttributeReference","attribute":"ligjaar","subjectType":"Schuit","source":{"snippet":"zijn ligjaar"}},{"node":"AttributeReference","attribute":"ligmaand","subjectType":"Schuit","source":{"snippet":"zijn ligmaand"}},{"node":"AttributeReference","attribute":"ligdag","subjectType":"Schuit","source":{"snippet":"zijn ligdag"}},{"node":"AttributeReference","attribute":"liguur","subjectType":"Schuit","source":{"snippet":"zijn liguur"}},{"node":"AttributeReference","attribute":"ligminuut","subjectType":"Schuit","source":{"snippet":"zijn ligminuut"}},{"node":"AttributeReference","attribute":"ligseconde","subjectType":"Schuit","source":{"snippet":"zijn ligseconde"}},{"node":"AttributeReference","attribute":"ligmilliseconde","subjectType":"Schuit","source":{"snippet":"zijn ligmilliseconde"}}],"type":{"node":"Date","precision":"millisecond"},"source":{"snippet":"de datumtijd met jaar: zijn ligjaar, maand: zijn ligmaand, dag: zijn ligdag, uur: zijn liguur, minuut: zijn ligminuut, seconde: zijn ligseconde en milliseconde: zijn ligmilliseconde"}},"initialisation":false,"presentation":"equation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+  {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Schuit","plural":"Schuiten","attributes":[{"node":"Attribute","name":"ligjaar","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"ligmaand","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"ligdag","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"liguur","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"ligminuut","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"ligseconde","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"ligmilliseconde","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"ligdatum","datatype":{"node":"Date","precision":"day"}},{"node":"Attribute","name":"ligtijdstip","datatype":{"node":"Date","precision":"millisecond"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"ligdatum","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"ligdatum","subjectType":"Schuit","source":{"snippet":"De ligdatum van een Schuit"}},"value":{"node":"BuiltinCall","kind":"dateWith","arguments":[{"node":"AttributeReference","attribute":"ligjaar","subjectType":"Schuit","source":{"snippet":"zijn ligjaar"}},{"node":"AttributeReference","attribute":"ligmaand","subjectType":"Schuit","source":{"snippet":"zijn ligmaand"}},{"node":"AttributeReference","attribute":"ligdag","subjectType":"Schuit","source":{"snippet":"zijn ligdag"}}],"type":{"node":"Date","precision":"day"},"source":{"snippet":"de datum met jaar: zijn ligjaar, maand: zijn ligmaand en dag: zijn ligdag"}},"kind": "attribute","presentation":"equation"}]},{"node":"Rule","name":"ligtijdstip","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"ligtijdstip","subjectType":"Schuit","source":{"snippet":"Het ligtijdstip van een Schuit"}},"value":{"node":"BuiltinCall","kind":"dateTimeWith","arguments":[{"node":"AttributeReference","attribute":"ligjaar","subjectType":"Schuit","source":{"snippet":"zijn ligjaar"}},{"node":"AttributeReference","attribute":"ligmaand","subjectType":"Schuit","source":{"snippet":"zijn ligmaand"}},{"node":"AttributeReference","attribute":"ligdag","subjectType":"Schuit","source":{"snippet":"zijn ligdag"}},{"node":"AttributeReference","attribute":"liguur","subjectType":"Schuit","source":{"snippet":"zijn liguur"}},{"node":"AttributeReference","attribute":"ligminuut","subjectType":"Schuit","source":{"snippet":"zijn ligminuut"}},{"node":"AttributeReference","attribute":"ligseconde","subjectType":"Schuit","source":{"snippet":"zijn ligseconde"}},{"node":"AttributeReference","attribute":"ligmilliseconde","subjectType":"Schuit","source":{"snippet":"zijn ligmilliseconde"}}],"type":{"node":"Date","precision":"millisecond"},"source":{"snippet":"de datumtijd met jaar: zijn ligjaar, maand: zijn ligmaand, dag: zijn ligdag, uur: zijn liguur, minuut: zijn ligminuut, seconde: zijn ligseconde en milliseconde: zijn ligmilliseconde"}},"kind": "attribute","presentation":"equation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
 
 let date_with_case ?(expected = "") parts =
   let names =
@@ -16929,10 +16981,10 @@ let () =
   | exception Uchar_ref.Value.Fault { code = Some "CLINGO-028"; _ } ->
       check "anchor: an aggregate that reads another variable of the enclosing rule stays refused" true
   | _ -> check "anchor: an aggregate that reads another variable of the enclosing rule stays refused" false);
-  let ir = {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vergunning","animate":false,"plural":"Vergunningen","attributes":[{"node":"Attribute","name":"ingangsdag","datatype":{"node":"Date","precision":"day"}},{"node":"Attribute","name":"tarief","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"gedeeld tarief","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[{"node":"Characteristic","name":"duurste vooraan","kind":"possessive"},{"node":"Characteristic","name":"onbekend begin","kind":"possessive"}]},{"node":"ObjectType","name":"Register","animate":false,"plural":"Registers","attributes":[{"node":"Attribute","name":"nummer","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[{"node":"FactType","name":"registerinschrijving","reciprocal":false,"roles":[{"node":"Role","name":"register","objectType":"Register","many":false},{"node":"Role","name":"vergunning","objectType":"Vergunning","plural":"vergunningen","many":true}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"gedeeld tarief","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"gedeeld tarief","subjectType":"Vergunning","source":{"snippet":"gedeeld tarief"}},"value":{"node":"Aggregation","kind":"maximum","arguments":[{"node":"AttributeReference","attribute":"tarief","subjectType":"Vergunning","source":{"snippet":"tarief"}}],"elementType":"Vergunning","filter":{"node":"Compound","quantifier":"all","threshold":0,"parts":[{"node":"IdentityCheck","anchor":"form","negated":true,"source":{"snippet":"hij is niet de Vergunning zelf"}},{"node":"Comparison","op":"equal","left":{"node":"AttributeReference","attribute":"tarief","subjectType":"Vergunning","source":{"snippet":"tarief"}},"right":{"node":"AttributeReference","attribute":"tarief","subjectType":"Vergunning","anchor":"form","source":{"snippet":"tarief"}},"source":{"snippet":"equal"}}],"source":{"snippet":"all"}},"sourcePath":[{"node":"RoleBinding","factType":"registerinschrijving","role":"register"},{"node":"RoleBinding","factType":"registerinschrijving","role":"vergunning"}],"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"maximum"}},"initialisation":false,"presentation":"calculation"}]},{"node":"Rule","name":"duurste vooraan","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"duurste vooraan","subjectType":"Vergunning","source":{"snippet":"duurste vooraan"}},"value":{"node":"Literal","value":{"boolean":true},"type":{"node":"Boolean"},"source":{"snippet":"waar"}},"condition":{"node":"QuantifierFold","quantifier":"all","elementType":"Vergunning","filter":{"node":"Comparison","op":"equal","left":{"node":"AttributeReference","attribute":"tarief","subjectType":"Vergunning","source":{"snippet":"tarief"}},"right":{"node":"Aggregation","kind":"maximum","arguments":[{"node":"AttributeReference","attribute":"tarief","subjectType":"Vergunning","source":{"snippet":"tarief"}}],"elementType":"Vergunning","anchor":"form","sourcePath":[{"node":"RoleBinding","factType":"registerinschrijving","role":"register"},{"node":"RoleBinding","factType":"registerinschrijving","role":"vergunning"}],"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"maximum"}},"source":{"snippet":"equal"}},"test":{"node":"Comparison","op":"later","left":{"node":"AttributeReference","attribute":"ingangsdag","subjectType":"Vergunning","source":{"snippet":"ingangsdag"}},"right":{"node":"AttributeReference","attribute":"ingangsdag","subjectType":"Vergunning","anchor":"form","source":{"snippet":"ingangsdag"}},"source":{"snippet":"later"}},"source":{"snippet":"alle"},"sourcePath":[{"node":"RoleBinding","factType":"registerinschrijving","role":"register"},{"node":"RoleBinding","factType":"registerinschrijving","role":"vergunning"}]},"initialisation":false}]},{"node":"Rule","name":"onbekend begin","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"onbekend begin","subjectType":"Vergunning","source":{"snippet":"onbekend begin"}},"value":{"node":"Literal","value":{"boolean":true},"type":{"node":"Boolean"},"source":{"snippet":"waar"}},"condition":{"node":"QuantifierFold","quantifier":"all","elementType":"Vergunning","filter":{"node":"IdentityCheck","anchor":"form","negated":true,"source":{"snippet":"hij is niet de Vergunning zelf"}},"test":{"node":"Predicate","kind":"empty","operand":{"node":"AttributeReference","attribute":"ingangsdag","subjectType":"Vergunning","anchor":"form","source":{"snippet":"ingangsdag"}},"negated":false,"digits":0,"source":{"snippet":"leeg"}},"source":{"snippet":"alle"},"sourcePath":[{"node":"RoleBinding","factType":"registerinschrijving","role":"register"},{"node":"RoleBinding","factType":"registerinschrijving","role":"vergunning"}]},"initialisation":false}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|} and case_text = {|{"format":"uchar-case-v0","asOfDate":null,"input":{"instances":[{"label":"R1","objectType":"Register","attributes":{},"roles":{},"characteristics":[]},{"label":"R2","objectType":"Register","attributes":{},"roles":{},"characteristics":[]},{"label":"V1","objectType":"Vergunning","attributes":{"ingangsdag":{"date":"2026-01-01"},"tarief":{"number":"10"}},"roles":{"register":["R1"]},"characteristics":[]},{"label":"V2","objectType":"Vergunning","attributes":{"ingangsdag":{"date":"2026-03-01"},"tarief":{"number":"20"}},"roles":{"register":["R1"]},"characteristics":[]},{"label":"V3","objectType":"Vergunning","attributes":{"tarief":{"number":"10"}},"roles":{"register":["R1"]},"characteristics":[]},{"label":"V4","objectType":"Vergunning","attributes":{"ingangsdag":{"date":"2026-06-01"},"tarief":{"number":"30"}},"roles":{"register":["R1"]},"characteristics":[]},{"label":"V5","objectType":"Vergunning","attributes":{"ingangsdag":{"date":"2026-02-01"},"tarief":{"number":"50"}},"roles":{"register":["R2"]},"characteristics":[]}],"parameters":{}},"expected":[{"kind":"attributeValue","label":"V1","attribute":"gedeeld tarief","value":{"number":"10"}},{"kind":"attributeEmpty","label":"V2","attribute":"gedeeld tarief"},{"kind":"attributeValue","label":"V3","attribute":"gedeeld tarief","value":{"number":"10"}},{"kind":"attributeEmpty","label":"V4","attribute":"gedeeld tarief"},{"kind":"attributeEmpty","label":"V5","attribute":"gedeeld tarief"},{"kind":"characteristicPresent","label":"V1","characteristic":"duurste vooraan"},{"kind":"characteristicPresent","label":"V2","characteristic":"duurste vooraan"},{"kind":"characteristicAbsent","label":"V3","characteristic":"duurste vooraan"},{"kind":"characteristicAbsent","label":"V4","characteristic":"duurste vooraan"},{"kind":"characteristicAbsent","label":"V5","characteristic":"duurste vooraan"},{"kind":"characteristicAbsent","label":"V1","characteristic":"onbekend begin"},{"kind":"characteristicAbsent","label":"V2","characteristic":"onbekend begin"},{"kind":"characteristicPresent","label":"V3","characteristic":"onbekend begin"},{"kind":"characteristicAbsent","label":"V4","characteristic":"onbekend begin"},{"kind":"characteristicPresent","label":"V5","characteristic":"onbekend begin"},{"kind":"consistent"}]}|} in
+  let ir = {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vergunning","plural":"Vergunningen","attributes":[{"node":"Attribute","name":"ingangsdag","datatype":{"node":"Date","precision":"day"}},{"node":"Attribute","name":"tarief","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"gedeeld tarief","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[{"node":"Characteristic","name":"duurste vooraan","kind":"possessive"},{"node":"Characteristic","name":"onbekend begin","kind":"possessive"}]},{"node":"ObjectType","name":"Register","plural":"Registers","attributes":[{"node":"Attribute","name":"nummer","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[{"node":"FactType","name":"registerinschrijving","reciprocal":false,"roles":[{"node":"Role","name":"register","objectType":"Register","many":false},{"node":"Role","name":"vergunning","objectType":"Vergunning","plural":"vergunningen","many":true}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"gedeeld tarief","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"gedeeld tarief","subjectType":"Vergunning","source":{"snippet":"gedeeld tarief"}},"value":{"node":"Aggregation","kind":"maximum","arguments":[{"node":"AttributeReference","attribute":"tarief","subjectType":"Vergunning","source":{"snippet":"tarief"}}],"elementType":"Vergunning","filter":{"node":"Compound","quantifier":"all","threshold":0,"parts":[{"node":"IdentityCheck","anchor":"form","negated":true,"source":{"snippet":"hij is niet de Vergunning zelf"}},{"node":"Comparison","op":"equal","left":{"node":"AttributeReference","attribute":"tarief","subjectType":"Vergunning","source":{"snippet":"tarief"}},"right":{"node":"AttributeReference","attribute":"tarief","subjectType":"Vergunning","anchor":"form","source":{"snippet":"tarief"}},"source":{"snippet":"equal"}}],"source":{"snippet":"all"}},"sourcePath":[{"node":"RoleBinding","factType":"registerinschrijving","role":"register"},{"node":"RoleBinding","factType":"registerinschrijving","role":"vergunning"}],"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"maximum"}},"kind": "attribute","presentation":"calculation"}]},{"node":"Rule","name":"duurste vooraan","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"duurste vooraan","subjectType":"Vergunning","source":{"snippet":"duurste vooraan"}},"value":{"node":"Literal","value":{"boolean":true},"type":{"node":"Boolean"},"source":{"snippet":"waar"}},"condition":{"node":"QuantifierFold","quantifier":"all","elementType":"Vergunning","filter":{"node":"Comparison","op":"equal","left":{"node":"AttributeReference","attribute":"tarief","subjectType":"Vergunning","source":{"snippet":"tarief"}},"right":{"node":"Aggregation","kind":"maximum","arguments":[{"node":"AttributeReference","attribute":"tarief","subjectType":"Vergunning","source":{"snippet":"tarief"}}],"elementType":"Vergunning","anchor":"form","sourcePath":[{"node":"RoleBinding","factType":"registerinschrijving","role":"register"},{"node":"RoleBinding","factType":"registerinschrijving","role":"vergunning"}],"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"maximum"}},"source":{"snippet":"equal"}},"test":{"node":"Comparison","op":"later","left":{"node":"AttributeReference","attribute":"ingangsdag","subjectType":"Vergunning","source":{"snippet":"ingangsdag"}},"right":{"node":"AttributeReference","attribute":"ingangsdag","subjectType":"Vergunning","anchor":"form","source":{"snippet":"ingangsdag"}},"source":{"snippet":"later"}},"source":{"snippet":"alle"},"sourcePath":[{"node":"RoleBinding","factType":"registerinschrijving","role":"register"},{"node":"RoleBinding","factType":"registerinschrijving","role":"vergunning"}]},"kind": "characteristic"}]},{"node":"Rule","name":"onbekend begin","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"onbekend begin","subjectType":"Vergunning","source":{"snippet":"onbekend begin"}},"value":{"node":"Literal","value":{"boolean":true},"type":{"node":"Boolean"},"source":{"snippet":"waar"}},"condition":{"node":"QuantifierFold","quantifier":"all","elementType":"Vergunning","filter":{"node":"IdentityCheck","anchor":"form","negated":true,"source":{"snippet":"hij is niet de Vergunning zelf"}},"test":{"node":"Predicate","kind":"empty","operand":{"node":"AttributeReference","attribute":"ingangsdag","subjectType":"Vergunning","anchor":"form","source":{"snippet":"ingangsdag"}},"negated":false,"digits":0,"source":{"snippet":"leeg"}},"source":{"snippet":"alle"},"sourcePath":[{"node":"RoleBinding","factType":"registerinschrijving","role":"register"},{"node":"RoleBinding","factType":"registerinschrijving","role":"vergunning"}]},"kind": "characteristic"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|} and case_text = {|{"format":"uchar-case-v0","asOfDate":null,"input":{"instances":[{"label":"R1","objectType":"Register","attributes":{},"roles":{},"characteristics":[]},{"label":"R2","objectType":"Register","attributes":{},"roles":{},"characteristics":[]},{"label":"V1","objectType":"Vergunning","attributes":{"ingangsdag":{"date":"2026-01-01"},"tarief":{"number":"10"}},"roles":{"register":["R1"]},"characteristics":[]},{"label":"V2","objectType":"Vergunning","attributes":{"ingangsdag":{"date":"2026-03-01"},"tarief":{"number":"20"}},"roles":{"register":["R1"]},"characteristics":[]},{"label":"V3","objectType":"Vergunning","attributes":{"tarief":{"number":"10"}},"roles":{"register":["R1"]},"characteristics":[]},{"label":"V4","objectType":"Vergunning","attributes":{"ingangsdag":{"date":"2026-06-01"},"tarief":{"number":"30"}},"roles":{"register":["R1"]},"characteristics":[]},{"label":"V5","objectType":"Vergunning","attributes":{"ingangsdag":{"date":"2026-02-01"},"tarief":{"number":"50"}},"roles":{"register":["R2"]},"characteristics":[]}],"parameters":{}},"expected":[{"kind":"attributeValue","label":"V1","attribute":"gedeeld tarief","value":{"number":"10"}},{"kind":"attributeEmpty","label":"V2","attribute":"gedeeld tarief"},{"kind":"attributeValue","label":"V3","attribute":"gedeeld tarief","value":{"number":"10"}},{"kind":"attributeEmpty","label":"V4","attribute":"gedeeld tarief"},{"kind":"attributeEmpty","label":"V5","attribute":"gedeeld tarief"},{"kind":"characteristicPresent","label":"V1","characteristic":"duurste vooraan"},{"kind":"characteristicPresent","label":"V2","characteristic":"duurste vooraan"},{"kind":"characteristicAbsent","label":"V3","characteristic":"duurste vooraan"},{"kind":"characteristicAbsent","label":"V4","characteristic":"duurste vooraan"},{"kind":"characteristicAbsent","label":"V5","characteristic":"duurste vooraan"},{"kind":"characteristicAbsent","label":"V1","characteristic":"onbekend begin"},{"kind":"characteristicAbsent","label":"V2","characteristic":"onbekend begin"},{"kind":"characteristicPresent","label":"V3","characteristic":"onbekend begin"},{"kind":"characteristicAbsent","label":"V4","characteristic":"onbekend begin"},{"kind":"characteristicPresent","label":"V5","characteristic":"onbekend begin"},{"kind":"consistent"}]}|} in
   ref_matches ~name:"anchor: equality, anchored fold, leeg test" ~ir ~case_text;
   clingo_matches ~name:"anchor: equality, anchored fold, leeg test" ~ir ~case_text;
-  let ir = {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vergunning","animate":false,"plural":"Vergunningen","attributes":[{"node":"Attribute","name":"ingangsdag","datatype":{"node":"Date","precision":"day"}},{"node":"Attribute","name":"tarief","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"gedeeld tarief","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[]},{"node":"ObjectType","name":"Register","animate":false,"plural":"Registers","attributes":[{"node":"Attribute","name":"nummer","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[{"node":"FactType","name":"registerinschrijving","reciprocal":false,"roles":[{"node":"Role","name":"register","objectType":"Register","many":false},{"node":"Role","name":"vergunning","objectType":"Vergunning","plural":"vergunningen","many":true}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"gedeeld tarief","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"gedeeld tarief","subjectType":"Vergunning","source":{"snippet":"gedeeld tarief"}},"value":{"node":"Aggregation","kind":"maximum","arguments":[{"node":"AttributeReference","attribute":"tarief","subjectType":"Vergunning","source":{"snippet":"tarief"}}],"elementType":"Vergunning","filter":{"node":"Compound","quantifier":"atLeast","threshold":1,"parts":[{"node":"IdentityCheck","anchor":"form","negated":true,"source":{"snippet":"hij is niet de Vergunning zelf"}},{"node":"Comparison","op":"equal","left":{"node":"AttributeReference","attribute":"tarief","subjectType":"Vergunning","source":{"snippet":"tarief"}},"right":{"node":"AttributeReference","attribute":"tarief","subjectType":"Vergunning","anchor":"form","source":{"snippet":"tarief"}},"source":{"snippet":"equal"}}],"source":{"snippet":"atLeast"}},"sourcePath":[{"node":"RoleBinding","factType":"registerinschrijving","role":"register"},{"node":"RoleBinding","factType":"registerinschrijving","role":"vergunning"}],"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"maximum"}},"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|} and case_text = {|{"format":"uchar-case-v0","asOfDate":null,"input":{"instances":[{"label":"R1","objectType":"Register","attributes":{},"roles":{},"characteristics":[]},{"label":"R2","objectType":"Register","attributes":{},"roles":{},"characteristics":[]},{"label":"V1","objectType":"Vergunning","attributes":{"ingangsdag":{"date":"2026-01-01"},"tarief":{"number":"10"}},"roles":{"register":["R1"]},"characteristics":[]},{"label":"V2","objectType":"Vergunning","attributes":{"ingangsdag":{"date":"2026-03-01"},"tarief":{"number":"20"}},"roles":{"register":["R1"]},"characteristics":[]},{"label":"V3","objectType":"Vergunning","attributes":{"tarief":{"number":"10"}},"roles":{"register":["R1"]},"characteristics":[]},{"label":"V4","objectType":"Vergunning","attributes":{"ingangsdag":{"date":"2026-06-01"},"tarief":{"number":"30"}},"roles":{"register":["R1"]},"characteristics":[]},{"label":"V5","objectType":"Vergunning","attributes":{"ingangsdag":{"date":"2026-02-01"},"tarief":{"number":"50"}},"roles":{"register":["R2"]},"characteristics":[]}],"parameters":{}},"expected":[{"kind":"attributeValue","label":"V1","attribute":"gedeeld tarief","value":{"number":"30"}},{"kind":"attributeValue","label":"V2","attribute":"gedeeld tarief","value":{"number":"30"}},{"kind":"attributeValue","label":"V3","attribute":"gedeeld tarief","value":{"number":"30"}},{"kind":"attributeValue","label":"V4","attribute":"gedeeld tarief","value":{"number":"30"}},{"kind":"attributeValue","label":"V5","attribute":"gedeeld tarief","value":{"number":"50"}},{"kind":"consistent"}]}|} in
+  let ir = {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Vergunning","plural":"Vergunningen","attributes":[{"node":"Attribute","name":"ingangsdag","datatype":{"node":"Date","precision":"day"}},{"node":"Attribute","name":"tarief","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"gedeeld tarief","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[]},{"node":"ObjectType","name":"Register","plural":"Registers","attributes":[{"node":"Attribute","name":"nummer","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[]}],"factTypes":[{"node":"FactType","name":"registerinschrijving","reciprocal":false,"roles":[{"node":"Role","name":"register","objectType":"Register","many":false},{"node":"Role","name":"vergunning","objectType":"Vergunning","plural":"vergunningen","many":true}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"gedeeld tarief","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"gedeeld tarief","subjectType":"Vergunning","source":{"snippet":"gedeeld tarief"}},"value":{"node":"Aggregation","kind":"maximum","arguments":[{"node":"AttributeReference","attribute":"tarief","subjectType":"Vergunning","source":{"snippet":"tarief"}}],"elementType":"Vergunning","filter":{"node":"Compound","quantifier":"atLeast","threshold":1,"parts":[{"node":"IdentityCheck","anchor":"form","negated":true,"source":{"snippet":"hij is niet de Vergunning zelf"}},{"node":"Comparison","op":"equal","left":{"node":"AttributeReference","attribute":"tarief","subjectType":"Vergunning","source":{"snippet":"tarief"}},"right":{"node":"AttributeReference","attribute":"tarief","subjectType":"Vergunning","anchor":"form","source":{"snippet":"tarief"}},"source":{"snippet":"equal"}}],"source":{"snippet":"atLeast"}},"sourcePath":[{"node":"RoleBinding","factType":"registerinschrijving","role":"register"},{"node":"RoleBinding","factType":"registerinschrijving","role":"vergunning"}],"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"maximum"}},"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|} and case_text = {|{"format":"uchar-case-v0","asOfDate":null,"input":{"instances":[{"label":"R1","objectType":"Register","attributes":{},"roles":{},"characteristics":[]},{"label":"R2","objectType":"Register","attributes":{},"roles":{},"characteristics":[]},{"label":"V1","objectType":"Vergunning","attributes":{"ingangsdag":{"date":"2026-01-01"},"tarief":{"number":"10"}},"roles":{"register":["R1"]},"characteristics":[]},{"label":"V2","objectType":"Vergunning","attributes":{"ingangsdag":{"date":"2026-03-01"},"tarief":{"number":"20"}},"roles":{"register":["R1"]},"characteristics":[]},{"label":"V3","objectType":"Vergunning","attributes":{"tarief":{"number":"10"}},"roles":{"register":["R1"]},"characteristics":[]},{"label":"V4","objectType":"Vergunning","attributes":{"ingangsdag":{"date":"2026-06-01"},"tarief":{"number":"30"}},"roles":{"register":["R1"]},"characteristics":[]},{"label":"V5","objectType":"Vergunning","attributes":{"ingangsdag":{"date":"2026-02-01"},"tarief":{"number":"50"}},"roles":{"register":["R2"]},"characteristics":[]}],"parameters":{}},"expected":[{"kind":"attributeValue","label":"V1","attribute":"gedeeld tarief","value":{"number":"30"}},{"kind":"attributeValue","label":"V2","attribute":"gedeeld tarief","value":{"number":"30"}},{"kind":"attributeValue","label":"V3","attribute":"gedeeld tarief","value":{"number":"30"}},{"kind":"attributeValue","label":"V4","attribute":"gedeeld tarief","value":{"number":"30"}},{"kind":"attributeValue","label":"V5","attribute":"gedeeld tarief","value":{"number":"50"}},{"kind":"consistent"}]}|} in
   ref_matches ~name:"anchor: a counting composite in the filter" ~ir ~case_text;
   let doc, case = load_pair ~ir ~case_text in
   match translate doc case with
@@ -16952,7 +17004,7 @@ let () =
    date, so no golden or red case can hold the refusal; it is pinned here. *)
 let () =
   work @@ fun () ->
-  let ir = {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Schuit","animate":false,"plural":"Schuiten","attributes":[{"node":"Attribute","name":"paasjaar","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"paasdag","datatype":{"node":"Date","precision":"day"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"paasdag","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"paasdag","subjectType":"Schuit","source":{"snippet":"De paasdag van een Schuit"}},"value":{"node":"BuiltinCall","kind":"easterSunday","arguments":[{"node":"AttributeReference","attribute":"paasjaar","subjectType":"Schuit","source":{"snippet":"zijn paasjaar"}}],"type":{"node":"Date","precision":"day"},"source":{"snippet":"de eerste paasdag van zijn paasjaar"}},"initialisation":false,"presentation":"equation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|} in
+  let ir = {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Schuit","plural":"Schuiten","attributes":[{"node":"Attribute","name":"paasjaar","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"paasdag","datatype":{"node":"Date","precision":"day"}}],"characteristics":[]}],"factTypes":[],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"paasdag","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"paasdag","subjectType":"Schuit","source":{"snippet":"De paasdag van een Schuit"}},"value":{"node":"BuiltinCall","kind":"easterSunday","arguments":[{"node":"AttributeReference","attribute":"paasjaar","subjectType":"Schuit","source":{"snippet":"zijn paasjaar"}}],"type":{"node":"Date","precision":"day"},"source":{"snippet":"de eerste paasdag van zijn paasjaar"}},"kind": "attribute","presentation":"equation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|} in
   let case_text =
     {|{ "format": "uchar-case-v0", "asOfDate": null,
   "input": { "instances": [ { "label": "S1", "objectType": "Schuit",
@@ -17006,7 +17058,7 @@ let () =
    channel with this code. Until this card the witness read as EF-006. *)
 let () =
   work @@ fun () ->
-  let ir = {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Ploeg","animate":false,"plural":"Ploegen","attributes":[{"node":"Attribute","name":"wachttal","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[{"node":"Characteristic","name":"inzetbaar","kind":"adjectival"}]},{"node":"ObjectType","name":"Strandwacht","animate":true,"plural":"Strandwachten","attributes":[{"node":"Attribute","name":"keurpunten","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"keuringen","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[{"node":"Characteristic","name":"gekeurd","kind":"adjectival"}]}],"factTypes":[{"node":"FactType","name":"ploegindeling","reciprocal":false,"roles":[{"node":"Role","name":"ploeg","objectType":"Ploeg","many":false},{"node":"Role","name":"wacht","objectType":"Strandwacht","plural":"wachten","many":true}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"inzetbaar bij keurgemiddelde","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"inzetbaar","subjectType":"Ploeg","source":{"snippet":"Een Ploeg is inzetbaar"}},"value":{"node":"Literal","value":{"boolean":true},"type":{"node":"Boolean"},"source":{"snippet":"waar"}},"condition":{"node":"QuantifierFold","quantifier":"all","elementType":"Strandwacht","test":{"node":"Compound","quantifier":"all","threshold":0,"parts":[{"node":"CharacteristicCheck","characteristic":"gekeurd","negated":false,"source":{"snippet":"hij is gekeurd"}},{"node":"Comparison","op":"greater","left":{"node":"Binary","op":"dividedBy","left":{"node":"AttributeReference","attribute":"keurpunten","subjectType":"Strandwacht","source":{"snippet":"zijn keurpunten"}},"right":{"node":"AttributeReference","attribute":"keuringen","subjectType":"Strandwacht","source":{"snippet":"zijn keuringen"}},"type":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"},"source":{"snippet":"zijn keurpunten gedeeld door zijn keuringen"}},"right":{"node":"Literal","value":{"number":"6"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"6"}},"source":{"snippet":"zijn keurpunten gedeeld door zijn keuringen is groter dan 6"}}],"source":{"snippet":"hij aan alle volgende voorwaarden voldoet"}},"source":{"snippet":"alle wachten van de Ploeg aan alle volgende voorwaarden voldoen"},"sourceRole":{"node":"RoleBinding","factType":"ploegindeling","role":"wacht"}},"initialisation":false}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|} in
+  let ir = {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Ploeg","plural":"Ploegen","attributes":[{"node":"Attribute","name":"wachttal","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[{"node":"Characteristic","name":"inzetbaar","kind":"adjectival"}]},{"node":"ObjectType","name":"Strandwacht","animate":true,"plural":"Strandwachten","attributes":[{"node":"Attribute","name":"keurpunten","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}},{"node":"Attribute","name":"keuringen","datatype":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"}}],"characteristics":[{"node":"Characteristic","name":"gekeurd","kind":"adjectival"}]}],"factTypes":[{"node":"FactType","name":"ploegindeling","reciprocal":false,"roles":[{"node":"Role","name":"ploeg","objectType":"Ploeg","many":false},{"node":"Role","name":"wacht","objectType":"Strandwacht","plural":"wachten","many":true}]}],"parameters":[],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"inzetbaar bij keurgemiddelde","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"inzetbaar","subjectType":"Ploeg","source":{"snippet":"Een Ploeg is inzetbaar"}},"value":{"node":"Literal","value":{"boolean":true},"type":{"node":"Boolean"},"source":{"snippet":"waar"}},"condition":{"node":"QuantifierFold","quantifier":"all","elementType":"Strandwacht","test":{"node":"Compound","quantifier":"all","threshold":0,"parts":[{"node":"CharacteristicCheck","characteristic":"gekeurd","negated":false,"source":{"snippet":"hij is gekeurd"}},{"node":"Comparison","op":"greater","left":{"node":"Binary","op":"dividedBy","left":{"node":"AttributeReference","attribute":"keurpunten","subjectType":"Strandwacht","source":{"snippet":"zijn keurpunten"}},"right":{"node":"AttributeReference","attribute":"keuringen","subjectType":"Strandwacht","source":{"snippet":"zijn keuringen"}},"type":{"node":"Number","whole":false,"decimals":0,"sign":"unspecified"},"source":{"snippet":"zijn keurpunten gedeeld door zijn keuringen"}},"right":{"node":"Literal","value":{"number":"6"},"type":{"node":"Number","whole":true,"decimals":0,"sign":"unspecified"},"source":{"snippet":"6"}},"source":{"snippet":"zijn keurpunten gedeeld door zijn keuringen is groter dan 6"}}],"source":{"snippet":"hij aan alle volgende voorwaarden voldoet"}},"source":{"snippet":"alle wachten van de Ploeg aan alle volgende voorwaarden voldoen"},"sourceRole":{"node":"RoleBinding","factType":"ploegindeling","role":"wacht"}},"kind": "characteristic"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|} in
   List.iter
     (fun (variant, case_text) ->
       let name = "a non-exact division in a condition, " ^ variant in
@@ -17041,7 +17093,7 @@ let () =
   in
   let ir value =
     Printf.sprintf
-      {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"derdetotaal","datatype":%s}],"characteristics":[]}],"factTypes":[],"parameters":[{"node":"Parameter","name":"kindertallen","datatype":{"node":"ListType","element":%s}}],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"derdetotaal van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"derdetotaal","subjectType":"Jutter","source":{"snippet":"Het derdetotaal van een Jutter"}},"value":%s,"initialisation":false,"presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
+      {|{"format":"uchar-ir-v1","model":{"objectTypes":[{"node":"ObjectType","name":"Jutter","animate":true,"plural":"Jutters","attributes":[{"node":"Attribute","name":"derdetotaal","datatype":%s}],"characteristics":[]}],"factTypes":[],"parameters":[{"node":"Parameter","name":"kindertallen","datatype":{"node":"ListType","element":%s}}],"domains":[],"unitSystems":[],"dimensions":[],"timelines":[],"dayKinds":[]},"rules":{"rules":[{"node":"Rule","name":"derdetotaal van een jutter","versions":[{"validity":{"node":"Validity"},"target":{"node":"AttributeReference","attribute":"derdetotaal","subjectType":"Jutter","source":{"snippet":"Het derdetotaal van een Jutter"}},"value":%s,"kind": "attribute","presentation":"calculation"}]}],"dayKindDefinitions":[],"objectCreations":[],"allocations":[],"consistencies":[],"uniquenesses":[],"factCreations":[],"startPointDeterminations":[],"ruleGroups":[]},"diagnostics":[]}|}
       number2 whole value
   in
   let case_data elements expected =
@@ -17114,7 +17166,7 @@ let () =
   in
   let doc ~timeline_target value_node =
     Printf.sprintf
-      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Jutter", "animate": true, "plural": "Jutters", "attributes": [{"node": "Attribute", "name": "strandloon", "datatype": %s%s}, {"node": "Attribute", "name": "stormtoeslag", "datatype": %s%s}, {"node": "Attribute", "name": "uitkomst", "datatype": %s%s}], "characteristics": []}, {"node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten", "attributes": [{"node": "Attribute", "name": "opbrengst", "datatype": %s%s}], "characteristics": []}], "factTypes": [{"node": "FactType", "name": "aanmelding", "reciprocal": false, "roles": [{"node": "Role", "name": "aanmeldende jutter", "objectType": "Jutter", "many": false}, {"node": "Role", "name": "vondst", "objectType": "Vondst", "plural": "vondsten", "many": true}]}], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [{"node": "Rule", "name": "uitkomst van een jutter", "versions": [{"validity": {"node": "Validity"}, "target": %s, "value": %s, "initialisation": false, "presentation": "calculation"}]}], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": []}, "diagnostics": []}|}
+      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Jutter", "animate": true, "plural": "Jutters", "attributes": [{"node": "Attribute", "name": "strandloon", "datatype": %s%s}, {"node": "Attribute", "name": "stormtoeslag", "datatype": %s%s}, {"node": "Attribute", "name": "uitkomst", "datatype": %s%s}], "characteristics": []}, {"node": "ObjectType", "name": "Vondst", "plural": "Vondsten", "attributes": [{"node": "Attribute", "name": "opbrengst", "datatype": %s%s}], "characteristics": []}], "factTypes": [{"node": "FactType", "name": "aanmelding", "reciprocal": false, "roles": [{"node": "Role", "name": "aanmeldende jutter", "objectType": "Jutter", "many": false}, {"node": "Role", "name": "vondst", "objectType": "Vondst", "plural": "vondsten", "many": true}]}], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [{"node": "Rule", "name": "uitkomst van een jutter", "versions": [{"validity": {"node": "Validity"}, "target": %s, "value": %s, "kind": "attribute", "presentation": "calculation"}]}], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": []}, "diagnostics": []}|}
       number_value monthly number_value monthly number_value
       (if timeline_target then monthly else "")
       number_value monthly (read "uitkomst" "Jutter") value_node
@@ -17160,7 +17212,7 @@ let () =
   let drijvend = {|{"node": "CharacteristicCheck", "characteristic": "drijvend", "negated": false, "source": {"snippet": "drijvend"}}|} in
   let doc ~target ~value ~condition =
     Printf.sprintf
-      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Jutter", "animate": true, "plural": "Jutters", "attributes": [{"node": "Attribute", "name": "teller", "datatype": %s}, {"node": "Attribute", "name": "loon", "datatype": %s, %s}, {"node": "Attribute", "name": "dagwaarde", "datatype": %s, %s}], "characteristics": [{"node": "Characteristic", "name": "actief", "kind": "adjectival", %s}]}, {"node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten", "attributes": [{"node": "Attribute", "name": "punten", "datatype": %s}], "characteristics": [{"node": "Characteristic", "name": "drijvend", "kind": "adjectival", %s}]}], "factTypes": [{"node": "FactType", "name": "aanmelding", "reciprocal": false, "roles": [{"node": "Role", "name": "aanmeldende jutter", "objectType": "Jutter", "many": false}, {"node": "Role", "name": "vondst", "objectType": "Vondst", "plural": "vondsten", "many": true}]}], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [{"node": "Rule", "name": "r", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "%s", "source": {"snippet": "de %s"}}, "value": %s%s, "initialisation": false, "presentation": "calculation"}]}], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": []}, "diagnostics": []}|}
+      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Jutter", "animate": true, "plural": "Jutters", "attributes": [{"node": "Attribute", "name": "teller", "datatype": %s}, {"node": "Attribute", "name": "loon", "datatype": %s, %s}, {"node": "Attribute", "name": "dagwaarde", "datatype": %s, %s}], "characteristics": [{"node": "Characteristic", "name": "actief", "kind": "adjectival", %s}]}, {"node": "ObjectType", "name": "Vondst", "plural": "Vondsten", "attributes": [{"node": "Attribute", "name": "punten", "datatype": %s}], "characteristics": [{"node": "Characteristic", "name": "drijvend", "kind": "adjectival", %s}]}], "factTypes": [{"node": "FactType", "name": "aanmelding", "reciprocal": false, "roles": [{"node": "Role", "name": "aanmeldende jutter", "objectType": "Jutter", "many": false}, {"node": "Role", "name": "vondst", "objectType": "Vondst", "plural": "vondsten", "many": true}]}], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [{"node": "Rule", "name": "r", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "%s", "source": {"snippet": "de %s"}}, "value": %s%s, "kind": "attribute", "presentation": "calculation"}]}], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": []}, "diagnostics": []}|}
       number_value number_value daily number_value daily daily number_value daily (fst target) (snd target) (fst target)
       value
       (match condition with None -> "" | Some c -> ", \"condition\": " ^ c)
@@ -17230,7 +17282,7 @@ let () =
   let n = 451 in
   let schakel i =
     Printf.sprintf
-      {|{"node": "ObjectType", "name": "Schakel%d", "animate": false, "plural": "Schakels%d", "attributes": [], "characteristics": [%s]}|}
+      {|{"node": "ObjectType", "name": "Schakel%d", "plural": "Schakels%d", "attributes": [], "characteristics": [%s]}|}
       i i
       (if i = n then {|{"node": "Characteristic", "name": "bereikt", "kind": "adjectival"}|} else "")
   and koppeling i =
@@ -17268,7 +17320,7 @@ let () =
   let number_value = {|{"node": "Number", "whole": true, "decimals": 0, "sign": "unspecified"}|} in
   let ir =
     Printf.sprintf
-      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten", "attributes": [{"node": "Attribute", "name": "gewicht", "datatype": %s}, {"node": "Attribute", "name": "wortelmaat", "datatype": %s}], "characteristics": []}], "factTypes": [], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [{"node": "Rule", "name": "wortelmaat van een vondst", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "wortelmaat", "subjectType": "Vondst", "source": {"snippet": "De wortelmaat van een Vondst"}}, "value": {"node": "Rounding", "base": {"node": "BuiltinCall", "kind": "squareRoot", "arguments": [{"node": "AttributeReference", "attribute": "gewicht", "subjectType": "Vondst", "source": {"snippet": "zijn gewicht"}}], "type": {"node": "Number", "whole": false, "decimals": 0, "sign": "nonNegative"}, "source": {"snippet": "de wortel van zijn gewicht"}}, "mode": "halfAwayFromZero", "decimals": 0, "type": {"node": "Number", "whole": true, "decimals": 0, "sign": "nonNegative"}, "source": {"snippet": "de wortel van zijn gewicht rekenkundig afgerond op 0 decimalen"}}, "initialisation": false, "presentation": "calculation"}]}], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": []}, "diagnostics": []}|}
+      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Vondst", "plural": "Vondsten", "attributes": [{"node": "Attribute", "name": "gewicht", "datatype": %s}, {"node": "Attribute", "name": "wortelmaat", "datatype": %s}], "characteristics": []}], "factTypes": [], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [{"node": "Rule", "name": "wortelmaat van een vondst", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "wortelmaat", "subjectType": "Vondst", "source": {"snippet": "De wortelmaat van een Vondst"}}, "value": {"node": "Rounding", "base": {"node": "BuiltinCall", "kind": "squareRoot", "arguments": [{"node": "AttributeReference", "attribute": "gewicht", "subjectType": "Vondst", "source": {"snippet": "zijn gewicht"}}], "type": {"node": "Number", "whole": false, "decimals": 0, "sign": "nonNegative"}, "source": {"snippet": "de wortel van zijn gewicht"}}, "mode": "halfAwayFromZero", "decimals": 0, "type": {"node": "Number", "whole": true, "decimals": 0, "sign": "nonNegative"}, "source": {"snippet": "de wortel van zijn gewicht rekenkundig afgerond op 0 decimalen"}}, "kind": "attribute", "presentation": "calculation"}]}], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": []}, "diagnostics": []}|}
       number_value number_value
   and case_text =
     {|{"format": "uchar-case-v0", "asOfDate": null, "input": {"instances": [{"label": "V1", "objectType": "Vondst", "attributes": {"gewicht": {"number": "10"}}, "roles": {}, "characteristics": []}], "parameters": {}}, "expected": [{"kind": "attributeValue", "label": "V1", "attribute": "wortelmaat", "value": {"number": "3"}}]}|}
@@ -17298,7 +17350,7 @@ let () =
   in
   let doc value_node =
     Printf.sprintf
-      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Jutter", "animate": true, "plural": "Jutters", "attributes": [{"node": "Attribute", "name": "naam", "datatype": %s}, {"node": "Attribute", "name": "strand", "datatype": %s}, {"node": "Attribute", "name": "groet", "datatype": %s}], "characteristics": []}], "factTypes": [], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [{"node": "Rule", "name": "groet van een jutter", "versions": [{"validity": {"node": "Validity"}, "target": %s, "value": %s, "initialisation": false, "presentation": "calculation"}]}], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": []}, "diagnostics": []}|}
+      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Jutter", "animate": true, "plural": "Jutters", "attributes": [{"node": "Attribute", "name": "naam", "datatype": %s}, {"node": "Attribute", "name": "strand", "datatype": %s}, {"node": "Attribute", "name": "groet", "datatype": %s}], "characteristics": []}], "factTypes": [], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [{"node": "Rule", "name": "groet van een jutter", "versions": [{"validity": {"node": "Validity"}, "target": %s, "value": %s, "kind": "attribute", "presentation": "calculation"}]}], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": []}, "diagnostics": []}|}
       text_type text_type text_type (read "groet") value_node
   in
   let composition =
@@ -17340,7 +17392,7 @@ let () =
    where the other does not give two stable models; one that holds where it
    does not gives none, with or without the guard constraint. *)
 let unique_model_rule ~name ~unless =
-  {|{ "node": "Rule", "name": "|} ^ name ^ {|", "versions": [ { "initialisation": false,
+  {|{ "node": "Rule", "name": "|} ^ name ^ {|", "versions": [ { "kind": "characteristic",
         "target": { "node": "AttributeReference", "attribute": "|} ^ name
   ^ {|", "subjectType": "Wachtpost", "source": { "snippet": "Een Wachtpost is |} ^ name ^ {|" } },
         "value": { "node": "Literal", "value": { "boolean": true }, "type": { "node": "Boolean" }, "source": { "snippet": "waar" } },
@@ -17352,7 +17404,7 @@ let unique_model_doc rules =
   {|{ "format": "uchar-ir-v1",
   "model": {
     "objectTypes": [
-      { "node": "ObjectType", "name": "Wachtpost", "animate": false, "plural": "Wachtposten",
+      { "node": "ObjectType", "name": "Wachtpost", "plural": "Wachtposten",
         "attributes": [],
         "characteristics": [ { "node": "Characteristic", "name": "open", "kind": "adjectival" },
                              { "node": "Characteristic", "name": "gesloten", "kind": "adjectival" } ] } ],
@@ -17445,7 +17497,7 @@ let reciprocal_doc ~target_unit ~value =
   in
   String.concat ""
     [ {|{ "format": "uchar-ir-v1", "model": { "objectTypes": [
-        { "node": "ObjectType", "name": "J", "animate": false, "plural": "Js", "attributes": [ |};
+        { "node": "ObjectType", "name": "J", "plural": "Js", "attributes": [ |};
       String.concat ", "
         [ attribute "per_dg" (unit_named "per_dg"); attribute "per_wk" (unit_named "per_wk");
           attribute "dg" (unit_named "dg"); attribute "target" (unit_named target_unit) ];
@@ -17459,7 +17511,7 @@ let reciprocal_doc ~target_unit ~value =
         "target": { "node": "AttributeReference", "attribute": "target", "subjectType": "J", "source": { "snippet": "t" } },
         "value": |};
       value;
-      {|, "initialisation": false, "presentation": "calculation" } ] } ],
+      {|, "kind": "attribute", "presentation": "calculation" } ] } ],
         "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [],
         "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": [] },
       "diagnostics": [] }|} ]
@@ -17542,7 +17594,7 @@ let factors_doc ~attributes ~condition ~value =
   in
   String.concat ""
     [ {|{ "format": "uchar-ir-v1", "model": { "objectTypes": [
-        { "node": "ObjectType", "name": "J", "animate": false, "plural": "Js", "attributes": [ |};
+        { "node": "ObjectType", "name": "J", "plural": "Js", "attributes": [ |};
       String.concat ", " (List.map attribute attributes);
       {| ], "characteristics": [] } ],
         "factTypes": [], "parameters": [], "domains": [], "unitSystems": [ |};
@@ -17554,7 +17606,7 @@ let factors_doc ~attributes ~condition ~value =
         "target": { "node": "AttributeReference", "attribute": "target", "subjectType": "J", "source": { "snippet": "t" } },
         "value": |};
       value; condition;
-      {|, "initialisation": false, "presentation": "calculation" } ] } ],
+      {|, "kind": "attribute", "presentation": "calculation" } ] } ],
         "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [],
         "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": [] },
       "diagnostics": [] }|} ]
@@ -17666,8 +17718,8 @@ let () =
   in
   let object_type ?(animate = true) name plural attributes =
     Printf.sprintf
-      {|{"node": "ObjectType", "name": "%s", "animate": %b, "plural": "%s", "attributes": [%s], "characteristics": []}|}
-      name animate plural (String.concat ", " attributes)
+      {|{"node": "ObjectType", "name": "%s",%s "plural": "%s", "attributes": [%s], "characteristics": []}|}
+      name (if animate then {| "animate": true,|} else "") plural (String.concat ", " attributes)
   in
   let leider = {|[{"node": "RoleBinding", "factType": "ploegleiding", "role": "leider"}]|} in
   let reference ?path a =
@@ -17684,7 +17736,7 @@ let () =
   in
   let rule ?(subject = "Jutter") name target value =
     Printf.sprintf
-      {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "%s"}, "value": %s, "initialisation": false, "presentation": "calculation"}]}|}
+      {|{"node": "Rule", "name": "%s", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "%s"}, "value": %s, "kind": "attribute", "presentation": "calculation"}]}|}
       name target subject value
   in
   let dimension name plural preposition labels =
@@ -17919,8 +17971,9 @@ let () =
       (String.concat ", " (List.map (Printf.sprintf "%S") labels))
   in
   let version ?(presentation = {|, "presentation": "calculation"|}) ~initialisation target value =
-    Printf.sprintf {|{"validity": {"node": "Validity"}, "target": %s, "value": %s, "initialisation": %b%s}|} target value
-      initialisation presentation
+    let kind = if initialisation then "initialisation" else if presentation <> "" then "attribute" else "characteristic" in
+    Printf.sprintf {|{"validity": {"node": "Validity"}, "target": %s, "value": %s, "kind": "%s"%s}|} target value
+      kind presentation
   in
   let doc rules =
     Printf.sprintf
@@ -18009,7 +18062,7 @@ let () =
       [ ("najaarskopie", version ~initialisation:false (cell [ "najaar" ]) (cell [ "voorjaar" ]));
         ("najaarsbegin",
          Printf.sprintf
-           {|{"validity": {"node": "Validity"}, "target": %s, "value": %s, "condition": {"node": "Comparison", "op": "greater", "left": %s, "right": %s}, "initialisation": true}|}
+           {|{"validity": {"node": "Validity"}, "target": %s, "value": %s, "condition": {"node": "Comparison", "op": "greater", "left": %s, "right": %s}, "kind": "initialisation"}|}
            (cell [ "najaar" ]) (number ~whole:true ~decimals:0 "0") (cell [ "zomer" ]) (number ~whole:true ~decimals:0 "1")) ]
   in
   let one_case cells expected =
@@ -18721,9 +18774,9 @@ let () =
 let () =
   work @@ fun () ->
   let behind_one_above_two ir =
-    replace_first ~needle:{|"initialisation": false, "presentation": "calculation",|}
+    replace_first ~needle:{|"kind": "attribute", "presentation": "calculation",|}
       ~by:
-        (Printf.sprintf {|"initialisation": false, "presentation": "calculation", "condition": %s,|}
+        (Printf.sprintf {|"kind": "attribute", "presentation": "calculation", "condition": %s,|}
            (pf_cmp "greater" (pf_l ~typ:pf_n0 "1") (pf_l ~typ:pf_n0 "2")))
       ir
   in
@@ -19167,7 +19220,7 @@ let () =
       "target": { "node": "AttributeReference", "attribute": "vondsttotaal", "subjectType": "Jutter",
         "source": { "snippet": "Het vondsttotaal van een Jutter" } },
       "value": %s,
-      "initialisation": false, "presentation": "calculation" } ] } ],
+      "kind": "attribute", "presentation": "calculation" } ] } ],
     "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [],
     "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": [] },
   "diagnostics": [] }|}
@@ -19239,7 +19292,7 @@ let empty_dividend_doc =
   let read name = Printf.sprintf {|{ "node": "AttributeReference", "attribute": "%s", "subjectType": "Vondst" }|} name in
   Printf.sprintf
     {|{ "format": "uchar-ir-v1",
-  "model": { "objectTypes": [ { "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten",
+  "model": { "objectTypes": [ { "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
       "attributes": [ %s, %s, %s, %s ], "characteristics": [] } ],
     "factTypes": [], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [], "timelines": [],
     "dayKinds": [] },
@@ -19250,7 +19303,7 @@ let empty_dividend_doc =
       "value": { "node": "Binary", "op": "dividedBy", "left": %s,
                  "right": { "node": "Binary", "op": "dividedBy", "left": %s, "right": %s, "type": %s },
                  "type": %s },
-      "initialisation": false, "presentation": "calculation" } ] } ],
+      "kind": "attribute", "presentation": "calculation" } ] } ],
     "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [],
     "factCreations": [], "startPointDeterminations": [], "ruleGroups": [] },
   "diagnostics": [] }|}
@@ -19466,7 +19519,7 @@ let links_per_relation_doc ~berging_many ~creation =
         "arguments": [ { "node": "AttributeReference", "attribute": "vondst", "subjectType": "Jutter" } ],
         "elementType": "Vondst", "sourceRole": { "node": "RoleBinding", "factType": "%s", "role": "vondst" },
         "type": %s },
-      "initialisation": false, "presentation": "calculation" } ] }|}
+      "kind": "attribute", "presentation": "calculation" } ] }|}
       target target fact_type whole
   in
   let creations =
@@ -19481,7 +19534,7 @@ let links_per_relation_doc ~berging_many ~creation =
   "model": { "objectTypes": [
       { "node": "ObjectType", "name": "Jutter", "animate": true, "plural": "Jutters",
         "attributes": [ %s, %s ], "characteristics": [] },
-      { "node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten", "attributes": [],
+      { "node": "ObjectType", "name": "Vondst", "plural": "Vondsten", "attributes": [],
         "characteristics": [] } ],
     "factTypes": [ %s, %s ], "parameters": [], "domains": [], "unitSystems": [], "dimensions": [],
     "timelines": [], "dayKinds": [] },
@@ -19826,7 +19879,7 @@ let () =
       | None -> ""
     in
     Printf.sprintf
-      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Jutter", "animate": false, "plural": "Jutters", "attributes": [{"node": "Attribute", "name": "naam", "datatype": {"node": "Text"}}%s], "characteristics": []}, {"node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten", "attributes": [{"node": "Attribute", "name": "gewicht", "datatype": %s}%s], "characteristics": [{"node": "Characteristic", "name": "ingedeeld", "kind": "adjectival"}]}], "factTypes": [{"node": "FactType", "name": "vangst", "reciprocal": false, "roles": [{"node": "Role", "name": "jutter", "objectType": "Jutter", "many": false}, {"node": "Role", "name": "vondst", "objectType": "Vondst", "many": true}]}], "parameters": [%s], "domains": [%s], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [{"node": "Rule", "name": "toets", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "ingedeeld", "subjectType": "Vondst", "source": {"snippet": "Een Vondst is ingedeeld"}}, "value": {"node": "Literal", "value": {"boolean": true}, "type": {"node": "Boolean"}, "source": {"snippet": "waar"}}, "condition": %s, "initialisation": false}]}], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": []}, "diagnostics": []}|}
+      {|{"format": "uchar-ir-v1", "model": {"objectTypes": [{"node": "ObjectType", "name": "Jutter", "plural": "Jutters", "attributes": [{"node": "Attribute", "name": "naam", "datatype": {"node": "Text"}}%s], "characteristics": []}, {"node": "ObjectType", "name": "Vondst", "plural": "Vondsten", "attributes": [{"node": "Attribute", "name": "gewicht", "datatype": %s}%s], "characteristics": [{"node": "Characteristic", "name": "ingedeeld", "kind": "adjectival"}]}], "factTypes": [{"node": "FactType", "name": "vangst", "reciprocal": false, "roles": [{"node": "Role", "name": "jutter", "objectType": "Jutter", "many": false}, {"node": "Role", "name": "vondst", "objectType": "Vondst", "many": true}]}], "parameters": [%s], "domains": [%s], "unitSystems": [], "dimensions": [], "timelines": [], "dayKinds": []}, "rules": {"rules": [{"node": "Rule", "name": "toets", "versions": [{"validity": {"node": "Validity"}, "target": {"node": "AttributeReference", "attribute": "ingedeeld", "subjectType": "Vondst", "source": {"snippet": "Een Vondst is ingedeeld"}}, "value": {"node": "Literal", "value": {"boolean": true}, "type": {"node": "Boolean"}, "source": {"snippet": "waar"}}, "condition": %s, "kind": "characteristic"}]}], "dayKindDefinitions": [], "objectCreations": [], "allocations": [], "consistencies": [], "uniquenesses": [], "factCreations": [], "startPointDeterminations": [], "ruleGroups": []}, "diagnostics": []}|}
       (attribute jutter_type) num2 (attribute vondst_type)
       (match parameter_type with
        | Some t -> Printf.sprintf {|{"node": "Parameter", "name": "grensaantekening", "datatype": %s}|} t
@@ -20061,16 +20114,16 @@ let ov_param p = Printf.sprintf {|{"node": "ParameterReference", "parameter": "%
 (* a rule on [ty]: a calculation of [target], a characteristic attribution
    ([value] None), or an initialisation *)
 let ov_rule ?(ty = "Vondst") ?(init = false) ?cond ?(validity = {|{"node": "Validity"}|}) ~name target value =
-  let value, presentation =
+  let value, kind, presentation =
     match value with
-    | Some v -> (v, if init then "" else {|, "presentation": "calculation"|})
-    | None -> ({|{"node": "Literal", "value": {"boolean": true}, "type": {"node": "Boolean"}, "source": {"snippet": "waar"}}|}, "")
+    | Some v -> (v, (if init then "initialisation" else "attribute"), if init then "" else {|, "presentation": "calculation"|})
+    | None -> ({|{"node": "Literal", "value": {"boolean": true}, "type": {"node": "Boolean"}, "source": {"snippet": "waar"}}|}, "characteristic", "")
   in
   Printf.sprintf
-    {|{"node": "Rule", "name": "%s", "versions": [{"validity": %s, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "%s", %s}, "value": %s%s, "initialisation": %b%s}]}|}
+    {|{"node": "Rule", "name": "%s", "versions": [{"validity": %s, "target": {"node": "AttributeReference", "attribute": "%s", "subjectType": "%s", %s}, "value": %s%s, "kind": "%s"%s}]}|}
     name validity target ty (ov_src target) value
     (match cond with Some c -> ", \"condition\": " ^ c | None -> "")
-    init presentation
+    kind presentation
 
 let ov_consistency ~name assertion =
   Printf.sprintf
@@ -20082,7 +20135,7 @@ let ov_consistency ~name assertion =
 let ov_type ?supertype ?(complete = []) name attrs chars =
   let complete m = if List.mem m complete then {|, "complete": true|} else "" in
   Printf.sprintf
-    {|{"node": "ObjectType", "name": "%s", "animate": false, "plural": "%sen"%s, "attributes": [%s], "characteristics": [%s]}|}
+    {|{"node": "ObjectType", "name": "%s", "plural": "%sen"%s, "attributes": [%s], "characteristics": [%s]}|}
     name name
     (match supertype with Some s -> Printf.sprintf {|, "supertype": "%s"|} s | None -> "")
     (String.concat ", " (List.map (fun a -> Printf.sprintf {|{"node": "Attribute", "name": "%s", "datatype": %s%s}|} a ov_num (complete a)) attrs))
@@ -20580,7 +20633,7 @@ let () =
               ov_dflt ~justification:ov_always
                 ~consequence:(Printf.sprintf {|{"node": "Literal", "value": {"date": "2026-04-01"}, "type": %s, %s}|} dt_day (ov_src "01-04-2026"))
                 () ] ]
-      [ Printf.sprintf {|{"node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten", "attributes": [{"node": "Attribute", "name": "gewenste aanvangsdatum", "datatype": %s}, {"node": "Attribute", "name": "ingangsdatum", "datatype": %s}], "characteristics": []}|} dt_day dt_day ]
+      [ Printf.sprintf {|{"node": "ObjectType", "name": "Vondst", "plural": "Vondsten", "attributes": [{"node": "Attribute", "name": "gewenste aanvangsdatum", "datatype": %s}, {"node": "Attribute", "name": "ingangsdatum", "datatype": %s}], "characteristics": []}|} dt_day dt_day ]
       []
   in
   ov_frame ~name:"WV-1.5-case-attributes-empty (date omitted: open)" ~ir:date_ir
@@ -21800,7 +21853,7 @@ let () =
   let lit_dec d u v = Printf.sprintf {|{"node": "Literal", "value": {"number": "%s"}, "type": %s, %s}|} v (dec d u) (ov_src v) in
   let v_eur u =
     Printf.sprintf
-      {|{"node": "ObjectType", "name": "Vondst", "animate": false, "plural": "Vondsten", "attributes": [{"node": "Attribute", "name": "vindloon", "datatype": %s}], "characteristics": [{"node": "Characteristic", "name": "betwist", "kind": "adjectival"}, {"node": "Characteristic", "name": "beschadigd", "kind": "adjectival"}]}|}
+      {|{"node": "ObjectType", "name": "Vondst", "plural": "Vondsten", "attributes": [{"node": "Attribute", "name": "vindloon", "datatype": %s}], "characteristics": [{"node": "Characteristic", "name": "betwist", "kind": "adjectival"}, {"node": "Characteristic", "name": "beschadigd", "kind": "adjectival"}]}|}
       (dec 2 u)
   in
   let eur_u = {|[{"node": "Unit", "abbreviation": "€", "system": "Valuta", "canonical": "ct", "factorToCanonical": {"num": 100, "den": 1}}]|} in
@@ -23300,7 +23353,7 @@ let () =
   in
   let jutter =
     Printf.sprintf
-      {|{"node": "ObjectType", "name": "Jutter", "animate": false, "plural": "Jutters", "attributes": [{"node": "Attribute", "name": "aanspraak", "datatype": {"node": "SumType", "domain": "aanspraak", %s}}, {"node": "Attribute", "name": "erkend totaal", "datatype": %s}], "characteristics": []}|}
+      {|{"node": "ObjectType", "name": "Jutter", "plural": "Jutters", "attributes": [{"node": "Attribute", "name": "aanspraak", "datatype": {"node": "SumType", "domain": "aanspraak", %s}}, {"node": "Attribute", "name": "erkend totaal", "datatype": %s}], "characteristics": []}|}
       constructors number
   in
   let ir body =
@@ -23353,7 +23406,7 @@ let () =
   let number decimals = Printf.sprintf {|{"node": "Number", "whole": %b, "decimals": %d, "sign": "unspecified"}|} (decimals = 0) decimals in
   let constructors = Printf.sprintf {|"constructors": [{"name": "Vast", "payload": %s}, {"name": "Geen", "payload": null}]|} (number 4) in
   let typ name attrs =
-    Printf.sprintf {|{"node": "ObjectType", "name": "%s", "animate": false, "plural": "%sen", "attributes": [%s], "characteristics": []}|} name name
+    Printf.sprintf {|{"node": "ObjectType", "name": "%s", "plural": "%sen", "attributes": [%s], "characteristics": []}|} name name
       (String.concat ", " (List.map (fun (a, dt) -> Printf.sprintf {|{"node": "Attribute", "name": "%s", "datatype": %s}|} a dt) attrs))
   in
   let role name ot plural = Printf.sprintf {|{"node": "Role", "name": "%s", "objectType": "%s", "plural": "%s", "many": true}|} name ot plural in

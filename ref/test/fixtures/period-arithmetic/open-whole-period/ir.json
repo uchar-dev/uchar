@@ -114,7 +114,7 @@
                 "snippet": "5 plus zijn strandloon"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -185,7 +185,7 @@
                 "snippet": "zijn maandloon gedurende het gehele jaar groter is dan 0"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

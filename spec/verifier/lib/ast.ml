@@ -15,14 +15,17 @@
      factor, a parameter's timeline, a day kind's plural; a
      version's condition, a rule version's presentation, an allocation's
      optional attribute fields and rounding, an aggregation's and a
-     builtin's optional fields — and the fields L5 made optional: the
+     builtin's optional fields — the fields L5 made optional: the
      bounds of a Validity, a TimeWindow and a Clamp, a characteristic
      check's host, every wholePeriod, a role's and a dimension's plural, a
      dimension's preposition, a default's decision and justification, a
      defaults group's characteristic, a predicate's dayKind, a quantifier
-     fold's filter): absent is [None] there (a declared unit's absent
-     spellings are [], its absent symbol [None]), and an explicit null is a
-     load error;
+     fold's filter — and the presentation fields made optional on
+     2026-12-02: an object type's `animate` (written `true` or omitted) and
+     a characteristic's `kind`): absent is [None] there (a declared unit's
+     absent spellings are [], its absent symbol [None], an object type's
+     absent `animate` is [false]), and an explicit null (or `animate: false`)
+     is a load error;
    - since L4 the rule layer and the expression layer keep their in-memory
      constructors while the wire writes their L4 nodes, and the loader reads
      the one onto the other (IR-SPEC ch. 3 and 4.1–4.3): a named form with
@@ -31,8 +34,10 @@
      "<name> #<i>" (i from 1) when the form has two or more versions and
      bare when it has one, and each such record carries the wire pointer of
      its version (`/rules/<list>/<f>/versions/<v>`), the pointer every
-     report about it cites; a rule version's kind is read from its
-     `initialisation` flag and `presentation` tag; the two uniqueness
+     report about it cites; a rule version's core kind is read from its
+     required `kind` field (`attribute`, `characteristic`, `initialisation`)
+     and its optional `presentation` tag (`equation`, `calculation`, on
+     `attribute` alone) stands beside it without changing semantics; the two uniqueness
      shapes stay two lists, split by the number of sources; a fact
      creation's target type is the declared filler of its target role, and
      its path splits into the intermediate hops and the final one; an
@@ -113,7 +118,8 @@ type compare_op =
 
 type predicate_kind_type = Empty_predicate | Filled | Exact_digits | Day_kind_predicate
 type quantifier_kind = The | All | None_of | At_least | At_most | Exactly
-type rule_presentation = Equation | Calculation | Initialisation | Characteristic_attribution
+type rule_kind = Rule_attribute | Rule_characteristic | Rule_initialisation
+type rule_presentation = Equation | Calculation
 type method_name = Equal_shares | Proportional | Ordered
 
 (* An exact rational, in the form the wire writes it: a unit's conversion
@@ -599,11 +605,15 @@ type validity_window = { valid_from : string option; valid_to : string option }
    types every reader was written against. *)
 type resolved_rule = {
   rr_name : string option;
+  rr_kind : rule_kind;
+      (* the core kind of a rule version (IR-SPEC ch. 3.1): required on the
+         wire (`attribute`, `characteristic`, `initialisation`). Every
+         executor and verifier check reads this field alone *)
   rr_presentation : rule_presentation option;
-      (* read from the version's `initialisation` and `presentation`: a
-         presentation tag is Gelijkstelling or Berekening,
-         `initialisation: true` is Initialisatie, and neither is
-         Kenmerktoekenning *)
+      (* optional surface tag on an `attribute` version (`equation` or
+         `calculation`, layer: presentation, ch. 10). Never read for
+         semantics; refused on `characteristic` and `initialisation` by the
+         schema, by WF-022 and by every executor at load *)
   objective : expr option;
       (* an [Attribute_reference], or a [Dimension_cell_read] over one: the
          one cell a version writes (IR-SPEC ch. 3.1) *)

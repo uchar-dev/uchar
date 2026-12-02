@@ -154,7 +154,7 @@
                 "snippet": "zijn leeftijd groter is dan 18"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -199,7 +199,7 @@
                 "snippet": "het totaal van zijn maandloon"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

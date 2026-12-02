@@ -132,7 +132,7 @@
                 "snippet": "het totaal van zijn vergoeding gedurende de tijd dat zijn controle groter is dan 5"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

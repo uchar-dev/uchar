@@ -545,8 +545,8 @@ let reference_subject (e : expr option) =
 let target_node (r : resolved_rule) =
   match Checks.written_reference r.objective with
   | Some (Attribute_reference { attribute_ref = Some a; object_type = Some ot; _ }) -> (
-      match (r.rr_presentation, Checks.written_labels r.objective) with
-      | Some Characteristic_attribution, _ -> Some (Checks.n_char ot a)
+      match (r.rr_kind, Checks.written_labels r.objective) with
+      | Rule_characteristic, _ -> Some (Checks.n_char ot a)
       | _, Some ls -> Some (Checks.n_cell ot a ls)
       | _, None -> Some (Checks.n_attr ot a))
   | Some (Attribute_reference { attribute_ref = None; _ } | Attribute_reference { object_type = None; _ })
@@ -630,7 +630,7 @@ let rule_form env (r : resolved_rule) ~same_target =
   let subject = reference_subject r.objective in
   let ctx = { env.ctx with form = subject } in
   let target = target_node r in
-  let initialisation = r.rr_presentation = Some Initialisation in
+  let initialisation = r.rr_kind = Rule_initialisation in
   let form =
     { f_name = name; f_key = r.rr_pointer;
       f_chars = (match r.rr_condition with Some c -> conjunct_chars ctx ~subject c | None -> []);
@@ -731,11 +731,11 @@ let walk_forms env (doc : document) =
     (fun (r : resolved_rule) ->
       let same_target =
         match target_node r with
-        | Some n when r.rr_presentation = Some Initialisation ->
+        | Some n when r.rr_kind = Rule_initialisation ->
             List.filter
               (fun (o : resolved_rule) ->
                 target_node o = Some n
-                && (o.rr_presentation = Some Equation || o.rr_presentation = Some Calculation))
+                && o.rr_kind = Rule_attribute)
               doc.resolved_rules
         | Some _ | None -> []
       in
@@ -931,8 +931,8 @@ let report (doc : document) (j : Yojson.Safe.t) : string list =
   let primary = Hashtbl.create 64 in
   List.iter
     (fun (r : resolved_rule) ->
-      match (r.rr_presentation, target_node r) with
-      | Some Characteristic_attribution, Some n -> Hashtbl.add primary r.rr_pointer (canon n)
+      match (r.rr_kind, target_node r) with
+      | Rule_characteristic, Some n -> Hashtbl.add primary r.rr_pointer (canon n)
       | _ -> ())
     doc.resolved_rules;
   List.iteri

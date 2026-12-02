@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Jutter",
-        "animate": false,
         "plural": "Jutteren",
         "attributes": [],
         "characteristics": [
@@ -20,7 +19,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -280,7 +278,7 @@
                 "snippet": "zijn aantal gelijk is aan 2"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

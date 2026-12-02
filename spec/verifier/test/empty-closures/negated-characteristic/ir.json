@@ -101,7 +101,7 @@
                 "snippet": "zijn inkomen kleiner is dan 100"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -141,7 +141,7 @@
                 "snippet": "hij niet vrijgesteld is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

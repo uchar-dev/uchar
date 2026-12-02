@@ -94,7 +94,7 @@
                 "snippet": "zijn grondslag gedeeld door 4"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

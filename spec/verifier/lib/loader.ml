@@ -49,8 +49,11 @@
    expression layer): a named form is {node, name, versions} with at least
    one version, and its name never ends in a space, '#' and digits, the
    in-memory spelling of one version ([Ast]); a version record carries no
-   node; a rule version's target is an AttributeReference, and initialisation
-   true never stands beside a presentation; a uniqueness version has at
+   node; a rule version's target is an AttributeReference or a
+   DimensionCellRead, its core kind is `kind` (`attribute`, `characteristic`,
+   `initialisation`), and `presentation` stands only on `attribute` (the
+   verifier loads a misplaced `presentation` for WF-022; every executor
+   refuses it at load); a uniqueness version has at
    least one source and each source at least one key, and a version with
    two or more sources carries no scope; a fact creation's path has at
    least one hop; an Aggregation and a BuiltinCall carry only their own
@@ -1120,11 +1123,22 @@ let complete_field path kvs =
           ("expected true, the one spelling of a member whose input is complete, got " ^ Yojson.Safe.to_string j))
   <> None
 
+(* animate (IR-SPEC ch. 2.2) on an ObjectType: written true or not at all
+   (layer: presentation). Absent is false; an explicit false or null is a
+   load error, matching complete and EmbeddedExpression.unit. *)
+let animate_field path kvs =
+  ext_field path kvs "animate" (fun p -> function
+    | `Bool true -> ()
+    | j ->
+        fail p
+          ("expected true, the one spelling of an animate object type, got " ^ Yojson.Safe.to_string j))
+  <> None
+
 let object_type path j : string * object_type =
   let kvs = obj path j in
   expect_node path kvs "ObjectType";
-  check_keys path kvs ~ext:[ "supertype"; "plural"; "origin"; "designations" ]
-    [ "node"; "name"; "animate"; "attributes"; "characteristics" ];
+  check_keys path kvs ~ext:[ "supertype"; "animate"; "plural"; "origin"; "designations" ]
+    [ "node"; "name"; "attributes"; "characteristics" ];
   let f name = field path kvs name in
   let name = str (path / "name") (f "name") in
   let attrs =
@@ -1150,9 +1164,9 @@ let object_type path j : string * object_type =
         let cp = path / "characteristics" / string_of_int i in
         let ckvs = obj cp c in
         expect_node cp ckvs "Characteristic";
-        check_keys cp ckvs ~ext:[ "timeline"; "complete"; "origin"; "designations" ] [ "node"; "name"; "kind" ];
+        check_keys cp ckvs ~ext:[ "kind"; "timeline"; "complete"; "origin"; "designations" ] [ "node"; "name" ];
         ( str (cp / "name") (field cp ckvs "name"),
-          enum Spelling.characteristic_kind (cp / "kind") (field cp ckvs "kind"),
+          ext_field cp ckvs "kind" (enum Spelling.characteristic_kind),
           ext_field cp ckvs "timeline" (timeline_facet ~named:false),
           complete_field cp ckvs ))
       (list_ (path / "characteristics") (f "characteristics"))
@@ -1177,12 +1191,12 @@ let object_type path j : string * object_type =
             match t with Some (_, _, Some tn) -> Some (n, Some tn) | _ -> None)
           attrs;
       characteristics = List.map (fun (n, _, _, _) -> Some n) chars;
-      characteristic_kinds = List.map (fun (n, k, _, _) -> (n, Some k)) chars;
+      characteristic_kinds = table (fun (n, k, _, _) -> Option.map (fun v -> (n, Some v)) k) chars;
       characteristic_granularity = tl_char (fun (g, _, _) -> Some g);
       characteristic_timeline_count = tl_char (fun (_, t, _) -> t);
       attribute_complete = table (fun (n, _, _, _, _, c) -> if c then Some n else None) attrs;
       characteristic_complete = table (fun (n, _, _, c) -> if c then Some n else None) chars;
-      animate = bool_ (path / "animate") (f "animate");
+      animate = animate_field path kvs;
       plural = ext_field path kvs "plural" str;
     } )
 
@@ -1354,27 +1368,20 @@ let named_form ~node ?(ext = []) path j =
         (vname, vpath / string_of_int i, x))
       versions )
 
-(* A rule version's kind is read, never looked up (IR-SPEC ch. 3.1; delta
-   B20): a presentation tag is the kind it spells, initialisation true is
-   an initialisation, and a version with neither assigns a characteristic.
-   Initialisation true beside a presentation is no kind at all. Whether the
-   target's member is the kind of member the version writes is WF-022's. *)
+(* A rule version carries its core kind explicitly (`attribute`,
+   `characteristic`, `initialisation`; IR-SPEC ch. 3.1) and an optional
+   presentation tag (`equation`, `calculation`, layer: presentation) on
+   `attribute` versions alone. A presentation on `characteristic` or
+   `initialisation` loads for the verifier so WF-022 cites it, and is refused
+   at load for an executor ([document]). Whether the target's member is the
+   kind of member the version writes is WF-022's. *)
 let rule_version ~annotations name path j : resolved_rule =
   let kvs = obj path j in
   check_keys path kvs ~ext:[ "condition"; "presentation" ]
-    [ "validity"; "target"; "value"; "initialisation" ];
+    [ "validity"; "target"; "value"; "kind" ];
   let f name = field path kvs name in
-  let initialisation = bool_ (path / "initialisation") (f "initialisation") in
-  let variety =
-    match (initialisation, ext_field path kvs "presentation" (enum Spelling.presentation)) with
-    | true, Some _ ->
-        fail (path / "presentation")
-          "presentation beside initialisation true: a presentation tags a computing version, never \
-           an initialisation"
-    | true, None -> Initialisation
-    | false, Some tag -> tag
-    | false, None -> Characteristic_attribution
-  in
+  let kind = enum Spelling.rule_kind (path / "kind") (f "kind") in
+  let presentation = ext_field path kvs "presentation" (enum Spelling.presentation) in
   let target =
     match f "target" with
     | `Assoc tkvs as t
@@ -1387,7 +1394,8 @@ let rule_version ~annotations name path j : resolved_rule =
   in
   {
     rr_name = name;
-    rr_presentation = Some variety;
+    rr_kind = kind;
+    rr_presentation = presentation;
     objective = Some target;
     value_node = Some (expr (path / "value") (f "value"));
     rr_condition = ext_field path kvs "condition" condition_expr;
@@ -2220,6 +2228,12 @@ let document ?(reader = Executor) (j : json) : document =
           | Some (at, sentence) -> fail at sentence
           | None -> ())
         grid.vt_designatable;
+      List.iter
+        (fun (r : resolved_rule) ->
+          match Checks.rule_presentation_refusal r with
+          | Some (at, sentence) -> fail at sentence
+          | None -> ())
+        doc.resolved_rules;
       match Checks.wf115_findings doc with (at, sentence) :: _ -> fail at sentence | [] -> ())
   | Verifier -> ());
   doc

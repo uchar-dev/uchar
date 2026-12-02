@@ -36,12 +36,12 @@ let target_of (r : resolved_rule) =
 
 (* Is this rule inside the desugaring's domain for its target? *)
 let is_computing (r : resolved_rule) =
-  (match r.rr_presentation with Some (Equation | Calculation) -> true | _ -> false)
+  r.rr_kind = Rule_attribute
   && version_free r.rr_validity
   && r.value_node <> None
 
 let is_plain_init (r : resolved_rule) =
-  r.rr_presentation = Some Initialisation
+  r.rr_kind = Rule_initialisation
   && r.rr_condition = None
   && version_free r.rr_validity
   && r.value_node <> None
@@ -56,7 +56,7 @@ let chosen_targets (doc : document) =
     List.fold_left
       (fun acc r ->
         match target_of r with
-        | Some t when r.rr_presentation <> Some Characteristic_attribution ->
+        | Some t when r.rr_kind <> Rule_characteristic ->
             let k = key t in
             if List.mem_assoc k acc then
               List.map (fun (k', (t', rs)) -> if k' = k then (k', (t', rs @ [ r ])) else (k', (t', rs))) acc
@@ -65,7 +65,7 @@ let chosen_targets (doc : document) =
       [] doc.resolved_rules
   in
   let desugarable (_, (_, rs)) =
-    let inits = List.filter (fun r -> r.rr_presentation = Some Initialisation) rs in
+    let inits = List.filter (fun r -> r.rr_kind = Rule_initialisation) rs in
     let comps = List.filter is_computing rs in
     (* exactly one initialisation: the init default is what the desugaring
        exists for — a computation without one stays structurally outside the
@@ -115,7 +115,7 @@ let document (doc : document) : document =
       let init_defaults =
         List.filter_map
           (fun r ->
-            if r.rr_presentation = Some Initialisation then
+            if r.rr_kind = Rule_initialisation then
               Some
                 {
                   default_decision = None;
@@ -263,8 +263,8 @@ let level_rules doc level key =
   List.concat
     (List.mapi
        (fun i (r : resolved_rule) ->
-         match (r.rr_presentation, r.objective) with
-         | ( Some ((Equation | Calculation | Initialisation) as variety),
+         match (r.rr_kind, r.objective) with
+         | ( ((Rule_attribute | Rule_initialisation) as variety),
              Some (Attribute_reference { attribute_ref = Some a; object_type = Some ot; _ }) )
            when norm ot = norm level && "A:" ^ norm a = key ->
              [ (variety, r, i) ]
@@ -278,8 +278,8 @@ let level_rules doc level key =
    contributors are the rules' wire pointers. *)
 let rule_member doc level key : (prioritized_defaults * string list * string list) option =
   let rules = level_rules doc level key in
-  let comps = List.filter (fun (variety, _, _) -> variety <> Initialisation) rules in
-  let inits = List.filter (fun (variety, _, _) -> variety = Initialisation) rules in
+  let comps = List.filter (fun (variety, _, _) -> variety <> Rule_initialisation) rules in
+  let inits = List.filter (fun (variety, _, _) -> variety = Rule_initialisation) rules in
   if rules = [] then None
   else if List.exists (fun (_, (r : resolved_rule), _) -> not (version_free r.rr_validity)) rules
   then

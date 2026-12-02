@@ -25,7 +25,6 @@
       {
         "node": "ObjectType",
         "name": "Ploeg",
-        "animate": false,
         "plural": "Ploegen",
         "attributes": [
           {
@@ -44,7 +43,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -188,7 +186,7 @@
                 "snippet": "de omvang van de ploeg van de vinder van de Vondst groter is dan 3"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -231,7 +229,7 @@
                 "snippet": "hij niet ploegwerk is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

@@ -52,7 +52,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -325,7 +324,7 @@
                 "snippet": "((de som van de waarde van alle vondsten van de Jutter) naar beneden afgerond op 0 decimalen) maal 2"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

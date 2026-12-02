@@ -186,8 +186,8 @@ let writes (doc : document) : (place * (Checks.ctx -> Checks.precision)) list =
   let rules =
     List.filter_map
       (fun (r : resolved_rule) ->
-        match (r.rr_presentation, r.objective, r.value_node) with
-        | Some (Equation | Calculation | Initialisation), Some objective, Some w -> (
+        match (r.rr_kind, r.objective, r.value_node) with
+        | (Rule_attribute | Rule_initialisation), Some objective, Some w -> (
             let read = match objective with Dimension_cell_read { attribute_ref = Some inner; _ } -> inner | o -> o in
             match read with
             | Attribute_reference { object_type = Some ot; attribute_ref = Some a; _ } ->

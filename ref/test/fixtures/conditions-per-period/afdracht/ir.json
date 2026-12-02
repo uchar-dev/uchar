@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Afdracht",
-        "animate": false,
         "plural": "Afdrachten",
         "attributes": [
           {
@@ -306,7 +305,7 @@
                 "snippet": "hij rentedragend is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -358,7 +357,7 @@
                 "snippet": "hij verzuimd is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -415,7 +414,7 @@
                 "snippet": "hij niet gedurende de gehele maand rentedragend is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -464,7 +463,7 @@
                 "snippet": "hij gedurende de gehele maand rentedragend is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -521,7 +520,7 @@
                 "snippet": "hij niet gedurende de gehele maand rentedragend is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

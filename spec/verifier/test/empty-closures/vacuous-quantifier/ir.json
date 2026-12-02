@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Keurploeg",
-        "animate": false,
         "plural": "Keurploegen",
         "attributes": [],
         "characteristics": [
@@ -138,7 +137,7 @@
                 "role": "keurmeester"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

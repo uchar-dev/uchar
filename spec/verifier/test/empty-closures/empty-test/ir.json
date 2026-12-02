@@ -90,7 +90,7 @@
                 "snippet": "zijn grondslag leeg is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

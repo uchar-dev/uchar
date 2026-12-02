@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Afdracht",
-        "animate": false,
         "plural": "Afdrachten",
         "attributes": [
           {
@@ -173,7 +172,7 @@
                 "snippet": "van zijn vervaldatum plus 1 dg tot en met zijn betaaldatum"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -216,7 +215,7 @@
                 "snippet": "het aantal dagen in de maand dat hij rentedragend is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

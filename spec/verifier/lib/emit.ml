@@ -417,9 +417,10 @@ module Make (P : PRODUCER) = struct
       [ (o.attribute_complete, List.map fst o.attributes, "attribute");
         (o.characteristic_complete, characteristics, "characteristic") ];
     let supertype = match o.ot_supertype with None -> [] | Some st -> [ ("supertype", s st) ] in
+    let animate = if o.animate then [ ("animate", b true) ] else [] in
     let plural = match o.plural with None -> [] | Some pl -> [ ("plural", s pl) ] in
     node "ObjectType"
-      ([ ("name", s key) ] @ supertype @ [ ("animate", b o.animate) ] @ plural
+      ([ ("name", s key) ] @ supertype @ animate @ plural
       @ [ ("attributes",
            `List
              (List.map
@@ -431,15 +432,13 @@ module Make (P : PRODUCER) = struct
            `List
              (List.map
                 (fun k ->
-                  (* untagged is nominal (ch. 2.2) *)
                   let kind =
                     match List.assoc_opt k o.characteristic_kinds with
-                    | Some (Some variety) -> variety
-                    | Some None | None -> Nominal
+                    | Some (Some variety) -> [ ("kind", enum Spelling.characteristic_kind variety) ]
+                    | Some None | None -> []
                   in
                   node "Characteristic"
-                    ([ ("name", s k); ("kind", enum Spelling.characteristic_kind kind) ]
-                    @ complete o.characteristic_complete k))
+                    ([ ("name", s k) ] @ kind @ complete o.characteristic_complete k))
                 characteristics)) ])
 
   (* Domain (IR-SPEC ch. 2.3): the name is written here, so the datatype at
@@ -485,18 +484,20 @@ module Make (P : PRODUCER) = struct
     | _ -> ());
     node kind [ ("name", so ident); ("versions", `List [ version ]) ]
 
-  (* A rule version (IR-SPEC ch. 3.1, delta B20): the in-memory kind is read
-     back onto the initialisation flag and the presentation tag, and the
-     target is an attribute reference. *)
+  (* A rule version (IR-SPEC ch. 3.1): writes the core kind and, on an
+     attribute version only, the optional presentation tag; the target is an
+     attribute reference. *)
   let rule (r : resolved_rule) : json =
     if r.rr_source_annotations <> None then
       failwith (Printf.sprintf "Emit: the %s writes no statute annotations" p);
-    let initialisation, presentation =
-      match r.rr_presentation with
-      | Some ((Equation | Calculation) as k) -> (false, [ ("presentation", enum Spelling.presentation k) ])
-      | Some Initialisation -> (true, [])
-      | Some Characteristic_attribution -> (false, [])
-      | None -> failwith "Emit: a rule version without its kind"
+    let presentation =
+      match (r.rr_kind, r.rr_presentation) with
+      | Rule_attribute, Some tag -> [ ("presentation", enum Spelling.presentation tag) ]
+      | Rule_attribute, None | Rule_characteristic, None | Rule_initialisation, None -> []
+      | (Rule_characteristic | Rule_initialisation), Some _ ->
+          failwith
+            (Printf.sprintf "Emit: presentation on a %S rule version (only 'attribute' admits one)"
+               (Spelling.encode Spelling.rule_kind r.rr_kind))
     in
     let target =
       match r.objective with
@@ -511,7 +512,7 @@ module Make (P : PRODUCER) = struct
       (`Assoc
         ([ ("validity", validity r.rr_validity); ("target", target); ("value", value) ]
         @ condition
-        @ [ ("initialisation", b initialisation) ]
+        @ [ ("kind", enum Spelling.rule_kind r.rr_kind) ]
         @ presentation))
 
   let consistency (c : resolved_consistency) : json =

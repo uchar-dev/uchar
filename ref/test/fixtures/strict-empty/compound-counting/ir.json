@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -227,7 +226,7 @@
                 "snippet": "hij aan ten minste twee van de volgende voorwaarden voldoet: - zijn gewicht is groter dan 100,00 - zijn schatting is groter dan 1000,00 - zijn lengte is groter dan 2,00"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -356,10 +355,10 @@
                 }
               ],
               "source": {
-                "snippet": "hij aan ten hoogste één van de volgende voorwaarden voldoet: - zijn gewicht is groter dan 100,00 - zijn schatting is groter dan 1000,00 - zijn lengte is groter dan 2,00"
+                "snippet": "hij aan ten hoogste \u00e9\u00e9n van de volgende voorwaarden voldoet: - zijn gewicht is groter dan 100,00 - zijn schatting is groter dan 1000,00 - zijn lengte is groter dan 2,00"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -488,10 +487,10 @@
                 }
               ],
               "source": {
-                "snippet": "hij aan precies één van de volgende voorwaarden voldoet: - zijn gewicht is groter dan 100,00 - zijn schatting is groter dan 1000,00 - zijn lengte is groter dan 2,00"
+                "snippet": "hij aan precies \u00e9\u00e9n van de volgende voorwaarden voldoet: - zijn gewicht is groter dan 100,00 - zijn schatting is groter dan 1000,00 - zijn lengte is groter dan 2,00"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -534,7 +533,7 @@
                 "snippet": "hij niet veelzijdig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -578,7 +577,7 @@
                 "snippet": "hij niet eenzijdig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -622,7 +621,7 @@
                 "snippet": "hij niet enkelvoudig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
