@@ -768,16 +768,16 @@ for name, reduced, full, keeps in rows:
 
 # --- whether a member or role left out is an open input, read off the document (RUNTIME-SEMANTICS ch. 1.5) ---
 def writers(doc):
-    # (subject type, kind, member, derives) of every writer: a rule version (one that is neither an initialisation nor
-    # carries a presentation assigns a characteristic, WF-022) and a defaults group. Every writer derives the member
-    # but an initialisation: a rule version marked so, or a defaults group whose defaults are its initialisation
-    # default alone, without an exception group (an exception group decides above the input)
+    # (subject type, kind, member, derives) of every writer: a rule version (whose kind is "attribute",
+    # "characteristic" or "initialisation", WF-022) and a defaults group. Every writer derives the member
+    # but an initialisation: a rule version of kind "initialisation", or a defaults group whose defaults
+    # are its initialisation default alone, without an exception group (an exception group decides above the input)
     for rule in doc["rules"]["rules"]:
         for v in rule["versions"]:
             t = v["target"]["attribute"] if v["target"]["node"] == "DimensionCellRead" else v["target"]
-            init = v.get("initialisation") is True
-            yield (t["subjectType"], "attribute" if init or "presentation" in v else "characteristic", t["attribute"],
-                   not init)
+            kind = v["kind"]
+            yield (t["subjectType"], "characteristic" if kind == "characteristic" else "attribute", t["attribute"],
+                   kind != "initialisation")
     for group in doc["rules"].get("prioritizedDefaults", []):
         kind = "characteristic" if "characteristic" in group else "attribute"
         yield (group["subject"], kind, group[kind],
@@ -845,11 +845,11 @@ row_doc = {
         "factCreations": [
             {"versions": [{"factType": "hulp", "anchorRole": "helper", "targetRole": "hulpvondst", "anchor": "Jutter"}]}],
         "rules": [
-            {"versions": [{"target": target("Vondst", "strandloon"), "initialisation": True}]},
-            {"versions": [{"target": target("Vondst", "vindloon"), "presentation": "calculation"}]},
-            {"versions": [{"target": target("Vondst", "kostbaar")}]},
-            {"versions": [{"target": target("Strandvondst", "bergloon"), "presentation": "calculation"}]},
-            {"versions": [{"target": target("Vondst", "premie"), "initialisation": True}]}],
+            {"versions": [{"target": target("Vondst", "strandloon"), "kind": "initialisation"}]},
+            {"versions": [{"target": target("Vondst", "vindloon"), "kind": "attribute", "presentation": "calculation"}]},
+            {"versions": [{"target": target("Vondst", "kostbaar"), "kind": "characteristic"}]},
+            {"versions": [{"target": target("Strandvondst", "bergloon"), "kind": "attribute"}]},
+            {"versions": [{"target": target("Vondst", "premie"), "kind": "initialisation"}]}],
         "prioritizedDefaults": [
             {"subject": "Vondst", "attribute": "meldloon", "defaults": [{"consequence": number("3"), "initialisation": True}]},
             {"subject": "Vondst", "attribute": "taxatie", "defaults": [{"consequence": number("5")},

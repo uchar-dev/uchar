@@ -403,8 +403,26 @@ M1_SHAPE_ROWS = [
      "a facet without a grid cannot be written, absent or null"),
     ("attribute facet without count", lambda d: _attr(d)["timeline"].pop("count"), False,
      "count is always written; a single-period facet writes 1"),
-    ("Characteristic without kind", lambda d: _char(d).pop("kind"), False,
-     "kind is always written; an untagged v0 characteristic migrates as nominal"),
+    ("Characteristic without kind", lambda d: _char(d).pop("kind"), True,
+     "Characteristic.kind is optional presentation metadata (IR-SPEC ch. 2.2, ch. 10)"),
+    ("Characteristic.kind = 'possessive'", lambda d: _char(d).update(kind="possessive"), True,
+     "one of the three grammatical kinds of a characteristic"),
+    ("Characteristic.kind = 'nominal'", lambda d: _char(d).update(kind="nominal"), True,
+     "one of the three grammatical kinds of a characteristic"),
+    ("Characteristic.kind = null", lambda d: _char(d).update(kind=None), False,
+     "absent is the one spelling of an untagged characteristic"),
+    ("Characteristic.kind = 1", lambda d: _char(d).update(kind=1), False,
+     "kind is one of the three string spellings"),
+    ("ObjectType without animate", lambda d: _ot(d).pop("animate"), True,
+     "absent is the one spelling of an inanimate object type (IR-SPEC ch. 2.2, ch. 10)"),
+    ("ObjectType.animate = false", lambda d: _ot(d).update(animate=False), False,
+     "absent is the one spelling of an inanimate object type: animate is a true-only flag"),
+    ("ObjectType.animate = null", lambda d: _ot(d).update(animate=None), False,
+     "absent is the one spelling of an inanimate object type"),
+    ("ObjectType.animate = 'true'", lambda d: _ot(d).update(animate="true"), False,
+     "true is the one spelling of an animate object type"),
+    ("ObjectType.animate = 1", lambda d: _ot(d).update(animate=1), False,
+     "true is the one spelling of an animate object type"),
     ("Domain's Enumeration carries 'domain'",
      lambda d: d["model"]["domains"][0]["datatype"].update(domain="Vondstsoort"), False,
      "B2: at the declaration position the Domain wrapper's name is the one spelling"),
@@ -463,15 +481,15 @@ def _l2_base():
         version = {"validity": dict(_ALWAYS), "target": ref("vondstwaarde", "Jutter"), "value": value}
         if condition is not None:
             version["condition"] = condition
-        version.update(initialisation=False, presentation="calculation")
+        version.update(kind="attribute", presentation="calculation")
         return {"node": "Rule", "name": name, "versions": [version]}
     d["model"]["objectTypes"].append({
-        "node": "ObjectType", "name": "Vondst", "animate": False, "plural": "Vondsten",
+        "node": "ObjectType", "name": "Vondst", "plural": "Vondsten",
         "attributes": [{"node": "Attribute", "name": "gewicht", "datatype": dict(num)}],
         "characteristics": [{"node": "Characteristic", "name": "aangespoeld",
                              "kind": "adjectival"}]})
     d["model"]["objectTypes"].append({
-        "node": "ObjectType", "name": "Muntvondst", "supertype": "Vondst", "animate": False,
+        "node": "ObjectType", "name": "Muntvondst", "supertype": "Vondst",
         "attributes": [], "characteristics": []})
     d["model"]["factTypes"].append({
         "node": "FactType", "name": "vondstregistratie", "reciprocal": False,
@@ -744,7 +762,7 @@ def _l3_base():
         "value": {"node": "Literal", "value": {"number": "5"},
                   "type": {"node": "Number", "whole": True, "decimals": 0, "sign": "unspecified",
                            "unit": [dict(pct)]}},
-        "initialisation": False, "presentation": "calculation"}]})
+        "kind": "attribute", "presentation": "calculation"}]})
     return d
 
 
@@ -981,12 +999,12 @@ def _l4_base():
     soort = {"node": "Enumeration", "domain": "Vondstsoort", "values": ["hout", "touw"]}
     plaats = [{"name": "Wad", "payload": None}, {"name": "Strand", "payload": None}]
 
-    def version(target, value, condition=None, initialisation=False, presentation=None,
+    def version(target, value, condition=None, kind="attribute", presentation=None,
                 validity=None):
         v = {"validity": validity or dict(_ALWAYS), "target": target, "value": value}
         if condition is not None:
             v["condition"] = condition
-        v["initialisation"] = initialisation
+        v["kind"] = kind
         if presentation is not None:
             v["presentation"] = presentation
         return v
@@ -1012,11 +1030,12 @@ def _l4_base():
                           condition=kenmerk("aangemeld"), presentation="equation",
                           validity={"node": "Validity", "from": "2026-01-01"})),
              statuteAnnotations=["art. 3 Jutterswet"]),
-        # a characteristic write carries neither the flag nor the tag; an initialisation the flag
+        # a characteristic write carries kind 'characteristic' without presentation; an initialisation kind 'initialisation'
         rule("aanmelding", version(ref("aangemeld", "Jutter"),
-                                   lit({"boolean": True}, {"node": "Boolean"}))),
+                                   lit({"boolean": True}, {"node": "Boolean"}),
+                                   kind="characteristic")),
         rule("beginwaarde", version(ref("vondstwaarde", "Jutter"), lit({"number": "0"}, dict(num)),
-                                    initialisation=True)),
+                                    kind="initialisation")),
         rule("bijnaam", version(ref("bijnaam", "Jutter"), lit({"text": "de jutter"}, {"node": "Text"}),
                                 presentation="equation")),
         rule("aanmelddatum", version(ref("aangemeldOp", "Jutter"),
@@ -1275,35 +1294,46 @@ L4_SHAPE_ROWS = [
              ["naam", "soort", "bronAnnotaties"],
              "B19: a rule carries name, versions and statuteAnnotations") + [
     # --- the rule version -------------------------------------------------------------------------
-    ("RuleVersion without initialisation", _pop(lambda d: _rv(d, "jaartarief"), "initialisation"),
-     False, "B20: the initialisation flag is always written"),
-    ("RuleVersion.initialisation = null",
-     _set(lambda d: _rv(d, "jaartarief"), "initialisation", None), False,
-     "B20: the flag is a boolean"),
+    ("RuleVersion without kind", _pop(lambda d: _rv(d, "jaartarief"), "kind"),
+     False, "kind is always written (IR-SPEC ch. 3.1)"),
+    ("RuleVersion.kind = null",
+     _set(lambda d: _rv(d, "jaartarief"), "kind", None), False,
+     "kind is one of attribute, characteristic, initialisation"),
+    ("RuleVersion.kind = 'calculation'",
+     _set(lambda d: _rv(d, "jaartarief"), "kind", "calculation"), False,
+     "calculation is a presentation value, never a rule kind"),
+    ("RuleVersion.kind = 'GELIJKSTELLING'",
+     _set(lambda d: _rv(d, "jaartarief"), "kind", "GELIJKSTELLING"), False,
+     "v0 rule kind spelling is not a member of RuleVersion.kind"),
     ("RuleVersion.validity = null", _set(lambda d: _rv(d, "jaartarief"), "validity", None), False,
      "every version writes its validity; always is a Validity with neither bound"),
     ("RuleVersion without validity", _pop(lambda d: _rv(d, "jaartarief"), "validity"), False,
      "every version writes its validity (IR-SPEC ch. 3.10)"),
     ("RuleVersion.presentation = 'KENMERKTOEKENNING'",
      _set(lambda d: _rv(d, "jaartarief"), "presentation", "KENMERKTOEKENNING"), False,
-     "B20: the tag has the two values of a computing version; a characteristic write is a "
-     "version without it"),
+     "presentation has the two values of an attribute version (equation, calculation)"),
     ("RuleVersion.presentation = 'INITIALISATIE'",
      _set(lambda d: _rv(d, "jaartarief"), "presentation", "INITIALISATIE"), False,
-     "B20: the initialisation is the flag, not a tag"),
+     "initialisation is a RuleVersion.kind, never a presentation tag"),
     ("RuleVersion.presentation = null",
      _set(lambda d: _rv(d, "jaartarief"), "presentation", None), False,
-     "absent is the one spelling of no tag"),
-    ("RuleVersion with initialisation true and a presentation",
-     _set(lambda d: _rv(d, "jaartarief"), "initialisation", True), False,
-     "the initialisation flag and the presentation tag never stand together: an initialisation "
-     "has no surface form of its own"),
-    ("RuleVersion with initialisation true and no presentation",
-     lambda d: _rv(d, "jaartarief").update(initialisation=True) or
-     _rv(d, "jaartarief").pop("presentation"), True, "the initialisation"),
-    ("RuleVersion with initialisation false and no presentation",
+     "absent is the one spelling of no presentation tag"),
+    ("RuleVersion with kind attribute and no presentation",
      _pop(lambda d: _rv(d, "jaartarief"), "presentation"), True,
-     "a characteristic write; that its target names one is WF-022's"),
+     "presentation is optional presentation metadata on an attribute version (IR-SPEC ch. 3.1, ch. 10)"),
+    ("RuleVersion with kind initialisation and a presentation",
+     _set(lambda d: _rv(d, "jaartarief"), "kind", "initialisation"), False,
+     "a presentation tag stands only on an 'attribute' rule version"),
+    ("RuleVersion with kind characteristic and a presentation",
+     _set(lambda d: _rv(d, "jaartarief"), "kind", "characteristic"), False,
+     "a presentation tag stands only on an 'attribute' rule version"),
+    ("RuleVersion with kind initialisation and no presentation",
+     lambda d: _rv(d, "jaartarief").update(kind="initialisation") or
+     _rv(d, "jaartarief").pop("presentation"), True, "an initialisation rule version"),
+    ("RuleVersion with kind characteristic and no presentation",
+     lambda d: _rv(d, "jaartarief").update(kind="characteristic") or
+     _rv(d, "jaartarief").pop("presentation"), True,
+     "a characteristic rule version; that its target names one is WF-022's"),
     ("RuleVersion without condition", _pop(lambda d: _rv(d, "jaartarief", 1), "condition"), True,
      "absent is unconditional"),
     ("RuleVersion.condition = null", _set(lambda d: _rv(d, "jaartarief", 1), "condition", None),
@@ -1317,9 +1347,8 @@ L4_SHAPE_ROWS = [
     ("RuleVersion.value = null", _set(lambda d: _rv(d, "jaartarief"), "value", None), False,
      "the value is always written (IR-SPEC ch. 3.1)"),
 ] + _v0_keys("RuleVersion", lambda d: _rv(d, "jaartarief"),
-             ["naam", "soort", "doel", "waarde", "voorwaarde", "geldigheid"],
-             "B19, B20: a version writes validity, target, value, condition, initialisation and "
-             "presentation") + [
+             ["naam", "soort", "doel", "waarde", "voorwaarde", "geldigheid", "initialisation"],
+             "a version writes validity, target, value, condition, kind and optional presentation") + [
     # --- allocation, object creation, fact creation, consistency ----------------------------------
     ("AllocationVersion.method = 'COMPLEX'", _set(_ALLOC, "method", "COMPLEX"), False,
      "the v0 placeholder of an unhandled form is no method (IR-SPEC ch. 3.2)"),
@@ -1520,7 +1549,7 @@ def _l5_base():
         v = {"validity": dict(_ALWAYS), "target": target, "value": value}
         if condition is not None:
             v["condition"] = condition
-        v.update(initialisation=False, presentation=presentation)
+        v.update(kind="attribute", presentation=presentation)
         return {"node": "Rule", "name": name, "versions": [v]}
 
     m["dimensions"] = [{"node": "Dimension", "name": "kustvak", "plural": "kustvakken",
@@ -2272,6 +2301,42 @@ def _key_order(inst, s, path, doc):
 # The place of inferFromEmpty in the root's key order, held on the M1 base in both polarities, the way check 1c holds
 # its shape: directly after format the root follows the schema's order, after diagnostics it does not. The probes
 # leave the counts of the corpus walk as they were.
+def _ot_reorder(d, after):
+    ot = _ot(d)
+    ot.pop("animate")
+    items = list(ot.items())
+    ot.clear()
+    for k, v in items:
+        ot[k] = v
+        if k == after:
+            ot["animate"] = True
+
+
+def _char_reorder(d, after):
+    c = _char(d)
+    c.pop("kind")
+    items = list(c.items())
+    c.clear()
+    for k, v in items:
+        c[k] = v
+        if k == after:
+            c["kind"] = "adjectival"
+
+
+def _rv_order(keys):
+    def mutate(d):
+        parts = {
+            "validity": {"node": "Validity"},
+            "target": {"node": "AttributeReference", "attribute": "vondstwaarde", "subjectType": "Jutter"},
+            "value": {"node": "Literal", "value": {"number": "1"},
+                      "type": {"node": "Number", "whole": True, "decimals": 0, "sign": "unspecified"}},
+            "kind": "attribute",
+            "presentation": "equation",
+        }
+        d["rules"]["rules"] = [{"node": "Rule", "name": "proef", "versions": [{k: parts[k] for k in keys}]}]
+    return mutate
+
+
 ORDER_ROWS = [
     ("inferFromEmpty directly after format", _root_with("inferFromEmpty", False), True),
     ("inferFromEmpty after diagnostics", _root_with("inferFromEmpty", False, after="diagnostics"), False),
@@ -2286,6 +2351,17 @@ ORDER_ROWS = [
     ("complete directly after a to-many role's many", _member_with(lambda d: _role(d, many=True), "complete", True, after="many"), True),
     ("complete before a to-many role's many", _member_with(lambda d: _role(d, many=True), "complete", True, after="objectType"), False),
     ("complete after a to-many role's origin", _member_with(lambda d: _role(d, many=True), "complete", True, after="origin"), False),
+    # optional presentation fields and RuleVersion.kind (card optional-presentation-wire, 2026-12-02)
+    ("ObjectType.animate directly after name", lambda d: _ot_reorder(d, "name"), True),
+    ("ObjectType.animate after plural", lambda d: _ot_reorder(d, "plural"), False),
+    ("ObjectType.animate after attributes", lambda d: _ot_reorder(d, "attributes"), False),
+    ("Characteristic without kind", lambda d: _char(d).pop("kind"), True),
+    ("Characteristic.kind directly after name", lambda d: _char_reorder(d, "name"), True),
+    ("Characteristic.kind after timeline", lambda d: _char_reorder(d, "timeline"), False),
+    ("RuleVersion with kind before presentation", _rv_order(["validity", "target", "value", "kind", "presentation"]), True),
+    ("RuleVersion with kind and no presentation", _rv_order(["validity", "target", "value", "kind"]), True),
+    ("RuleVersion with presentation before kind", _rv_order(["validity", "target", "value", "presentation", "kind"]), False),
+    ("RuleVersion with kind before value", _rv_order(["validity", "target", "kind", "value", "presentation"]), False),
 ]
 order_bad = 0
 for row, mutate, want_in_order in ORDER_ROWS:

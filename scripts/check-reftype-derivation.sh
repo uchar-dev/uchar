@@ -267,11 +267,14 @@
 # The same question for the presentation fields of the model and rule layers: how a source spelled
 # something, which no executor's answer may depend on. A field the schema leaves optional is STRIPPED; a
 # field the schema requires, or whose presence is core, keeps its place and has its value EXCHANGED:
-#   - kind: every `Characteristic.kind` rotated adjectival -> possessive -> nominal -> adjectival, so
-#     every characteristic carries another valid kind (required in the schema);
-#   - rule-presentation: the `presentation` of every rule version that carries one exchanged, equation
-#     <-> calculation; the tag stays, because its presence is what makes a version a computation
-#     (IR-SPEC ch. 3.1), which is core;
+#   - kind: every `Characteristic.kind` stripped (optional since card optional-presentation-wire, 2026-12-02;
+#     rotated adjectival -> possessive -> nominal until then);
+#   - rule-presentation: every `RuleVersion.presentation` stripped (optional since card optional-presentation-wire,
+#     2026-12-02, once `RuleVersion.kind` took over the core rule kind; exchanged equation <-> calculation until then);
+#   - animate: every `ObjectType.animate` stripped (optional true-only flag since card optional-presentation-wire);
+#   - object-plural: every `ObjectType.plural` stripped;
+#   - attribute-plural: every `Attribute.plural` stripped;
+#   - dimension-plural: every `Dimension.plural` stripped (`Role.plural` and `DayKind.plural` stay core);
 #   - preposition: every `Dimension.preposition` stripped;
 #   - percentage: every percentage tag (`presentation: "percentage"` on a Number) stripped;
 #   - rule-group: every `RuleGroup` with `recursive: false` taken out of `ruleGroups`; a recursive group
@@ -311,8 +314,15 @@
 # joined the leg after: ref failing on a diagnostic with an odd line and the Drools loader refusing a rule with
 # statute annotations made the leg red, naming diagnostics for ref on 5 cases of 3 goldens and rule-annotations
 # for both Drools branches on 11 goldens. For the source record: the Drools loader refusing a comparison without
-# one made the leg red on 189 goldens for both branches, naming source. No survivor list: no reading of a presentation field
-# is a legitimate one. A field that no golden carries fails its floor.
+# one made the leg red on 189 goldens for both branches, naming source. Measured by mutation on 2026-12-02
+# (card optional-presentation-wire), six readers at once for the two fields switched to strip and the four new
+# strip fields: ref faulting on characteristic `afgekeurd` without `kind` and on any `Dimension` without `plural`,
+# clingo faulting on attribute rule `bergpremie` without `presentation`, and the Drools loader refusing
+# `ObjectType` `Strandjutter` with `animate`, `ObjectType` `Duinkavel` with `plural` and `Attribute` `bewaartarief`
+# with `plural`. The leg went red (rc=1) and named every field on its own: `kind` for ref on 2 goldens (7 cases),
+# `dimension-plural` for ref on 9 goldens (15 cases), `rule-presentation` for clingo on 1 golden (5 cases), and
+# `animate` on 2 goldens, `object-plural` on 2 and `attribute-plural` on 3 for both Drools branches. No survivor
+# list: no reading of a presentation field is a legitimate one. A field that no golden carries fails its floor.
 set -u
 cd "$(git rev-parse --show-toplevel)" || exit 2
 
@@ -978,27 +988,52 @@ def nodes(j, kind):
             yield from nodes(v, kind)
 
 
-# The rotation moves every kind to another valid one, so a reader of any single value sees it change.
-KIND_ROTATION = {"adjectival": "possessive", "possessive": "nominal", "nominal": "adjectival"}
-PRESENTATION_EXCHANGE = {"equation": "calculation", "calculation": "equation"}
-
-
 def kind(doc):
     n = 0
     for c in nodes(doc, "Characteristic"):
-        c["kind"] = KIND_ROTATION[c["kind"]]
-        n += 1
+        if c.pop("kind", None) is not None:
+            n += 1
     return n
 
 
 def rule_presentation(doc):
-    # Only the value moves: the tag's presence decides the rule kind (IR-SPEC ch. 3.1), which is core.
     n = 0
     for rule in doc["rules"].get("rules", []):
         for version in rule["versions"]:
-            if "presentation" in version:
-                version["presentation"] = PRESENTATION_EXCHANGE[version["presentation"]]
+            if version.pop("presentation", None) is not None:
                 n += 1
+    return n
+
+
+def animate(doc):
+    n = 0
+    for ot in nodes(doc, "ObjectType"):
+        if ot.pop("animate", None) is not None:
+            n += 1
+    return n
+
+
+def object_plural(doc):
+    n = 0
+    for ot in nodes(doc, "ObjectType"):
+        if ot.pop("plural", None) is not None:
+            n += 1
+    return n
+
+
+def attribute_plural(doc):
+    n = 0
+    for a in nodes(doc, "Attribute"):
+        if a.pop("plural", None) is not None:
+            n += 1
+    return n
+
+
+def dimension_plural(doc):
+    n = 0
+    for d in nodes(doc, "Dimension"):
+        if d.pop("plural", None) is not None:
+            n += 1
     return n
 
 
@@ -1087,8 +1122,11 @@ def source(doc):
 
 # rule-group comes last: the groups it takes out carry source records, which the source change must count on the
 # combined copy as on its own.
-FIELDS = [("kind", kind), ("rule-presentation", rule_presentation), ("preposition", preposition),
-          ("percentage", percentage), ("rule-annotations", rule_annotations), ("diagnostics", diagnostics),
+FIELDS = [("kind", kind), ("rule-presentation", rule_presentation),
+          ("animate", animate), ("object-plural", object_plural),
+          ("attribute-plural", attribute_plural), ("dimension-plural", dimension_plural),
+          ("preposition", preposition), ("percentage", percentage),
+          ("rule-annotations", rule_annotations), ("diagnostics", diagnostics),
           ("source", source), ("rule-group", rule_group)]
 
 
@@ -1289,10 +1327,18 @@ EXPECTED_MIN_ANNOTATIONS_STRIPPED=29 # 2026-10-21: measured 29 statuteAnnotation
 EXPECTED_MIN_PRESENTATION_GOLDENS=407       # 2026-11-11: measured 407 goldens with a presentation field and case files;
                                             # RAISED from 394 when the source record joined the leg (11 goldens carry
                                             # no other presentation field)
-EXPECTED_MIN_KIND_GOLDENS=211               # 2026-11-11: measured 211 goldens with a characteristic
-EXPECTED_MIN_KIND_ROTATED=438               # 2026-11-11: measured 438 characteristic kinds rotated
-EXPECTED_MIN_RULE_PRESENTATION_GOLDENS=342  # 2026-11-11: measured 342 goldens with a tagged rule version
-EXPECTED_MIN_RULE_PRESENTATION_EXCHANGED=866  # 2026-11-23: measured 866 presentation values exchanged (868 on 2026-11-11; lowered with the card one-empty, which drops the goldens of the absence markers)
+EXPECTED_MIN_KIND_GOLDENS=227               # 2026-12-02: measured 227 goldens with a tagged characteristic (switched from rotation to strip; Catala and F-logic goldens omit kind)
+EXPECTED_MIN_KIND_STRIPPED=517              # 2026-12-02: measured 517 characteristic kinds stripped
+EXPECTED_MIN_RULE_PRESENTATION_GOLDENS=347  # 2026-12-02: measured 347 goldens with a tagged rule version (switched from exchange to strip; Catala and F-logic goldens omit presentation)
+EXPECTED_MIN_RULE_PRESENTATION_STRIPPED=871 # 2026-12-02: measured 871 presentation tags of rule versions stripped
+EXPECTED_MIN_ANIMATE_GOLDENS=238            # 2026-12-02: measured 238 goldens with an animate object type (card optional-presentation-wire)
+EXPECTED_MIN_ANIMATE_STRIPPED=248           # 2026-12-02: measured 248 ObjectType.animate flags stripped
+EXPECTED_MIN_OBJECT_PLURAL_GOLDENS=434      # 2026-12-02: measured 434 goldens with an ObjectType.plural
+EXPECTED_MIN_OBJECT_PLURAL_STRIPPED=696     # 2026-12-02: measured 696 ObjectType.plural values stripped
+EXPECTED_MIN_ATTRIBUTE_PLURAL_GOLDENS=27    # 2026-12-02: measured 27 goldens with an Attribute.plural
+EXPECTED_MIN_ATTRIBUTE_PLURAL_STRIPPED=30   # 2026-12-02: measured 30 Attribute.plural values stripped
+EXPECTED_MIN_DIMENSION_PLURAL_GOLDENS=9     # 2026-12-02: measured 9 goldens with a Dimension.plural
+EXPECTED_MIN_DIMENSION_PLURAL_STRIPPED=12   # 2026-12-02: measured 12 Dimension.plural values stripped
 EXPECTED_MIN_PREPOSITION_GOLDENS=9          # 2026-11-23: measured 9 goldens with a dimension preposition (10 on 2026-11-11; lowered with the card one-empty, which drops jutterswet-afwezigheidsmarkers-cel)
 EXPECTED_MIN_PREPOSITION_STRIPPED=12        # 2026-11-23: measured 12 prepositions stripped (13 on 2026-11-11; lowered with the same golden)
 EXPECTED_MIN_PERCENTAGE_GOLDENS=7           # 2026-11-11: measured 7 goldens with a percentage tag
@@ -1675,7 +1721,7 @@ fields_alone() {   # <executor> <untouched ir.json> <copies' directory> <file of
                 echo "  $1 gives the same outcome on the untouched golden: it misses the pinned outcome there too (gates 5 and 6), so no field is assigned"
                 return
             fi
-            for fa_field in kind rule-presentation preposition percentage rule-annotations diagnostics source rule-group; do
+            for fa_field in kind rule-presentation animate object-plural attribute-plural dimension-plural preposition percentage rule-annotations diagnostics source rule-group; do
                 [ -f "$3/$fa_field.json" ] || continue
                 fa_out=$(outcome "$1" "$3/$fa_field.json" "$fa_case")
                 [ "$fa_out" = "$fa_base" ] && continue
@@ -1690,7 +1736,7 @@ fields_alone() {   # <executor> <untouched ir.json> <copies' directory> <file of
             fa_dir=$3 fa_cases=$4
             set --
             while IFS= read -r fa_case; do set -- "$@" "$fa_case"; done < "$fa_cases"
-            for fa_field in kind rule-presentation preposition percentage rule-annotations diagnostics source rule-group; do
+            for fa_field in kind rule-presentation animate object-plural attribute-plural dimension-plural preposition percentage rule-annotations diagnostics source rule-group; do
                 [ -f "$fa_dir/$fa_field.json" ] || continue
                 fa_copy=$(java $PARALLEL_JVM_FLAGS -jar "$JAR" $fa_flag "$fa_dir/$fa_field.json" "$@" 2>/dev/null | tail -1)
                 if [ "$fa_field" = source ]; then
@@ -1743,6 +1789,10 @@ leg_presentation() {
     n_pgoldens=0
     n_kind_goldens=0 n_kind=0
     n_rp_goldens=0 n_rp=0
+    n_anim_goldens=0 n_anim=0
+    n_opl_goldens=0 n_opl=0
+    n_apl_goldens=0 n_apl=0
+    n_dpl_goldens=0 n_dpl=0
     n_prep_goldens=0 n_prep=0
     n_pct_goldens=0 n_pct=0
     n_rg_goldens=0 n_rg=0
@@ -1750,13 +1800,17 @@ leg_presentation() {
     n_diag_goldens=0 n_diag=0
     n_src_goldens=0 n_src=0 n_srcx=0 n_rendered=0 n_rendered_clingo=0
     n_preplays=0
-    while read -r i dir nk nrp nprep npct nra ndiag nsrc nsrcx nrg; do
+    while read -r i dir nk nrp nanim nopl napl ndpl nprep npct nra ndiag nsrc nsrcx nrg; do
         ident=${dir#corpus/golden/}
         ir=$dir/ir.json
         pdir="$WORK/presentation/$ident"
         n_pgoldens=$((n_pgoldens + 1))
         [ "$nk" -eq 0 ] || { n_kind_goldens=$((n_kind_goldens + 1)); n_kind=$((n_kind + nk)); }
         [ "$nrp" -eq 0 ] || { n_rp_goldens=$((n_rp_goldens + 1)); n_rp=$((n_rp + nrp)); }
+        [ "$nanim" -eq 0 ] || { n_anim_goldens=$((n_anim_goldens + 1)); n_anim=$((n_anim + nanim)); }
+        [ "$nopl" -eq 0 ] || { n_opl_goldens=$((n_opl_goldens + 1)); n_opl=$((n_opl + nopl)); }
+        [ "$napl" -eq 0 ] || { n_apl_goldens=$((n_apl_goldens + 1)); n_apl=$((n_apl + napl)); }
+        [ "$ndpl" -eq 0 ] || { n_dpl_goldens=$((n_dpl_goldens + 1)); n_dpl=$((n_dpl + ndpl)); }
         [ "$nprep" -eq 0 ] || { n_prep_goldens=$((n_prep_goldens + 1)); n_prep=$((n_prep + nprep)); }
         [ "$npct" -eq 0 ] || { n_pct_goldens=$((n_pct_goldens + 1)); n_pct=$((n_pct + npct)); }
         [ "$nrg" -eq 0 ] || { n_rg_goldens=$((n_rg_goldens + 1)); n_rg=$((n_rg + nrg)); }
@@ -1814,9 +1868,10 @@ leg_presentation() {
             fi
         fi
     done < "$WORK/presentation.list"
-    printf 'leg_status=%s n_pgoldens=%s n_kind_goldens=%s n_kind=%s n_rp_goldens=%s n_rp=%s n_prep_goldens=%s n_prep=%s n_pct_goldens=%s n_pct=%s n_rg_goldens=%s n_rg=%s n_ra_goldens=%s n_ra=%s n_diag_goldens=%s n_diag=%s n_src_goldens=%s n_src=%s n_srcx=%s n_rendered=%s n_rendered_clingo=%s n_preplays=%s\n' \
-        "$status" "$n_pgoldens" "$n_kind_goldens" "$n_kind" "$n_rp_goldens" "$n_rp" "$n_prep_goldens" "$n_prep" \
-        "$n_pct_goldens" "$n_pct" "$n_rg_goldens" "$n_rg" "$n_ra_goldens" "$n_ra" \
+    printf 'leg_status=%s n_pgoldens=%s n_kind_goldens=%s n_kind=%s n_rp_goldens=%s n_rp=%s n_anim_goldens=%s n_anim=%s n_opl_goldens=%s n_opl=%s n_apl_goldens=%s n_apl=%s n_dpl_goldens=%s n_dpl=%s n_prep_goldens=%s n_prep=%s n_pct_goldens=%s n_pct=%s n_rg_goldens=%s n_rg=%s n_ra_goldens=%s n_ra=%s n_diag_goldens=%s n_diag=%s n_src_goldens=%s n_src=%s n_srcx=%s n_rendered=%s n_rendered_clingo=%s n_preplays=%s\n' \
+        "$status" "$n_pgoldens" "$n_kind_goldens" "$n_kind" "$n_rp_goldens" "$n_rp" \
+        "$n_anim_goldens" "$n_anim" "$n_opl_goldens" "$n_opl" "$n_apl_goldens" "$n_apl" "$n_dpl_goldens" "$n_dpl" \
+        "$n_prep_goldens" "$n_prep" "$n_pct_goldens" "$n_pct" "$n_rg_goldens" "$n_rg" "$n_ra_goldens" "$n_ra" \
         "$n_diag_goldens" "$n_diag" "$n_src_goldens" "$n_src" "$n_srcx" "$n_rendered" "$n_rendered_clingo" "$n_preplays" > "$WORK/presentation.counts"
 }
 
@@ -1916,10 +1971,18 @@ presentation_floor() {   # <count> <floor> <name of the floor> <what was counted
     fi
 }
 presentation_floor "$n_pgoldens" "$EXPECTED_MIN_PRESENTATION_GOLDENS" EXPECTED_MIN_PRESENTATION_GOLDENS 'golden(s) with a presentation field and case files'
-presentation_floor "$n_kind_goldens" "$EXPECTED_MIN_KIND_GOLDENS" EXPECTED_MIN_KIND_GOLDENS 'golden(s) with a characteristic'
-presentation_floor "$n_kind" "$EXPECTED_MIN_KIND_ROTATED" EXPECTED_MIN_KIND_ROTATED 'characteristic kind(s) rotated'
+presentation_floor "$n_kind_goldens" "$EXPECTED_MIN_KIND_GOLDENS" EXPECTED_MIN_KIND_GOLDENS 'golden(s) with a tagged characteristic'
+presentation_floor "$n_kind" "$EXPECTED_MIN_KIND_STRIPPED" EXPECTED_MIN_KIND_STRIPPED 'characteristic kind(s) stripped'
 presentation_floor "$n_rp_goldens" "$EXPECTED_MIN_RULE_PRESENTATION_GOLDENS" EXPECTED_MIN_RULE_PRESENTATION_GOLDENS 'golden(s) with a tagged rule version'
-presentation_floor "$n_rp" "$EXPECTED_MIN_RULE_PRESENTATION_EXCHANGED" EXPECTED_MIN_RULE_PRESENTATION_EXCHANGED 'presentation value(s) of a rule version exchanged'
+presentation_floor "$n_rp" "$EXPECTED_MIN_RULE_PRESENTATION_STRIPPED" EXPECTED_MIN_RULE_PRESENTATION_STRIPPED 'presentation tag(s) of rule versions stripped'
+presentation_floor "$n_anim_goldens" "$EXPECTED_MIN_ANIMATE_GOLDENS" EXPECTED_MIN_ANIMATE_GOLDENS 'golden(s) with an animate object type'
+presentation_floor "$n_anim" "$EXPECTED_MIN_ANIMATE_STRIPPED" EXPECTED_MIN_ANIMATE_STRIPPED 'ObjectType.animate flag(s) stripped'
+presentation_floor "$n_opl_goldens" "$EXPECTED_MIN_OBJECT_PLURAL_GOLDENS" EXPECTED_MIN_OBJECT_PLURAL_GOLDENS 'golden(s) with an ObjectType.plural'
+presentation_floor "$n_opl" "$EXPECTED_MIN_OBJECT_PLURAL_STRIPPED" EXPECTED_MIN_OBJECT_PLURAL_STRIPPED 'ObjectType.plural value(s) stripped'
+presentation_floor "$n_apl_goldens" "$EXPECTED_MIN_ATTRIBUTE_PLURAL_GOLDENS" EXPECTED_MIN_ATTRIBUTE_PLURAL_GOLDENS 'golden(s) with an Attribute.plural'
+presentation_floor "$n_apl" "$EXPECTED_MIN_ATTRIBUTE_PLURAL_STRIPPED" EXPECTED_MIN_ATTRIBUTE_PLURAL_STRIPPED 'Attribute.plural value(s) stripped'
+presentation_floor "$n_dpl_goldens" "$EXPECTED_MIN_DIMENSION_PLURAL_GOLDENS" EXPECTED_MIN_DIMENSION_PLURAL_GOLDENS 'golden(s) with a Dimension.plural'
+presentation_floor "$n_dpl" "$EXPECTED_MIN_DIMENSION_PLURAL_STRIPPED" EXPECTED_MIN_DIMENSION_PLURAL_STRIPPED 'Dimension.plural value(s) stripped'
 presentation_floor "$n_prep_goldens" "$EXPECTED_MIN_PREPOSITION_GOLDENS" EXPECTED_MIN_PREPOSITION_GOLDENS 'golden(s) with a dimension preposition'
 presentation_floor "$n_prep" "$EXPECTED_MIN_PREPOSITION_STRIPPED" EXPECTED_MIN_PREPOSITION_STRIPPED 'preposition(s) stripped'
 presentation_floor "$n_pct_goldens" "$EXPECTED_MIN_PERCENTAGE_GOLDENS" EXPECTED_MIN_PERCENTAGE_GOLDENS 'golden(s) with a percentage tag'
@@ -2022,10 +2085,14 @@ if [ "$status" -eq 0 ]; then
     printf '  name leg: %s golden(s) with named or annotated defaults, floor %s; %s names stripped (floor %s), %s statuteAnnotations lists (floor %s); %s executor replays reproduce the untouched outcome\n' \
         "$n_ngoldens" "$EXPECTED_MIN_NAME_GOLDENS" "$n_n_stripped" "$EXPECTED_MIN_NAME_STRIPPED" \
         "$n_a_stripped" "$EXPECTED_MIN_ANNOTATIONS_STRIPPED" "$n_nreplays"
-    printf '  presentation leg: %s golden(s) on one combined copy each, floor %s; %s characteristic kinds rotated over %s goldens (floors %s, %s), %s rule presentation values exchanged over %s (floors %s, %s), %s prepositions stripped over %s (floors %s, %s), %s percentage tags stripped over %s (floors %s, %s), %s non-recursive rule groups stripped over %s (floors %s, %s), %s statuteAnnotations lists of rules stripped over %s (floors %s, %s), %s diagnostics exchanged over %s (floors %s, %s), %s source records stripped and %s Unresolved snippets exchanged over %s (floors %s, %s, %s; %s Drools status lines and %s clingo refusals differ only in a quoted snippet); %s executor replays reproduce the untouched outcome\n' \
+    printf '  presentation leg: %s golden(s) on one combined copy each, floor %s; %s characteristic kinds stripped over %s goldens (floors %s, %s), %s rule presentation tags stripped over %s (floors %s, %s), %s ObjectType.animate flags stripped over %s (floors %s, %s), %s ObjectType.plural stripped over %s (floors %s, %s), %s Attribute.plural stripped over %s (floors %s, %s), %s Dimension.plural stripped over %s (floors %s, %s), %s prepositions stripped over %s (floors %s, %s), %s percentage tags stripped over %s (floors %s, %s), %s non-recursive rule groups stripped over %s (floors %s, %s), %s statuteAnnotations lists of rules stripped over %s (floors %s, %s), %s diagnostics exchanged over %s (floors %s, %s), %s source records stripped and %s Unresolved snippets exchanged over %s (floors %s, %s, %s; %s Drools status lines and %s clingo refusals differ only in a quoted snippet); %s executor replays reproduce the untouched outcome\n' \
         "$n_pgoldens" "$EXPECTED_MIN_PRESENTATION_GOLDENS" \
-        "$n_kind" "$n_kind_goldens" "$EXPECTED_MIN_KIND_ROTATED" "$EXPECTED_MIN_KIND_GOLDENS" \
-        "$n_rp" "$n_rp_goldens" "$EXPECTED_MIN_RULE_PRESENTATION_EXCHANGED" "$EXPECTED_MIN_RULE_PRESENTATION_GOLDENS" \
+        "$n_kind" "$n_kind_goldens" "$EXPECTED_MIN_KIND_STRIPPED" "$EXPECTED_MIN_KIND_GOLDENS" \
+        "$n_rp" "$n_rp_goldens" "$EXPECTED_MIN_RULE_PRESENTATION_STRIPPED" "$EXPECTED_MIN_RULE_PRESENTATION_GOLDENS" \
+        "$n_anim" "$n_anim_goldens" "$EXPECTED_MIN_ANIMATE_STRIPPED" "$EXPECTED_MIN_ANIMATE_GOLDENS" \
+        "$n_opl" "$n_opl_goldens" "$EXPECTED_MIN_OBJECT_PLURAL_STRIPPED" "$EXPECTED_MIN_OBJECT_PLURAL_GOLDENS" \
+        "$n_apl" "$n_apl_goldens" "$EXPECTED_MIN_ATTRIBUTE_PLURAL_STRIPPED" "$EXPECTED_MIN_ATTRIBUTE_PLURAL_GOLDENS" \
+        "$n_dpl" "$n_dpl_goldens" "$EXPECTED_MIN_DIMENSION_PLURAL_STRIPPED" "$EXPECTED_MIN_DIMENSION_PLURAL_GOLDENS" \
         "$n_prep" "$n_prep_goldens" "$EXPECTED_MIN_PREPOSITION_STRIPPED" "$EXPECTED_MIN_PREPOSITION_GOLDENS" \
         "$n_pct" "$n_pct_goldens" "$EXPECTED_MIN_PERCENTAGE_STRIPPED" "$EXPECTED_MIN_PERCENTAGE_GOLDENS" \
         "$n_rg" "$n_rg_goldens" "$EXPECTED_MIN_RULE_GROUP_STRIPPED" "$EXPECTED_MIN_RULE_GROUP_GOLDENS" \
