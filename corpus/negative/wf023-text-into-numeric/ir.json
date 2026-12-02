@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Kavel",
-        "animate": false,
         "plural": "Kavels",
         "attributes": [
           {
@@ -60,7 +59,7 @@
                 "snippet": "'strand'"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

@@ -36,7 +36,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -225,7 +224,7 @@
                 "snippet": "het totaal van het keurtarief van alle vondsten van de Jutter die gekeurd zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

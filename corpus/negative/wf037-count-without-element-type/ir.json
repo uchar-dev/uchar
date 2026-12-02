@@ -136,7 +136,7 @@
                 "snippet": "het aantal van het gewogen vangst van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

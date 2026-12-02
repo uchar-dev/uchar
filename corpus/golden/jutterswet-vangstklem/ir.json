@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vangst",
-        "animate": false,
         "plural": "Vangsten",
         "attributes": [
           {
@@ -220,7 +219,7 @@
                 "snippet": "het ruwgewicht van de Vangst, met een minimum van 1 t"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -300,7 +299,7 @@
                 "snippet": "het ruwgewicht van de Vangst, met een maximum van 2,50 t"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -407,7 +406,7 @@
                 "snippet": "het ruwgewicht van de Vangst, met een minimum van 1 t en een maximum van 2500 kg"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

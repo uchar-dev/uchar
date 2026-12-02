@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -67,7 +66,6 @@
         "node": "ObjectType",
         "name": "Strandvondst",
         "supertype": "Vondst",
-        "animate": false,
         "plural": "Strandvondsten",
         "attributes": [],
         "characteristics": []
@@ -144,7 +142,7 @@
                 "snippet": "zijn aanspoeldatum leeg is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -190,7 +188,7 @@
                 "snippet": "zijn aanspoeldatum gevuld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -256,7 +254,7 @@
                 "snippet": "zijn gewicht groter is dan 5,00"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -322,7 +320,7 @@
                 "snippet": "zijn gewicht kleiner of gelijk is aan 5,00"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -389,7 +387,7 @@
                 "snippet": "zijn meldingsdatum plus 30 dagen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

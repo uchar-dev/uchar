@@ -278,7 +278,7 @@
                 "snippet": "(de k is k) rekenkundig afgerond op 2 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -498,7 +498,7 @@
                 "snippet": "(de k is k) rekenkundig afgerond op 2 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

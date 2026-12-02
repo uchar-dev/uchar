@@ -252,7 +252,7 @@
                 "snippet": "afhankelijk van zijn beschikking"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -331,7 +331,7 @@
                 "snippet": "zijn beschikking gelijk is aan aangehouden"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -409,7 +409,7 @@
                 "snippet": "zijn beschikking ongelijk is aan aangehouden"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -467,7 +467,7 @@
                 "snippet": "toegekend zijn borg"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

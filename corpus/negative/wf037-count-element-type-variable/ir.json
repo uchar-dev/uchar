@@ -24,7 +24,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -150,7 +149,7 @@
                 "snippet": "het aantal x"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

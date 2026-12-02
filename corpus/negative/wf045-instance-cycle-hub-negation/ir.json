@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vergunning",
-        "animate": false,
         "plural": "Vergunningen",
         "attributes": [
           {
@@ -41,7 +40,6 @@
       {
         "node": "ObjectType",
         "name": "Register",
-        "animate": false,
         "plural": "Registers",
         "attributes": [
           {
@@ -165,7 +163,7 @@
                 "role": "vorige vergunning"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -218,7 +216,7 @@
                 "snippet": "de basiseinddag van de vorige vergunning van de Vergunning leeg is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -268,7 +266,7 @@
                 "snippet": "zijn einddag leeg is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -329,7 +327,7 @@
                 }
               ]
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

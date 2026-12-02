@@ -179,7 +179,6 @@
       {
         "node": "ObjectType",
         "name": "Vlucht",
-        "animate": false,
         "plural": "Vluchten",
         "attributes": [
           {
@@ -491,7 +490,6 @@
       {
         "node": "ObjectType",
         "name": "Contingent treinmiles",
-        "animate": false,
         "attributes": [
           {
             "node": "Attribute",
@@ -1204,7 +1202,7 @@
                 "snippet": "de maximale waarde van de leeftijden van alle passagiers van de reis"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

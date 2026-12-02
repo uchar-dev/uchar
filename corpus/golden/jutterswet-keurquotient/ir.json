@@ -127,7 +127,7 @@
                 "snippet": "zijn keurpunten gedeeld door zijn keuringen groter is dan 6"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

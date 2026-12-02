@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Getijdendag",
-        "animate": false,
         "plural": "Getijdendagen",
         "attributes": [
           {
@@ -99,7 +98,7 @@
                 "snippet": "de eerste van zijn ochtendhoogwater en zijn avondhoogwater"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -149,7 +148,7 @@
                 "snippet": "de laatste van zijn ochtendhoogwater en zijn avondhoogwater"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

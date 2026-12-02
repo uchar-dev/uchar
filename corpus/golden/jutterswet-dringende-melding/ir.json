@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Ploeg",
-        "animate": false,
         "plural": "Ploegen",
         "attributes": [],
         "characteristics": [
@@ -33,7 +32,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -63,7 +61,6 @@
       {
         "node": "ObjectType",
         "name": "Weging",
-        "animate": false,
         "plural": "Wegingen",
         "attributes": [
           {
@@ -80,7 +77,6 @@
       {
         "node": "ObjectType",
         "name": "Kist",
-        "animate": false,
         "plural": "Kisten",
         "attributes": [],
         "characteristics": [
@@ -94,7 +90,6 @@
       {
         "node": "ObjectType",
         "name": "Melding",
-        "animate": false,
         "plural": "Meldingen",
         "attributes": [],
         "characteristics": [
@@ -286,7 +281,7 @@
                 "snippet": "zijn gewicht groter is dan 10"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "statuteAnnotations": [
@@ -350,7 +345,7 @@
                 }
               ]
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "statuteAnnotations": [
@@ -428,7 +423,7 @@
                 }
               ]
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "statuteAnnotations": [
@@ -513,7 +508,7 @@
                 }
               ]
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "statuteAnnotations": [
@@ -577,7 +572,7 @@
                 }
               ]
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "statuteAnnotations": [

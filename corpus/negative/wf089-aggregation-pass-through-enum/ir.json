@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Berging",
-        "animate": false,
         "attributes": [
           {
             "node": "Attribute",
@@ -36,7 +35,6 @@
       {
         "node": "ObjectType",
         "name": "Schuit",
-        "animate": false,
         "attributes": [
           {
             "node": "Attribute",
@@ -159,7 +157,7 @@
                 "snippet": "de eerste kust van alle schuiten van de Berging"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -259,7 +257,7 @@
                 "snippet": "match"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

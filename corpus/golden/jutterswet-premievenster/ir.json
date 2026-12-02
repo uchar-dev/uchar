@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -137,7 +136,7 @@
                 "snippet": "1"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -206,7 +205,7 @@
                 "snippet": "van 1 januari 2024 tot 1 januari 2025"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -275,7 +274,7 @@
                 "snippet": "van 1 januari 2024 tot en met 31 december 2024"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -331,7 +330,7 @@
                 "snippet": "vanaf 1 januari 2025"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -387,7 +386,7 @@
                 "snippet": "tot 1 januari 2024"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -438,7 +437,7 @@
                 "snippet": "vanaf de meldatum van de Vondst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -525,7 +524,7 @@
                 "snippet": "de Vondst geborgen is, en van 1 januari 2024 tot 1 januari 2025"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

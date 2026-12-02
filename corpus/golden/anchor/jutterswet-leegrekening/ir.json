@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -134,7 +133,7 @@
                 "snippet": "het gewicht van de Vondst plus 5"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -184,7 +183,7 @@
                 "snippet": "het gewicht van de Vondst min de korting"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -234,7 +233,7 @@
                 "snippet": "het gewicht van de Vondst verminderd met de korting"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -291,7 +290,7 @@
                 "snippet": "5 plus de korting van de Vondst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

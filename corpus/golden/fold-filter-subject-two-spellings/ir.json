@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Schuit",
-        "animate": false,
         "plural": "Schuiten",
         "attributes": [
           {
@@ -54,7 +53,6 @@
       {
         "node": "ObjectType",
         "name": "Lading in-een-maand",
-        "animate": false,
         "plural": "Ladingen in-een-maand",
         "attributes": [
           {
@@ -71,7 +69,6 @@
       {
         "node": "ObjectType",
         "name": "Klacht",
-        "animate": false,
         "plural": "Klachten",
         "attributes": [
           {
@@ -304,7 +301,7 @@
                 "snippet": "de eerste van de maand van alle ladingen van de Schuit die aan de volgende voorwaarde voldoen: zijn maand plus 1 mnd is later dan de laatste van de einddag van alle klachten van de Schuit"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -449,7 +446,7 @@
                 "snippet": "de eerste van de maand van alle ladingen van de Schuit die aan de volgende voorwaarde voldoen: zijn maand plus 1 mnd is later dan de laatste van de einddag van alle klachten van de schuit van de Lading in-een-maand"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -531,7 +528,7 @@
                 "snippet": "de eerste van de maand van alle ladingen van de Schuit die aan de volgende voorwaarde voldoen: zijn maand is later dan de afmeerdag van de Schuit"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -619,7 +616,7 @@
                 "snippet": "de eerste van de maand van alle ladingen van de Schuit die aan de volgende voorwaarde voldoen: zijn maand is later dan de afmeerdag van de schuit van de Lading in-een-maand"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

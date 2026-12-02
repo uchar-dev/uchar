@@ -110,7 +110,7 @@
                 "snippet": "de vondstdrempel gelijk is aan hoog"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

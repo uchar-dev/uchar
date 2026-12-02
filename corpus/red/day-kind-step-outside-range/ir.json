@@ -137,7 +137,7 @@
                 "snippet": "zijn meldtijdstip plus zijn wachtdagen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -185,7 +185,7 @@
                 "snippet": "zijn verre tijdstip plus zijn wachttermijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

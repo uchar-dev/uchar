@@ -60,7 +60,6 @@
       {
         "node": "ObjectType",
         "name": "Post",
-        "animate": false,
         "plural": "Posten",
         "attributes": [],
         "characteristics": [
@@ -175,7 +174,7 @@
                 "snippet": "(het totaal van zijn wachtvergoeding per maand gedurende de tijd dat hij wachtplichtig is) rekenkundig afgerond op 0 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

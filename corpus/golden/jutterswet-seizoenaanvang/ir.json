@@ -144,7 +144,7 @@
                 "snippet": "zijn vondstgewicht in voorjaar"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -201,7 +201,7 @@
                 "snippet": "1 kg"
               }
             },
-            "initialisation": true
+            "kind": "initialisation"
           }
         ]
       },
@@ -270,7 +270,7 @@
                 "snippet": "de som van zijn vondstgewicht over alle seizoenen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

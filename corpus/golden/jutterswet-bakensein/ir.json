@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Baken",
-        "animate": false,
         "plural": "Bakens",
         "attributes": [],
         "characteristics": [
@@ -19,7 +18,6 @@
       {
         "node": "ObjectType",
         "name": "Kustvak",
-        "animate": false,
         "plural": "Kustvakken",
         "attributes": [
           {
@@ -44,7 +42,6 @@
       {
         "node": "ObjectType",
         "name": "Post",
-        "animate": false,
         "plural": "Posten",
         "attributes": [
           {
@@ -70,7 +67,6 @@
         "node": "ObjectType",
         "name": "Sein",
         "supertype": "Baken",
-        "animate": false,
         "plural": "Seinen",
         "attributes": [],
         "characteristics": []
@@ -192,7 +188,7 @@
                 "snippet": "het aantal seinen van de post"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -242,7 +238,7 @@
                 "snippet": "het aantal vakseinen van het kustvak"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

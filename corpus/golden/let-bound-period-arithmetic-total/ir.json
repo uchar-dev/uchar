@@ -142,7 +142,7 @@
                 "snippet": "het product is zijn strandloon maal zijn stormtoeslag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -187,7 +187,7 @@
                 "snippet": "het totaal van zijn loonproduct"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

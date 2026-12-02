@@ -191,7 +191,7 @@
                 "snippet": "(de kindertallen gevouwen tot het machttotaal) rekenkundig afgerond op 0 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

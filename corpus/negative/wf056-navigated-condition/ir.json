@@ -55,7 +55,6 @@
       {
         "node": "ObjectType",
         "name": "Baken",
-        "animate": false,
         "plural": "Bakens",
         "attributes": [],
         "characteristics": [
@@ -156,7 +155,7 @@
                 "snippet": "het tijdsevenredig deel per maand van zijn onderhoudstarief gedurende de tijd dat hij dienstdoend is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

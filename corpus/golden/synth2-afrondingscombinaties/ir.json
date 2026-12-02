@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Partij",
-        "animate": false,
         "plural": "Partijen",
         "attributes": [
           {
@@ -202,7 +201,7 @@
                 "snippet": "de vracht van de Partij gedeeld door de eenheden van de Partij naar beneden afgerond op 0 decimalen plus de toeslag van de Partij"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -287,7 +286,7 @@
                 "snippet": "de omzet van de Partij gedeeld door de posten van de Partij rekenkundig afgerond op 1 decimaal verminderd met de aftrek van de Partij"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -369,7 +368,7 @@
                 "snippet": "20% van de grondslag van de Partij naar beneden afgerond op 0 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

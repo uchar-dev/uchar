@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Penningrecht",
-        "animate": true,
         "attributes": [
           {
             "node": "Attribute",
@@ -21,13 +20,11 @@
         "characteristics": [
           {
             "node": "Characteristic",
-            "name": "hardheid_toegepast",
-            "kind": "adjectival"
+            "name": "hardheid_toegepast"
           },
           {
             "node": "Characteristic",
-            "name": "penninggerechtigd",
-            "kind": "adjectival"
+            "name": "penninggerechtigd"
           }
         ]
       }

@@ -262,7 +262,7 @@
                 "snippet": "het aantal metingen boven de drempel"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -435,7 +435,7 @@
                 "snippet": "de som van de opgehoogde metingen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

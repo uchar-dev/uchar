@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vangst",
-        "animate": false,
         "plural": "Vangsten",
         "attributes": [
           {
@@ -162,7 +161,7 @@
                 "snippet": "(het deel is zijn deelvangst) rekenkundig afgerond op 0 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

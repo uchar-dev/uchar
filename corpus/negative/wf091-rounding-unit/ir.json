@@ -377,7 +377,7 @@
                 "snippet": "het gewicht van de Jutter afgerond op 2 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

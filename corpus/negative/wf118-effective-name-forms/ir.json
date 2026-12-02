@@ -13,7 +13,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -84,7 +83,6 @@
       {
         "node": "ObjectType",
         "name": "Schuit",
-        "animate": false,
         "plural": "Schuiten",
         "attributes": [
           {
@@ -224,7 +222,7 @@
                 "snippet": "de vinddag van de Vondst plus 3 dagen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -290,7 +288,7 @@
                 "snippet": "de stranddag van de Schuit plus 5 dagen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -390,7 +388,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - zijn opgegeven meldingsdatum is gevuld - zijn berekende meldingsdatum is gevuld - zijn opgegeven meldingsdatum is ongelijk aan zijn berekende meldingsdatum."
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "designations": [
@@ -495,7 +493,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - zijn opgegeven aangiftedatum is gevuld - zijn berekende aangiftedatum is gevuld - zijn opgegeven aangiftedatum is ongelijk aan zijn berekende aangiftedatum."
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "designations": [

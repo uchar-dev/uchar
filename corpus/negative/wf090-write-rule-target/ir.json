@@ -269,7 +269,7 @@
               "negated": false,
               "digits": 0
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -412,7 +412,7 @@
                 }
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -485,7 +485,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -580,7 +580,7 @@
                 ]
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -674,7 +674,7 @@
                 ]
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -706,7 +706,7 @@
               },
               "field": "waarde"
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

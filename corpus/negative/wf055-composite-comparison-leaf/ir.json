@@ -180,7 +180,7 @@
                 "snippet": "(het totaal van zijn wachtvergoeding per maand gedurende de tijd dat hij borgplichtig en aangesteld is) rekenkundig afgerond op 0 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

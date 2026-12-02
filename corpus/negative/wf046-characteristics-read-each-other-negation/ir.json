@@ -68,7 +68,7 @@
                 "snippet": "hij niet penninggerechtigd is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -108,7 +108,7 @@
                 "snippet": "hij niet uitgesloten is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

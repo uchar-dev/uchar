@@ -35,7 +35,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -239,7 +238,7 @@
                 "snippet": "hij actief is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -337,7 +336,7 @@
                 "role": "vondst"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

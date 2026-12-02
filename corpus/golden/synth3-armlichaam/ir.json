@@ -289,7 +289,7 @@
                 "snippet": "(de kindertallen gevouwen tot het lichaamtotaal) rekenkundig afgerond op 2 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

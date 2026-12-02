@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -150,7 +149,7 @@
                 "snippet": "zijn claimdatum plus de teruggavetermijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ],
@@ -253,7 +252,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - zijn opgegeven teruggavedatum is gevuld - zijn berekende teruggavedatum is gevuld - zijn opgegeven teruggavedatum is ongelijk aan zijn berekende teruggavedatum"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "origin": {

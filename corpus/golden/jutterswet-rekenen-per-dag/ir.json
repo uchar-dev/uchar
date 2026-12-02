@@ -687,7 +687,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -893,7 +892,7 @@
                 "snippet": "zijn strandloon maal zijn stormtoeslag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -943,7 +942,7 @@
                 "snippet": "zijn strandloon verminderd met zijn stormtoeslag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -993,7 +992,7 @@
                 "snippet": "zijn strandloon gedeeld door zijn stormtoeslag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1043,7 +1042,7 @@
                 "snippet": "zijn strandloon gedeeld door (ABS) zijn stormtoeslag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1100,7 +1099,7 @@
                 "snippet": "10% van zijn strandloon"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1145,7 +1144,7 @@
                 "snippet": "het totaal van zijn loonproduct"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -1218,7 +1217,7 @@
                 "snippet": "zijn afdrachttarief maal zijn vondstwaarde"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1324,7 +1323,7 @@
                 "snippet": "(zijn vondstwaarde verminderd met zijn vondstkorting) maal zijn afdrachttarief"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1430,7 +1429,7 @@
                 "snippet": "(zijn vondstwaarde gedeeld door zijn zoekduur) maal zijn zoekduur"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1487,7 +1486,7 @@
                 "snippet": "het totaal van zijn dagafdracht"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -1593,7 +1592,7 @@
                 "snippet": "(de som van de opbrengst van alle vondsten van de Jutter) maal zijn afdrachttarief"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1714,7 +1713,7 @@
                 "snippet": "(de som van de opbrengst van alle vondsten van de Jutter of 0 als die er niet zijn) maal zijn afdrachttarief"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1820,7 +1819,7 @@
                 "snippet": "(het totaal van de dagwaarde van alle vondsten van de Jutter) maal zijn werkduur"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1921,7 +1920,7 @@
                 "snippet": "(het totaal van zijn gewaarborgde vondstheffing) maal zijn heffingsfactor"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -2027,7 +2026,7 @@
                 "snippet": "(het totaal van de opbrengst van alle vondsten van de Jutter) maal zijn heffingsfactor"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -2148,7 +2147,7 @@
                 "snippet": "(de som van de schatting van alle vondsten van de Jutter of 0 als die er niet zijn) maal zijn heffingsfactor"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -2217,7 +2216,7 @@
                 "snippet": "10% van zijn vondstwaarde"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -2286,7 +2285,7 @@
                 "snippet": "25% van zijn dagwaardebedrag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -2399,7 +2398,7 @@
                 "snippet": "(25% van zijn dagwaardebedrag) maal zijn heffingsfactor"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

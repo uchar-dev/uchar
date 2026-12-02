@@ -140,7 +140,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -327,7 +326,7 @@
                 "snippet": "het totaal van zijn bewaarvergoeding per maand"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

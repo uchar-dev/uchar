@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vergunning",
-        "animate": false,
         "plural": "Vergunningen",
         "attributes": [
           {
@@ -175,7 +174,7 @@
                 "snippet": "de tijdsduur van zijn stopdag tot zijn einddag in hele dagen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -230,7 +229,7 @@
                 "snippet": "zijn peildag plus het restant van de vorige vergunning van de Vergunning"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -259,7 +258,7 @@
                 "snippet": "zijn einddag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Strandberging",
-        "animate": false,
         "plural": "Strandbergingen",
         "attributes": [
           {

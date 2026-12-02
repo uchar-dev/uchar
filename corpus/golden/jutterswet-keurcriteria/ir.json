@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -121,7 +120,7 @@
                 "snippet": "zijn jaartal kleiner is dan 1900"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -263,7 +262,7 @@
                 "snippet": "hij aan precies \u00e9\u00e9n van de volgende voorwaarden voldoet: - zijn lengte is groter dan 20 - hij voldoet aan ten minste \u00e9\u00e9n van de volgende voorwaarden: .. zijn gewicht is groter dan 50 .. zijn jaartal is kleiner dan 1860"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

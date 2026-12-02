@@ -352,7 +352,7 @@
                 "snippet": "de aanspraakwaarden opgeteld"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -463,7 +463,7 @@
                 "snippet": "het aantal erkende aanspraken"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

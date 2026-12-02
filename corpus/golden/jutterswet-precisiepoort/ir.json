@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -180,7 +179,7 @@
                 "snippet": "zijn opbrengst gedeeld door zijn aantal deelnemers"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -223,7 +222,7 @@
                 "snippet": "zijn ruwe aandeel naar beneden afgerond op 0 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -294,7 +293,7 @@
                 "snippet": "zijn opbrengst gedeeld door 3 rekenkundig afgerond op 2 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -351,7 +350,7 @@
                 "snippet": "zijn opbrengst gedeeld door 4"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -414,7 +413,7 @@
                 "snippet": "(het heffingspercentage van zijn taxatie) naar beneden afgerond op 2 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -471,7 +470,7 @@
                 "snippet": "zijn taxatie maal 100"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -124,7 +123,7 @@
                 "snippet": "zijn gewicht maal 1_1/2"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -181,7 +180,7 @@
                 "snippet": "zijn gewicht maal -0_1/2"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -238,7 +237,7 @@
                 "snippet": "zijn taxatie maal 3/4"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

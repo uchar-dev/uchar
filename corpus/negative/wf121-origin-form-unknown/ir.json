@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -285,7 +284,7 @@
                 "snippet": "zijn taxatie gevuld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ],
@@ -329,7 +328,7 @@
                 "snippet": "hij afwijkende opgave waarde heeft"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "statuteAnnotations": [
@@ -412,7 +411,7 @@
                 "snippet": "zijn waarde plus 2,50 \u20ac"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ],
@@ -515,7 +514,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - zijn opgegeven waarde is gevuld - zijn berekende waarde is gevuld - zijn opgegeven waarde is ongelijk aan zijn berekende waarde."
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "origin": {

@@ -40,7 +40,6 @@
       {
         "node": "ObjectType",
         "name": "Recht op premie",
-        "animate": false,
         "plural": "Rechten op premie",
         "attributes": [
           {
@@ -173,7 +172,7 @@
                 "snippet": "het vondstgewicht van het Recht op premie groter is dan 2"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -229,7 +228,7 @@
                 "snippet": "het Recht op premie toegekend is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -294,7 +293,7 @@
                 "snippet": "de som van de premie van alle rechten op premie van de Jutter of 0 als die er niet zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -352,7 +351,7 @@
                 "snippet": "het aantal rechten op premie van de Jutter die toegekend zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -415,7 +414,7 @@
                 "snippet": "zijn premiebedrag groter is dan 20"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

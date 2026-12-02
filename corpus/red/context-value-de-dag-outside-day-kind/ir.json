@@ -81,7 +81,7 @@
                 "snippet": "het jaar uit de dag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

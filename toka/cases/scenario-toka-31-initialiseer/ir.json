@@ -179,7 +179,6 @@
       {
         "node": "ObjectType",
         "name": "Vlucht",
-        "animate": false,
         "plural": "Vluchten",
         "attributes": [
           {
@@ -491,7 +490,6 @@
       {
         "node": "ObjectType",
         "name": "Contingent treinmiles",
-        "animate": false,
         "attributes": [
           {
             "node": "Attribute",
@@ -1170,7 +1168,7 @@
                 "snippet": "de initiele belasting"
               }
             },
-            "initialisation": true
+            "kind": "initialisation"
           }
         ]
       }

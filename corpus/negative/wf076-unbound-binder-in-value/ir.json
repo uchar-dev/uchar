@@ -85,7 +85,7 @@
                 "snippet": "een let die zijn binder in de waarde leest"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

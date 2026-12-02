@@ -248,7 +248,7 @@
                 "snippet": "de grondslag afhankelijk van zijn stand"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

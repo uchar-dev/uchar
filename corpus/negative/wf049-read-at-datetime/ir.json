@@ -133,7 +133,7 @@
                 "snippet": "zijn jaarquotum op zijn aanmelddatum"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

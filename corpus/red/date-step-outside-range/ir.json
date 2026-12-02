@@ -218,7 +218,7 @@
                 "snippet": "zijn meldtijd plus zijn wachtdagen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -266,7 +266,7 @@
                 "snippet": "zijn meldtijd min zijn voorloopdagen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -314,7 +314,7 @@
                 "snippet": "zijn meldtijd plus zijn wachtweken"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -362,7 +362,7 @@
                 "snippet": "zijn meldtijd plus zijn wachtmaanden"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -410,7 +410,7 @@
                 "snippet": "zijn meldtijd plus zijn wachtjaren"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

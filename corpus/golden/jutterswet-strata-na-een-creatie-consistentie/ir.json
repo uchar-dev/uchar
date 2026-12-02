@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Haven",
-        "animate": false,
         "plural": "Havens",
         "attributes": [
           {
@@ -45,7 +44,6 @@
       {
         "node": "ObjectType",
         "name": "Post",
-        "animate": false,
         "plural": "Posten",
         "attributes": [
           {
@@ -133,7 +131,7 @@
                 "snippet": "1"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -169,7 +167,7 @@
                 "snippet": "5"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -232,7 +230,7 @@
                 "snippet": "zijn y groter is dan 1"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -272,7 +270,7 @@
                 "snippet": "hij niet gesloten is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -307,7 +305,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

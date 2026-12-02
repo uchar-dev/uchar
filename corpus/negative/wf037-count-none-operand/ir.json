@@ -127,7 +127,7 @@
                 "snippet": "het aantal"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

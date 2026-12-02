@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Sleepvloot",
-        "animate": false,
         "plural": "Sleepvloten",
         "attributes": [
           {
@@ -45,7 +44,6 @@
       {
         "node": "ObjectType",
         "name": "Sleepboot",
-        "animate": false,
         "plural": "Sleepboten",
         "attributes": [
           {
@@ -181,7 +179,7 @@
                 "role": "boot"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -262,7 +260,7 @@
                 "role": "boot"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -343,7 +341,7 @@
                 "role": "boot"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -432,7 +430,7 @@
                 "role": "boot"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -481,7 +479,7 @@
                 "snippet": "het aantal boten van de Sleepvloot"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

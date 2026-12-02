@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Strandbuit",
-        "animate": false,
         "plural": "Strandbuiten",
         "attributes": [
           {

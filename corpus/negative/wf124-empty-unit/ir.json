@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Bergingsvergunning",
-        "animate": false,
         "plural": "Bergingsvergunningen",
         "attributes": [
           {
@@ -180,7 +179,7 @@
                 "snippet": "2 jaar plus de basisduur van de Bergingsvergunning"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

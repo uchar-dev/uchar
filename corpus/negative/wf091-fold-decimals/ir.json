@@ -374,7 +374,7 @@
                 "snippet": "de minimale waarde van het fijn van de Jutter en het deel van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

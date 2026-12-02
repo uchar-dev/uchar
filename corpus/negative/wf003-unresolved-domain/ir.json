@@ -111,7 +111,7 @@
                 "snippet": "zijn aantal aangemelde vondsten gelijk is aan hoog"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

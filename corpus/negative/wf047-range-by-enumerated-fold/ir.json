@@ -36,7 +36,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -212,7 +211,7 @@
                 "snippet": "de laatste van haar meldloon en het ijkloon van de bewarende jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

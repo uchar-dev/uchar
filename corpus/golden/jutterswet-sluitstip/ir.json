@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -78,7 +77,7 @@
                 "snippet": "dd. 1-7-2026 08:30:00.000"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -139,7 +138,7 @@
                 "snippet": "zijn afgiftestip eerder is dan 01-07-2026 08:30:00.000"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -199,7 +198,7 @@
                 "snippet": "zijn afgiftestip later is dan 1-07-2026 08:30:00.000"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

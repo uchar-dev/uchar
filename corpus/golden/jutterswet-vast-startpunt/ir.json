@@ -240,7 +240,7 @@
                 "snippet": "het aantal dagen in het jaar dat hij wachtplichtig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -284,7 +284,7 @@
                 "snippet": "het aantal dagen in de maand dat hij wachtplichtig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -351,7 +351,7 @@
                 "snippet": "(het totaal van zijn stormtoelage gedurende de tijd dat hij wachtplichtig is) rekenkundig afgerond op 2 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -396,7 +396,7 @@
                 "snippet": "het totaal van zijn maandtoelage"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -454,7 +454,7 @@
                 "snippet": "zijn stormwachtdagen gedurende het gehele jaar gevuld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -525,7 +525,7 @@
                 "snippet": "zijn maandwachtdagen gedurende de gehele maand groter is dan 0"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -570,7 +570,7 @@
                 "snippet": "het totaal van zijn weektoelage"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -615,7 +615,7 @@
                 "snippet": "het totaal van zijn kwartaaltoelage"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

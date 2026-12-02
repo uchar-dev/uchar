@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vergunning",
-        "animate": false,
         "plural": "Vergunningen",
         "attributes": [
           {
@@ -44,7 +43,6 @@
       {
         "node": "ObjectType",
         "name": "Termijn",
-        "animate": false,
         "plural": "Termijnen",
         "attributes": [
           {
@@ -205,7 +203,7 @@
                 "snippet": "het overschot van de termijn van de vorige vergunning van de Vergunning gevuld is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -250,7 +248,7 @@
                 "role": "houder"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -406,7 +404,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - hij is overdraagbaar - de stopdag van zijn houder is gevuld - de stopdag van zijn houder is eerder dan de basiseinddag van zijn houder"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -466,7 +464,7 @@
                 "snippet": "zijn basiseinddag plus het overschot van de termijn van de vorige vergunning van de Vergunning"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -50,7 +50,6 @@
       {
         "node": "ObjectType",
         "name": "Post",
-        "animate": false,
         "plural": "Posten",
         "attributes": [
           {
@@ -95,7 +94,6 @@
       {
         "node": "ObjectType",
         "name": "Kustvak",
-        "animate": false,
         "plural": "Kustvakken",
         "attributes": [
           {
@@ -124,7 +122,6 @@
       {
         "node": "ObjectType",
         "name": "Sein",
-        "animate": false,
         "plural": "Seinen",
         "attributes": [
           {
@@ -263,7 +260,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -304,7 +301,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -350,7 +347,7 @@
                 "role": "post"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -399,7 +396,7 @@
                 "snippet": "het aantal seinen van de post"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -464,7 +461,7 @@
                 "snippet": "de som van het gewicht van alle seinen van de post of 0 als die er niet zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -514,7 +511,7 @@
                 "snippet": "het aantal vakseinen van het kustvak"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

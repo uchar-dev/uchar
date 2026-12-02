@@ -179,7 +179,6 @@
       {
         "node": "ObjectType",
         "name": "Vlucht",
-        "animate": false,
         "plural": "Vluchten",
         "attributes": [
           {
@@ -491,7 +490,6 @@
       {
         "node": "ObjectType",
         "name": "Contingent treinmiles",
-        "animate": false,
         "attributes": [
           {
             "node": "Attribute",
@@ -1226,7 +1224,7 @@
                 "snippet": "de vluchtdatum van de Vlucht gelijk is aan de eerste paasdag van (het jaar uit (de vluchtdatum van de Vlucht))"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

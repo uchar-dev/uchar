@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Aanmelding",
-        "animate": false,
         "plural": "Aanmeldingen",
         "attributes": [
           {
@@ -59,7 +58,7 @@
                 "snippet": "15-03-2026 12:00:00.000"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

@@ -145,7 +145,7 @@
                 "snippet": "het totaal van zijn wachtvergoeding per maand gedurende de tijd dat zijn peilstand gelijk is aan zijn drempelstand"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -213,7 +213,7 @@
                 "snippet": "het totaal van zijn wachtvergoeding per maand gedurende de tijd dat zijn peilstand ongelijk is aan zijn drempelstand"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

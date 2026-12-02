@@ -59,7 +59,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [],
         "characteristics": [
@@ -171,7 +170,7 @@
                 "role": "vondst"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -224,7 +223,7 @@
                 "role": "vondst"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -277,7 +276,7 @@
                 "role": "vondst"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -331,7 +330,7 @@
                 "role": "vondst"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -385,7 +384,7 @@
                 "role": "vondst"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -438,7 +437,7 @@
                 "role": "vondst"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -491,7 +490,7 @@
                 "role": "vondst"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -576,7 +575,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - alle vondsten van de Jutter geen drijfvermogen hebben - ten minste \u00e9\u00e9n van de vondsten van de Jutter waardevol is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -630,7 +629,7 @@
                 "role": "vondst"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

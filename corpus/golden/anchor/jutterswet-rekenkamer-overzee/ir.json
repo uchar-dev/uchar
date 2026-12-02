@@ -41,7 +41,6 @@
       {
         "node": "ObjectType",
         "name": "Rekenkamer",
-        "animate": false,
         "plural": "Rekenkamers",
         "attributes": [
           {
@@ -164,7 +163,7 @@
                 "snippet": "de Rekenkamer is overzees"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -201,7 +200,7 @@
                 "snippet": "de Rekenkamer is niet overzees"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -237,7 +236,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

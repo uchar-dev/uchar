@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Dossierrecht",
-        "animate": true,
         "attributes": [
           {
             "node": "Attribute",
@@ -200,8 +199,7 @@
                 "sign": "unspecified"
               }
             },
-            "initialisation": false,
-            "presentation": "calculation"
+            "kind": "attribute"
           }
         ]
       },
@@ -364,8 +362,7 @@
                 }
               }
             },
-            "initialisation": false,
-            "presentation": "calculation"
+            "kind": "attribute"
           }
         ]
       },
@@ -403,8 +400,7 @@
               },
               "field": "telling"
             },
-            "initialisation": false,
-            "presentation": "calculation"
+            "kind": "attribute"
           }
         ]
       }

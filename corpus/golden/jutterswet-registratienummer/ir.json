@@ -85,7 +85,7 @@
                 "snippet": "zijn registratienummer numeriek is met exact 9 cijfers"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -134,7 +134,7 @@
                 "snippet": "zijn registratienummer niet numeriek is met exact 9 cijfers"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

@@ -83,7 +83,7 @@
                 "snippet": "zijn raapvergunning is geweigerd"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

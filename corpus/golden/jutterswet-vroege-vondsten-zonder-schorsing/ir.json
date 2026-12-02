@@ -48,7 +48,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -197,7 +196,7 @@
                 "snippet": "hij niet geschorst is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -339,7 +338,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - hij is niet geschorst - het aantal vondsten van de Jutter die aan de volgende voorwaarde voldoen: zijn vinddag is eerder dan de peildag van de jutter van de Vondst is groter dan 0"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -432,7 +431,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - hij is niet geschorst - de vinddag van alle vondsten van de Jutter is eerder dan de peildag van de jutter van de Vondst"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

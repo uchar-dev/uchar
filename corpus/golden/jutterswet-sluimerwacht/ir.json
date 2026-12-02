@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Seinpost",
-        "animate": false,
         "plural": "Seinposten",
         "attributes": [
           {
@@ -142,7 +141,7 @@
                 "snippet": "ten hoogste \u00e9\u00e9n van: bemand, verlicht, meldingen boven 2"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -170,7 +169,7 @@
                 "snippet": "de meldingen van de Seinpost"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

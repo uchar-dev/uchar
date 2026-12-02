@@ -177,7 +177,7 @@
                 "snippet": "de kindertallen gevouwen tot de kwartheffing"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

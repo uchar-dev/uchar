@@ -94,7 +94,7 @@
                 "snippet": "zijn opbrengst maal 0,5"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

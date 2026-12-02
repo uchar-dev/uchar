@@ -141,7 +141,7 @@
                 "snippet": "het aantal dagen in het jaar dat hij wachtplichtig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -185,7 +185,7 @@
                 "snippet": "het aantal dagen in de maand dat hij wachtplichtig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -252,7 +252,7 @@
                 "snippet": "(het totaal van zijn stormtoelage gedurende de tijd dat hij wachtplichtig is) rekenkundig afgerond op 0 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

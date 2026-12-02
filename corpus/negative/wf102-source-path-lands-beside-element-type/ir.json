@@ -80,7 +80,6 @@
       {
         "node": "ObjectType",
         "name": "Boot",
-        "animate": false,
         "plural": "Boten",
         "attributes": [],
         "characteristics": []
@@ -88,7 +87,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -119,7 +117,6 @@
       {
         "node": "ObjectType",
         "name": "Kist",
-        "animate": false,
         "plural": "Kisten",
         "attributes": [
           {
@@ -326,7 +323,7 @@
                 "snippet": "de minimale waarde van het gewicht van alle geborgen vondsten van alle gevoerde boten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

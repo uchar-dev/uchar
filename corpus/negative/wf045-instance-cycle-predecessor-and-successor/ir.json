@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vergunning",
-        "animate": false,
         "plural": "Vergunningen",
         "attributes": [
           {
@@ -124,7 +123,7 @@
                 "snippet": "zijn inleg plus het overschot van de vorige vergunning van de Vergunning"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -160,7 +159,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -222,7 +221,7 @@
                 "snippet": "zijn taxatie plus zijn toeslag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -272,7 +271,7 @@
                 "snippet": "zijn taxatie plus zijn bijslag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -316,7 +315,7 @@
                 "snippet": "hij niet drijfhout is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -360,7 +359,7 @@
                 "snippet": "hij niet wrakhout is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -417,7 +416,7 @@
                 "snippet": "zijn gewicht maal 2"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -517,7 +516,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - zijn opgegeven bergloon is gevuld - zijn berekende bergloon is gevuld - zijn opgegeven bergloon is ongelijk aan zijn berekende bergloon"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "origin": {

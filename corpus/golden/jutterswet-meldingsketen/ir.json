@@ -44,7 +44,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -204,7 +203,7 @@
                 "snippet": "de erkende meldingsdatum van de vinder van de Vondst gevuld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -340,7 +339,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - het gewicht van de Vondst is groter dan 0 - de erkende meldingsdatum van de vinder van de Vondst is later dan de vinddag van de Vondst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -402,7 +401,7 @@
                 "snippet": "de erkende meldingsdatum van de vinder van de Vondst eerder is dan de meldtermijngrens"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -478,7 +477,7 @@
                 "role": "vinder"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -524,7 +523,7 @@
                 "role": "vinder"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -573,7 +572,7 @@
                 "snippet": "de erkende meldingsdatum van de Jutter gevuld is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

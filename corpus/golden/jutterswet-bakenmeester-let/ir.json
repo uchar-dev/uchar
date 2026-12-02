@@ -131,7 +131,7 @@
                 "snippet": "Daarbij geldt: het deel is het tijdsevenredig deel per maand van zijn onderhoudstarief"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

@@ -118,7 +118,7 @@
                 "snippet": "de rang van de opvolger van de Wachter gevuld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -13,7 +13,6 @@
       {
         "node": "ObjectType",
         "name": "Dossier",
-        "animate": false,
         "plural": "Dossiers",
         "attributes": [],
         "characteristics": []

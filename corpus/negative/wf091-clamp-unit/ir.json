@@ -402,7 +402,7 @@
                 "snippet": "het gewicht van de Jutter met een minimum van 0 kg"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

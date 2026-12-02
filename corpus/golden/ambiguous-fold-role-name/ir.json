@@ -24,7 +24,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [],
         "characteristics": []
@@ -32,7 +31,6 @@
       {
         "node": "ObjectType",
         "name": "Baken",
-        "animate": false,
         "plural": "Bakens",
         "attributes": [],
         "characteristics": []
@@ -134,7 +132,7 @@
                 "snippet": "het aantal vriend van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

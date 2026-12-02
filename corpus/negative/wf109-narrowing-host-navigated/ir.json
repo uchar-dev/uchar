@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Strandrecht",
-        "animate": false,
         "plural": "Strandrechten",
         "attributes": [
           {
@@ -36,7 +35,6 @@
         "node": "ObjectType",
         "name": "Jutrecht",
         "supertype": "Strandrecht",
-        "animate": false,
         "plural": "Jutrechten",
         "attributes": [
           {
@@ -87,7 +85,6 @@
         "node": "ObjectType",
         "name": "Wrakrecht",
         "supertype": "Jutrecht",
-        "animate": false,
         "plural": "Wrakrechten",
         "attributes": [],
         "characteristics": [
@@ -101,7 +98,6 @@
       {
         "node": "ObjectType",
         "name": "Ploeg",
-        "animate": false,
         "plural": "Ploegen",
         "attributes": [],
         "characteristics": []
@@ -109,7 +105,6 @@
       {
         "node": "ObjectType",
         "name": "Logboek",
-        "animate": false,
         "plural": "Logboeken",
         "attributes": [
           {
@@ -250,7 +245,7 @@
                 "snippet": "de zeeweken van het logboek van het Wrakrecht groter of gelijk is aan de vaartijddrempel"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -333,7 +328,7 @@
                 "snippet": "de maximale waarde van het loon van alle rechten van de ploeg van het Jutrecht die aan alle volgende voorwaarden voldoen: - hij is niet het Jutrecht zelf - hij heeft de vaartijd"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -417,7 +412,7 @@
                 "snippet": "de maximale waarde van het loon van alle rechten van de ploeg van het Jutrecht die aan alle volgende voorwaarden voldoen: - hij is niet het Jutrecht zelf - hij heeft geen vaartijd"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -555,7 +550,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - zijn grens is gevuld - (de maximale waarde van het loon van alle rechten van de ploeg van het Jutrecht die aan alle volgende voorwaarden voldoen: .. hij is niet het Jutrecht zelf .. het Strandrecht heeft de vaartijd) is groter dan zijn grens"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -601,7 +596,7 @@
                 "role": "logboek"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -642,7 +637,7 @@
                 "snippet": "hij geen vaartijd heeft"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -685,11 +680,11 @@
                 "negated": false,
                 "host": "Wrakrecht",
                 "source": {
-                  "snippet": "ten minste één van de rechten van de ploeg van het Jutrecht de vaartijd heeft"
+                  "snippet": "ten minste \u00e9\u00e9n van de rechten van de ploeg van het Jutrecht de vaartijd heeft"
                 }
               },
               "source": {
-                "snippet": "ten minste één van de rechten van de ploeg van het Jutrecht de vaartijd heeft"
+                "snippet": "ten minste \u00e9\u00e9n van de rechten van de ploeg van het Jutrecht de vaartijd heeft"
               },
               "sourcePath": [
                 {
@@ -704,7 +699,7 @@
                 }
               ]
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Bergingszaak",
-        "animate": false,
         "plural": "Bergingszaken",
         "attributes": [
           {
@@ -121,7 +120,7 @@
                 "snippet": "geen van: geclaimd, bezwaren boven 0"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -202,7 +201,7 @@
                 "snippet": "ten minste \u00e9\u00e9n van: geclaimd, bezwaren boven 0"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

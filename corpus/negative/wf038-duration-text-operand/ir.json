@@ -143,7 +143,7 @@
                 "snippet": "de tijdsduur van zijn geboortedatum tot zijn peildatum in hele jaren"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -201,7 +201,7 @@
                 "snippet": "de tijdsduur van zijn geboortedatum tot zijn peildatum in hele kwartalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -259,7 +259,7 @@
                 "snippet": "de absolute tijdsduur van zijn geboortedatum tot zijn peildatum in hele maanden"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

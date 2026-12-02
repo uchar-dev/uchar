@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Strandvondst",
-        "animate": false,
         "attributes": [
           {
             "node": "Attribute",
@@ -21,8 +20,7 @@
         "characteristics": [
           {
             "node": "Characteristic",
-            "name": "meldplichtig",
-            "kind": "adjectival"
+            "name": "meldplichtig"
           }
         ]
       }
@@ -92,7 +90,7 @@
                 "snippet": "?V.vondstwaarde > 100"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

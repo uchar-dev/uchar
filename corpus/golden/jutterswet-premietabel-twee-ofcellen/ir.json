@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -215,7 +214,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: \u2022 er voldoet aan tenminste \u00e9\u00e9n van de volgende voorwaarden: \u2022\u2022 zijn soort gelijk is aan \"touw\" \u2022\u2022 zijn soort gelijk is aan \"glas\" \u2022 er voldoet aan tenminste \u00e9\u00e9n van de volgende voorwaarden: \u2022\u2022 zijn strook gelijk is aan \"noord\" \u2022\u2022 zijn strook gelijk is aan \"zuid\""
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ],
@@ -322,7 +321,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: \u2022 zijn soort gelijk is aan \"hout\" \u2022 zijn strook gelijk is aan \"noord\""
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ],

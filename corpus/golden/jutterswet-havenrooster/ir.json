@@ -146,7 +146,7 @@
                 "snippet": "zijn aanvraagdatum plus zijn doorlooptijd"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -209,7 +209,7 @@
                 "snippet": "de tijdsduur van zijn aanvraagdatum tot zijn sluitdatum in hele havendagen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

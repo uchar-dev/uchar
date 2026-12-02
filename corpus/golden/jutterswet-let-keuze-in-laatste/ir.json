@@ -172,7 +172,7 @@
                 "snippet": "de grens is de drempel van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

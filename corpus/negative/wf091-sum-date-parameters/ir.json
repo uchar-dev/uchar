@@ -90,7 +90,7 @@
                 "snippet": "de som van de peildatum en de vaststellingsdatum"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

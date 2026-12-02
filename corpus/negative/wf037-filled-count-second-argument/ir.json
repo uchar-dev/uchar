@@ -68,7 +68,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -197,7 +196,7 @@
                 "snippet": "het aantal gevulde waarden van het vondstgewicht en het wrakgewicht"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

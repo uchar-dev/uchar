@@ -101,7 +101,7 @@
                 "snippet": "zijn aantal aangemelde vondsten groter of gelijk is aan 12"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -181,7 +181,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - hij is hardheid toegepast - zijn aantal aangemelde vondsten is groter of gelijk aan 6"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

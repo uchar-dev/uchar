@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Strandvondst",
-        "animate": false,
         "plural": "Strandvondsten",
         "attributes": [
           {
@@ -24,7 +23,6 @@
       {
         "node": "ObjectType",
         "name": "Wrakvondst",
-        "animate": false,
         "plural": "Wrakvondsten",
         "attributes": [
           {
@@ -43,7 +41,6 @@
       {
         "node": "ObjectType",
         "name": "Kavel",
-        "animate": false,
         "plural": "Kavels",
         "attributes": [
           {
@@ -72,7 +69,6 @@
       {
         "node": "ObjectType",
         "name": "Baken",
-        "animate": false,
         "plural": "Bakens",
         "attributes": [
           {
@@ -101,7 +97,6 @@
       {
         "node": "ObjectType",
         "name": "Gemeente",
-        "animate": false,
         "plural": "Gemeenten",
         "attributes": [
           {
@@ -194,7 +189,7 @@
                 "snippet": "het aantal kavels van de Gemeente"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

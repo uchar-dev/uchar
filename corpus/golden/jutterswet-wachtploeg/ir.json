@@ -24,7 +24,6 @@
       {
         "node": "ObjectType",
         "name": "Wachtpost",
-        "animate": false,
         "plural": "Wachtposten",
         "attributes": [],
         "characteristics": []
@@ -125,7 +124,7 @@
                 "snippet": "ten minste 2 van de volgende gelden"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

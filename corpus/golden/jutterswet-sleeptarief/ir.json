@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Sleep",
-        "animate": false,
         "plural": "Slepen",
         "attributes": [
           {
@@ -449,7 +448,7 @@
                 "snippet": "zijn sleeptarief maal zijn sleepdagen maal zijn sleeplengte"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -522,7 +521,7 @@
                 "snippet": "zijn sleeptarief maal zijn sleeplengte"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -632,7 +631,7 @@
                 "snippet": "zijn daggeld gedeeld door zijn sleepdagen naar beneden afgerond op 0 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -681,7 +680,7 @@
                 "snippet": "2/dg"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -757,7 +756,7 @@
                 "snippet": "zijn opgegeven tempo groter is dan 2/dg"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -828,7 +827,7 @@
                 "snippet": "zijn sleepkosten maal zijn sleeplengte"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -913,7 +912,7 @@
                 "snippet": "zijn lengtegeld groter is dan 200 m*\u20ac"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

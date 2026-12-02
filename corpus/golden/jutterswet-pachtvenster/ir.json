@@ -179,7 +179,7 @@
                 "snippet": "vanaf 1 januari 2025"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -265,7 +265,7 @@
                 "snippet": "van 1 maart 2025 tot en met 30 april 2025"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -337,7 +337,7 @@
                 "snippet": "vanaf de ingangsdatum van de Strandpachter tot 1 september 2025"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

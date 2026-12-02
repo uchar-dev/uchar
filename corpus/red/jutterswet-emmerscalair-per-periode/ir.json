@@ -113,7 +113,7 @@
                 "snippet": "zijn strandloon groter is dan 120"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

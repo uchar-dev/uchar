@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Sleepbaan",
-        "animate": false,
         "plural": "Sleepbanen",
         "attributes": [
           {
@@ -169,7 +168,7 @@
                 "snippet": "2,5 km plus de aanloop van de Sleepbaan"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

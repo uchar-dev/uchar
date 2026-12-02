@@ -130,7 +130,7 @@
                 "snippet": "de aanspraken van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

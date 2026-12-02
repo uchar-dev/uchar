@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Ploeg",
-        "animate": false,
         "plural": "Ploegen",
         "attributes": [
           {
@@ -127,7 +126,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -144,7 +142,6 @@
       {
         "node": "ObjectType",
         "name": "Weging",
-        "animate": false,
         "plural": "Wegingen",
         "attributes": [
           {
@@ -163,7 +160,6 @@
       {
         "node": "ObjectType",
         "name": "Boot",
-        "animate": false,
         "plural": "Boten",
         "attributes": [
           {
@@ -315,7 +311,7 @@
                 "snippet": "zijn startdag gevuld is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "statuteAnnotations": [
@@ -385,7 +381,7 @@
                 "snippet": "de maximale waarde van het gewicht van de weging van de vondst van alle jutters van de Ploeg die aan de volgende voorwaarde voldoen: hij is actief"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ],
@@ -436,7 +432,7 @@
                 "snippet": "de eerste van de vinddag van de vondst van alle jutters van de Ploeg"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ],
@@ -489,7 +485,7 @@
                 "snippet": "de som van het laadvermogen van de boot van alle jutters van de Ploeg"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ],
@@ -549,7 +545,7 @@
                 "snippet": "de som van het laadvermogen van alle boten van alle jutters van de Ploeg"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ],
@@ -593,7 +589,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ],
@@ -637,7 +633,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ],
@@ -681,7 +677,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ],

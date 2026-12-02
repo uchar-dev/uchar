@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vergunning",
-        "animate": false,
         "plural": "Vergunningen",
         "attributes": [
           {
@@ -61,7 +60,6 @@
       {
         "node": "ObjectType",
         "name": "Termijn",
-        "animate": false,
         "plural": "Termijnen",
         "attributes": [
           {
@@ -219,7 +217,7 @@
                 "snippet": "de tijdsduur van zijn stopdag tot zijn verlengde einddag in hele dagen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -281,7 +279,7 @@
                 "snippet": "de som van de restanten van alle houders van de Termijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -341,7 +339,7 @@
                 "snippet": "zijn basiseinddag plus het overschot van de termijn van de vorige vergunning van de Vergunning"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

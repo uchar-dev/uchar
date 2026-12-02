@@ -63,7 +63,7 @@
                 "snippet": "10.00"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -99,7 +99,7 @@
                 "snippet": "20.00"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

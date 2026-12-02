@@ -231,7 +231,7 @@
                 "snippet": "zijn aangevoerd gewicht groter of gelijk is aan de aanvoerdrempel"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -291,7 +291,7 @@
                 "snippet": "zijn aanvoerwaarde plus het aanvoertarief"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

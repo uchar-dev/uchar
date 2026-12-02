@@ -115,7 +115,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -382,7 +381,7 @@
                 "snippet": "zijn gewicht maal het premietarief"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ],
@@ -457,7 +456,7 @@
                 "snippet": "de som van de premie van alle vondsten van de Jutter of 0 als die er niet zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ],
@@ -533,7 +532,7 @@
                 "snippet": "zijn soort gelijk is aan 'barnsteen'"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "designations": [
@@ -600,7 +599,7 @@
                 "snippet": "het aantal vondsten van de Jutter die waardevol zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ],
@@ -673,7 +672,7 @@
                 "snippet": "zijn vondstbedrag groter is dan 10"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "designations": [

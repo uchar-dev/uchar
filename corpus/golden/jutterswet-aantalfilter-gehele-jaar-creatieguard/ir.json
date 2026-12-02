@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Kustvak",
-        "animate": false,
         "plural": "Kustvakken",
         "attributes": [
           {
@@ -24,7 +23,6 @@
       {
         "node": "ObjectType",
         "name": "Post",
-        "animate": false,
         "plural": "Posten",
         "attributes": [],
         "characteristics": [
@@ -43,7 +41,6 @@
       {
         "node": "ObjectType",
         "name": "Wachtbrief",
-        "animate": false,
         "plural": "Wachtbrieven",
         "attributes": [
           {
@@ -156,7 +153,7 @@
                 "snippet": "het aantal uitgegeven wachtbrieven van het Kustvak"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

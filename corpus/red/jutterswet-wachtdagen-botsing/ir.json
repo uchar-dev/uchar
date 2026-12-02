@@ -92,7 +92,7 @@
                 "snippet": "hij gedurende de gehele maand wachtplichtig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -136,7 +136,7 @@
                 "snippet": "het aantal dagen in de maand dat hij wachtplichtig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

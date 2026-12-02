@@ -63,7 +63,7 @@
                 "snippet": "5 \u20ac"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

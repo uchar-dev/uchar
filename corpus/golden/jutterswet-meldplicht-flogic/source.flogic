@@ -1,7 +1,7 @@
 // Jutterswet — de meldplicht.
 
 Strandvondst[|vondstwaarde => numeriek(niet_negatief, geheel)|].
-Strandvondst[|meldplichtig => kenmerk(bijvoeglijk)|].
+Strandvondst[|meldplichtig => kenmerk|].
 
 @!{'meldplicht van een strandvondst'}
 ?V : meldplichtig :- ?V : Strandvondst, ?V.vondstwaarde > 100.

@@ -179,7 +179,6 @@
       {
         "node": "ObjectType",
         "name": "Vlucht",
-        "animate": false,
         "plural": "Vluchten",
         "attributes": [
           {
@@ -491,7 +490,6 @@
       {
         "node": "ObjectType",
         "name": "Contingent treinmiles",
-        "animate": false,
         "attributes": [
           {
             "node": "Attribute",
@@ -1213,7 +1211,7 @@
                 "snippet": "de tijdsduur van zijn geboortedatum tot de vluchtdatum van zijn reis in hele jaren"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

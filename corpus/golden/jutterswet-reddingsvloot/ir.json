@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Reddingsvloot",
-        "animate": false,
         "plural": "Reddingsvloten",
         "attributes": [
           {
@@ -45,7 +44,6 @@
       {
         "node": "ObjectType",
         "name": "Reddingssloep",
-        "animate": false,
         "plural": "Reddingssloepen",
         "attributes": [
           {
@@ -181,7 +179,7 @@
                 "role": "sloep"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -262,7 +260,7 @@
                 "role": "sloep"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -343,7 +341,7 @@
                 "role": "sloep"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -432,7 +430,7 @@
                 "role": "sloep"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -481,7 +479,7 @@
                 "snippet": "het aantal sloepen van de Reddingsvloot"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

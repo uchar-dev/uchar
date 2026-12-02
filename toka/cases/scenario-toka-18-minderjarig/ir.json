@@ -179,7 +179,6 @@
       {
         "node": "ObjectType",
         "name": "Vlucht",
-        "animate": false,
         "plural": "Vluchten",
         "attributes": [
           {
@@ -491,7 +490,6 @@
       {
         "node": "ObjectType",
         "name": "Contingent treinmiles",
-        "animate": false,
         "attributes": [
           {
             "node": "Attribute",
@@ -1239,7 +1237,7 @@
                 "snippet": "X kleiner is dan de volwassenleeftijd"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

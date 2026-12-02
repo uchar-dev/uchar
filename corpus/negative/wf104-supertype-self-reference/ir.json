@@ -6,7 +6,6 @@
         "node": "ObjectType",
         "name": "Wrakrecht",
         "supertype": "Wrakrecht",
-        "animate": false,
         "plural": "Wrakrechten",
         "attributes": [
           {

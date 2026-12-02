@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -140,7 +139,7 @@
                 "snippet": "de eerste van haar vondstdatum en haar melddatum"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -191,7 +190,7 @@
                 "snippet": "de laatste van haar vondstdatum en haar melddatum"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -244,7 +243,7 @@
                 "snippet": "de eerste van haar bergloon en haar meldloon"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -297,7 +296,7 @@
                 "snippet": "de laatste van haar bergloon en haar meldloon"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

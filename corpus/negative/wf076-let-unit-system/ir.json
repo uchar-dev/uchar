@@ -149,7 +149,7 @@
                 "snippet": "het gewicht als kopie"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

@@ -146,7 +146,7 @@
                 "snippet": "zijn vondstgewicht in voorjaar op zuid"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Rekenkamer",
-        "animate": true,
         "attributes": [
           {
             "node": "Attribute",
@@ -43,7 +42,6 @@
       {
         "node": "ObjectType",
         "name": "Bergingsaanslag",
-        "animate": true,
         "attributes": [
           {
             "node": "Attribute",
@@ -79,8 +77,7 @@
         "characteristics": [
           {
             "node": "Characteristic",
-            "name": "hardheid",
-            "kind": "adjectival"
+            "name": "hardheid"
           }
         ]
       }
@@ -157,8 +154,7 @@
                 "sign": "unspecified"
               }
             },
-            "initialisation": false,
-            "presentation": "calculation"
+            "kind": "attribute"
           }
         ]
       },
@@ -193,8 +189,7 @@
                 }
               ]
             },
-            "initialisation": false,
-            "presentation": "calculation"
+            "kind": "attribute"
           }
         ]
       }

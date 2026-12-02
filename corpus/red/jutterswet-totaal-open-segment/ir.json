@@ -114,7 +114,7 @@
                 "snippet": "5 plus zijn strandloon"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -173,7 +173,7 @@
                 "snippet": "(het totaal van zijn opgehoogde strandloon) rekenkundig afgerond op 0 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

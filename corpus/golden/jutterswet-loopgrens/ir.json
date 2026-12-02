@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Strook",
-        "animate": false,
         "plural": "Stroken",
         "attributes": [
           {
@@ -230,7 +229,7 @@
                 "snippet": "de loop is de aanlooplengte van de Strook"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -343,7 +342,7 @@
                 "snippet": "de loop is de aanlooplengte van de Strook"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

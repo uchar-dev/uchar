@@ -34,7 +34,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -146,7 +145,7 @@
                 "snippet": "het gewicht van de Vondst groter is dan 10"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -240,7 +239,7 @@
                 "snippet": "de som van het gewicht van alle vondsten van de Jutter die groter zijn dan 5 of 0 als die er niet zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -298,7 +297,7 @@
                 "snippet": "het aantal vondsten van de Jutter die waardevol zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

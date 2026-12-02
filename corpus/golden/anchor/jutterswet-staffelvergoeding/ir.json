@@ -219,7 +219,7 @@
                 "snippet": "de staffelbedragen gevouwen tot het plafond"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

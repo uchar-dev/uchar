@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vergunning",
-        "animate": false,
         "plural": "Vergunningen",
         "attributes": [
           {
@@ -54,7 +53,6 @@
       {
         "node": "ObjectType",
         "name": "Register",
-        "animate": false,
         "plural": "Registers",
         "attributes": [
           {
@@ -166,7 +164,7 @@
                 "snippet": "zijn basis plus zijn som"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -268,7 +266,7 @@
                 "snippet": "de som van het tarief van alle vergunningen van het register van de Vergunning die aan de volgende voorwaarde voldoen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

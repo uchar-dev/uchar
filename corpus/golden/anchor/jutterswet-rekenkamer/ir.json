@@ -44,7 +44,6 @@
       {
         "node": "ObjectType",
         "name": "Rekenkamer",
-        "animate": false,
         "plural": "Rekenkamers",
         "attributes": [
           {
@@ -156,7 +155,7 @@
                 "snippet": "de grondslag van de Rekenkamer verminderd met de aftrek van de Rekenkamer"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -192,7 +191,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Strandpost",
-        "animate": false,
         "plural": "Strandposten",
         "attributes": [
           {
@@ -170,7 +169,7 @@
                 "role": "standpost"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -217,7 +216,7 @@
                 "role": "standpost"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -283,7 +282,7 @@
                 "snippet": "de diepte van de standpost van de Jutter ongelijk is aan 5"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

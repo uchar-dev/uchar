@@ -4,7 +4,7 @@
 Strandrecht[|grondslag         => numeriek(niet_negatief, 2)|].
 Strandrecht[|uitkering         => numeriek(niet_negatief, 2)|].
 Strandrecht[|registratiekosten => numeriek(niet_negatief, 2)|].
-Strandrecht[|betwist           => kenmerk(bijvoeglijk)|].
+Strandrecht[|betwist           => kenmerk|].
 
 Wrakrecht::Strandrecht.
 Wrakrecht[|bergingsdiepte => numeriek(niet_negatief, geheel)|].

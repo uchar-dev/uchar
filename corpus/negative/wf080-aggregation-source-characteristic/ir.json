@@ -24,7 +24,6 @@
       {
         "node": "ObjectType",
         "name": "Penning",
-        "animate": false,
         "plural": "Penningen",
         "attributes": [
           {
@@ -138,7 +137,7 @@
                 "snippet": "de som van het uitgereikt van alle penningen van de Jutter of 0 als die er niet zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -6,7 +6,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -88,7 +87,7 @@
                 "snippet": "hij betwist is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -124,7 +123,7 @@
                 "snippet": "5"
               }
             },
-            "initialisation": true
+            "kind": "initialisation"
           }
         ]
       }

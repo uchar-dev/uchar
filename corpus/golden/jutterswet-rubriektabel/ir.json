@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Aanspoelsel",
-        "animate": false,
         "plural": "Aanspoelsels",
         "attributes": [
           {
@@ -154,7 +153,7 @@
                 "snippet": "ten minste \u00e9\u00e9n van: soort 'zeewier', soort 'wrakhout'"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -251,7 +250,7 @@
                 "snippet": "alle van: soort niet 'zeewier', soort niet 'wrakhout'"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -340,7 +339,7 @@
                 "snippet": "ten minste twee van: gekeurd, geborgen, stuks vanaf 10"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

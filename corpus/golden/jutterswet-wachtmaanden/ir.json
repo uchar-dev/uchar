@@ -145,7 +145,7 @@
                 "snippet": "hij niet gedurende de gehele maand wachtplichtig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -194,7 +194,7 @@
                 "snippet": "hij gedurende de gehele maand wachtplichtig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -265,7 +265,7 @@
                 "snippet": "zijn wachtloon gedurende het gehele jaar groter is dan 10"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

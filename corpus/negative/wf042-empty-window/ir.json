@@ -84,7 +84,7 @@
                 "snippet": "gedurende de periode"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

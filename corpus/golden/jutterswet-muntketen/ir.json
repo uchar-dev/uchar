@@ -34,7 +34,6 @@
       {
         "node": "ObjectType",
         "name": "Boot",
-        "animate": false,
         "plural": "Boten",
         "attributes": [],
         "characteristics": []
@@ -42,7 +41,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -63,7 +61,6 @@
         "node": "ObjectType",
         "name": "Munt",
         "supertype": "Vondst",
-        "animate": false,
         "plural": "Munten",
         "attributes": [
           {
@@ -184,7 +181,7 @@
                 "snippet": "de minimale waarde van het gewicht van alle geborgen munten van alle gevoerde boten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -256,7 +253,7 @@
                 "snippet": "de som van het gewicht van alle geborgen munten van alle gevoerde boten van de Jutter of 0 als die er niet zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

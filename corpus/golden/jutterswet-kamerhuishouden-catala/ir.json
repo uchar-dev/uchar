@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vangstheffing",
-        "animate": true,
         "attributes": [
           {
             "node": "Attribute",
@@ -43,7 +42,6 @@
       {
         "node": "ObjectType",
         "name": "JutterAandeel",
-        "animate": true,
         "attributes": [
           {
             "node": "Attribute",
@@ -99,7 +97,6 @@
       {
         "node": "ObjectType",
         "name": "Kamerheffing",
-        "animate": true,
         "attributes": [
           {
             "node": "Attribute",
@@ -768,8 +765,7 @@
                 "sign": "unspecified"
               }
             },
-            "initialisation": false,
-            "presentation": "calculation"
+            "kind": "attribute"
           }
         ]
       },
@@ -804,8 +800,7 @@
                 }
               ]
             },
-            "initialisation": false,
-            "presentation": "calculation"
+            "kind": "attribute"
           }
         ]
       },
@@ -1162,8 +1157,7 @@
                 "snippet": "de gevouwen waarde uitgepakt"
               }
             },
-            "initialisation": false,
-            "presentation": "calculation"
+            "kind": "attribute"
           }
         ]
       },
@@ -1273,8 +1267,7 @@
                 "snippet": "cap"
               }
             },
-            "initialisation": false,
-            "presentation": "calculation"
+            "kind": "attribute"
           }
         ]
       },
@@ -1631,8 +1624,7 @@
                 "snippet": "de gevouwen waarde uitgepakt"
               }
             },
-            "initialisation": false,
-            "presentation": "calculation"
+            "kind": "attribute"
           }
         ]
       },
@@ -1760,8 +1752,7 @@
                 "snippet": "basis"
               }
             },
-            "initialisation": false,
-            "presentation": "calculation"
+            "kind": "attribute"
           }
         ]
       }

@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Loodspost",
-        "animate": false,
         "plural": "Loodsposten",
         "attributes": [
           {
@@ -167,7 +166,7 @@
                 "role": "loods"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -234,7 +233,7 @@
                 "role": "loods"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -302,7 +301,7 @@
                 "role": "loods"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -369,7 +368,7 @@
                 "role": "loods"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -418,7 +417,7 @@
                 "snippet": "het aantal loodsen van de Loodspost"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

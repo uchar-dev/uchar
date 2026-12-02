@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Afdracht",
-        "animate": false,
         "plural": "Afdrachten",
         "attributes": [
           {
@@ -209,7 +208,7 @@
                 "snippet": "het aantal dagen in de maand dat er aan alle volgende voorwaarden wordt voldaan: - hij is rentedragend - de dag is geen schrikkeldag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

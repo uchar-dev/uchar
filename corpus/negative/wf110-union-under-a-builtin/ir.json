@@ -24,7 +24,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [],
         "characteristics": [
@@ -157,7 +156,7 @@
                 "snippet": "de absolute waarde van aangemelde vondsten van de Jutter en geborgen vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

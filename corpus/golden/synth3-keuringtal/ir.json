@@ -243,7 +243,7 @@
                 "snippet": "het aantal afgekeurde keuringen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -372,7 +372,7 @@
                 "snippet": "het aantal niet-afgekeurde keuringen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -413,7 +413,7 @@
                 "snippet": "het aantal keuringen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

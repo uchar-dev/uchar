@@ -44,7 +44,6 @@
       {
         "node": "ObjectType",
         "name": "Melding",
-        "animate": false,
         "plural": "Meldingen",
         "attributes": [
           {
@@ -126,7 +125,7 @@
                 "snippet": "zijn toeslag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -176,7 +175,7 @@
                 "snippet": "de som van de waarde van alle meldingen van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

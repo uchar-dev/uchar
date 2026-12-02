@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -222,7 +221,7 @@
                 "snippet": "de taxatie van de Vondst verminderd met 5,00"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ],
@@ -299,7 +298,7 @@
                 "snippet": "zijn gewicht gevuld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ],
@@ -343,7 +342,7 @@
                 "snippet": "hij afwijkende opgave waarde heeft"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "statuteAnnotations": [
@@ -445,7 +444,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - zijn opgegeven waarde is gevuld - zijn berekende waarde is gevuld - zijn opgegeven waarde is ongelijk aan zijn berekende waarde"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "origin": {
@@ -552,7 +551,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - zijn opgegeven bergloon is gevuld - zijn berekende bergloon is gevuld - zijn opgegeven bergloon is ongelijk aan zijn berekende bergloon"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "origin": {

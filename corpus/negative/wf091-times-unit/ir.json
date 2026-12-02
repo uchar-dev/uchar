@@ -395,7 +395,7 @@
                 "snippet": "het tarief van de Jutter maal de duur van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

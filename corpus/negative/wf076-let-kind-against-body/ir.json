@@ -80,7 +80,7 @@
                 "snippet": "de basis als etiket"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

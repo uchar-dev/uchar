@@ -68,7 +68,6 @@
       {
         "node": "ObjectType",
         "name": "Boot",
-        "animate": false,
         "plural": "Boten",
         "attributes": [],
         "characteristics": []
@@ -76,7 +75,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -107,7 +105,6 @@
       {
         "node": "ObjectType",
         "name": "Kist",
-        "animate": false,
         "plural": "Kisten",
         "attributes": [
           {
@@ -297,7 +294,7 @@
                 "snippet": "het aantal geborgen vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

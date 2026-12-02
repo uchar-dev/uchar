@@ -24,7 +24,6 @@
       {
         "node": "ObjectType",
         "name": "Boot",
-        "animate": false,
         "plural": "Boten",
         "attributes": [],
         "characteristics": []
@@ -32,7 +31,6 @@
       {
         "node": "ObjectType",
         "name": "Bergplaats",
-        "animate": false,
         "plural": "Bergplaatsen",
         "attributes": [
           {
@@ -187,7 +185,7 @@
                 "snippet": "het aantal gevulde waarden van het vangstgewicht van alle losplaatsen van alle gevoerde boten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

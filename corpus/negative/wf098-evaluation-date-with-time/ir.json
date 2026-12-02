@@ -94,7 +94,7 @@
                 "snippet": "het penningbedrag op de rekendatum"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -166,7 +166,7 @@
                 "snippet": "zijn meldingsdatum plus zijn bergingsbestek"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

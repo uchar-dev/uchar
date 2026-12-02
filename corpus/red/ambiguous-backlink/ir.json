@@ -13,7 +13,6 @@
       {
         "node": "ObjectType",
         "name": "Insigne",
-        "animate": false,
         "plural": "Insignes",
         "attributes": [],
         "characteristics": []

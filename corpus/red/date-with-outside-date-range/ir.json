@@ -131,7 +131,7 @@
                 "snippet": "de datum met jaar: zijn bouwjaar, maand: zijn bouwmaand en dag: zijn bouwdag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -173,7 +173,7 @@
                 "snippet": "de eerste paasdag van zijn paasjaar"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

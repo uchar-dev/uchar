@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -145,7 +144,7 @@
                 "snippet": "zijn opbrengst gedeeld door zijn aantal deelnemers groter is dan 10"
               }
             },
-            "initialisation": true
+            "kind": "initialisation"
           }
         ]
       },
@@ -185,7 +184,7 @@
                 "snippet": "hij gemeld is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

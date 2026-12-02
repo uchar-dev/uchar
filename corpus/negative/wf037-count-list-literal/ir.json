@@ -166,7 +166,7 @@
                 "snippet": "het aantal van de lijst 1,00 en 2,00"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -82,7 +81,6 @@
       {
         "node": "ObjectType",
         "name": "Berging",
-        "animate": false,
         "plural": "Bergingen",
         "attributes": [
           {
@@ -219,7 +217,7 @@
                 "snippet": "de maximale waarde van het gewicht van alle vondsten van de berging van de Vondst die aan de volgende voorwaarde voldoen: zijn afgeleide dag is leeg"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -314,7 +312,7 @@
                 "snippet": "de maximale waarde van het gewicht van alle vondsten van de berging van de Vondst die aan de volgende voorwaarde voldoen: zijn registratiedag is later dan 01-02-2026"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -382,7 +380,7 @@
                 "snippet": "de som van het gewicht van alle vondsten van de Berging die aan de volgende voorwaarde voldoen: hij is niet gedateerd"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -489,7 +487,7 @@
                 "role": "vondst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -539,7 +537,7 @@
                 "snippet": "zijn afgeleide dag gevuld is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -567,7 +565,7 @@
                 "snippet": "zijn vinddag"
               }
             },
-            "initialisation": true
+            "kind": "initialisation"
           }
         ]
       },
@@ -612,7 +610,7 @@
                 "snippet": "zijn opgegeven dag gevuld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

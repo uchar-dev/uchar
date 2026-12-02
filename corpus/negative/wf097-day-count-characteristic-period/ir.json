@@ -107,7 +107,7 @@
                 "snippet": "het aantal dagen in de maand dat hij borgplichtig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -151,7 +151,7 @@
                 "snippet": "het aantal dagen in de jaar dat hij borgplichtig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

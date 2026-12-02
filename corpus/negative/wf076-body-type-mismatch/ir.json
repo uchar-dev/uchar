@@ -95,7 +95,7 @@
                 "snippet": "een verkeerd getypeerde let"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

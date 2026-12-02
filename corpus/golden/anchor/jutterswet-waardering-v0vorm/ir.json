@@ -80,7 +80,7 @@
                 "snippet": "hij erkend is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -116,7 +116,7 @@
                 "snippet": "25"
               }
             },
-            "initialisation": true
+            "kind": "initialisation"
           }
         ]
       }

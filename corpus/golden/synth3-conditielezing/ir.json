@@ -178,7 +178,7 @@
                 "snippet": "de grondslag is zijn grondslag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

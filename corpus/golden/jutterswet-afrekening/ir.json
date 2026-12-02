@@ -70,7 +70,6 @@
       {
         "node": "ObjectType",
         "name": "Afrekening",
-        "animate": false,
         "plural": "Afrekeningen",
         "attributes": [
           {
@@ -117,7 +116,6 @@
       {
         "node": "ObjectType",
         "name": "Zeebrief",
-        "animate": false,
         "plural": "Zeebrieven",
         "attributes": [
           {
@@ -134,7 +132,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -286,7 +283,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -322,7 +319,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -358,7 +355,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -394,7 +391,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -442,7 +439,7 @@
                 "snippet": "de laatste van de slotdag van alle zeebrieven van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -492,7 +489,7 @@
                 "snippet": "het aantal zeebrieven van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -555,7 +552,7 @@
                 "snippet": "zijn gewicht groter is dan 5"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

@@ -189,7 +189,7 @@
                 "snippet": "zijn meldtijdstip plus zijn wachtkwartalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -237,7 +237,7 @@
                 "snippet": "zijn meldtijdstip min zijn voorloopmillis"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -285,7 +285,7 @@
                 "snippet": "zijn meldtijdstip min zijn voorlooptijd"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -333,7 +333,7 @@
                 "snippet": "zijn aanlooptijdstip min zijn springdagen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

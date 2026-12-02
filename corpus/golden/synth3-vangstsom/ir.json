@@ -305,7 +305,7 @@
                 "snippet": "de vangsten gevouwen tot het plafond"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

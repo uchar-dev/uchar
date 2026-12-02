@@ -179,7 +179,7 @@
                 "snippet": "de kindertallen gevouwen tot de premie"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -55,7 +55,6 @@
       {
         "node": "ObjectType",
         "name": "Berging",
-        "animate": false,
         "plural": "Bergingen",
         "attributes": [
           {

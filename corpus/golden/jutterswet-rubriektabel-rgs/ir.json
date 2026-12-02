@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Aanspoelsel",
-        "animate": false,
         "plural": "Aanspoelsels",
         "attributes": [
           {
@@ -146,7 +145,7 @@
                 "snippet": "hij aan ten minste twee van de volgende voorwaarden voldoet: - hij is gekeurd - hij is geborgen - zijn stuks is groter of gelijk aan 10"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -242,7 +241,7 @@
                 "snippet": "er aan tenminste \u00e9\u00e9n van de volgende voorwaarden wordt voldaan: \u2022 zijn soort gelijk is aan \"zeewier\" \u2022 zijn soort gelijk is aan \"wrakhout\""
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ],
@@ -346,7 +345,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: \u2022 zijn soort ongelijk is aan \"zeewier\" \u2022 zijn soort ongelijk is aan \"wrakhout\""
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ],

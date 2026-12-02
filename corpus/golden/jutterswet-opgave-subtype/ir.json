@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -79,7 +78,6 @@
         "node": "ObjectType",
         "name": "Strandvondst",
         "supertype": "Vondst",
-        "animate": false,
         "plural": "Strandvondsten",
         "attributes": [
           {
@@ -116,7 +114,6 @@
         "node": "ObjectType",
         "name": "Barnsteenvondst",
         "supertype": "Strandvondst",
-        "animate": false,
         "plural": "Barnsteenvondsten",
         "attributes": [
           {
@@ -165,7 +162,7 @@
                 "snippet": "zijn keurdag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ],
@@ -209,7 +206,7 @@
                 "snippet": "hij afwijkende opgave meldingsdatum heeft"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "statuteAnnotations": [
@@ -248,7 +245,7 @@
                 "snippet": "hij ter controle is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ],
@@ -317,7 +314,7 @@
                 "snippet": "de meldingsdatum van de Vondst plus 30 dagen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ],
@@ -420,7 +417,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - zijn opgegeven meldingsdatum is gevuld - zijn berekende meldingsdatum is gevuld - zijn opgegeven meldingsdatum is ongelijk aan zijn berekende meldingsdatum"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "origin": {

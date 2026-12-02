@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Meldplicht",
-        "animate": false,
         "plural": "Meldplichten",
         "attributes": [
           {
@@ -646,7 +645,7 @@
                 "snippet": "de meldreeks van de meldplicht gevouwen tot haar meldpositie"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1124,7 +1123,7 @@
                 "snippet": "de meldreeks van de meldplicht gevouwen tot haar standaardpositie"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

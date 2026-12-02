@@ -97,7 +97,7 @@
                 "snippet": "hij wachtplichtig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -142,7 +142,7 @@
                 "snippet": "het totaal van zijn wachttoelage"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

@@ -34,7 +34,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -55,7 +54,6 @@
         "node": "ObjectType",
         "name": "Munt",
         "supertype": "Vondst",
-        "animate": false,
         "plural": "Munten",
         "attributes": [
           {
@@ -148,7 +146,7 @@
                 "snippet": "de minimale waarde van het gewicht van alle munten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -198,7 +196,7 @@
                 "snippet": "de maximale waarde van het gewicht van alle munten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

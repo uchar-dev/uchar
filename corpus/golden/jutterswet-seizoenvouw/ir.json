@@ -407,7 +407,7 @@
                 "snippet": "de som van zijn vondstgewicht over alle seizoenen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -476,7 +476,7 @@
                 "snippet": "de som van zijn vondstgewicht vanaf voorjaar t/m zomer"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -546,7 +546,7 @@
                 "snippet": "de maximale waarde van zijn vondstgewicht over de seizoenen in {voorjaar, zomer en najaar}"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -615,7 +615,7 @@
                 "snippet": "de minimale waarde van zijn vondstgewicht over de seizoenen vanaf zomer t/m najaar"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -685,7 +685,7 @@
                 "snippet": "de eerste van zijn vondstgewicht over alle seizoenen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -755,7 +755,7 @@
                 "snippet": "de laatste van zijn vondstgewicht over alle seizoenen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -824,7 +824,7 @@
                 "snippet": "de eerste van zijn vondstgewicht over de seizoenen in {najaar en voorjaar}"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -882,7 +882,7 @@
                 "snippet": "het aantal voorkomens van zijn vondstgewicht over alle seizoenen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -979,7 +979,7 @@
                 "snippet": "de som van zijn vondstgewicht over alle seizoenen of 0,50 kg als die er niet zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1097,7 +1097,7 @@
                 "snippet": "(de som van zijn vondstgewicht over alle seizoenen of 0 als die er niet zijn) maal zijn kiloprijs"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -136,7 +136,7 @@
                 "snippet": "zijn wachtdagen gedurende het gehele jaar gelijk is aan zijn wachtgrens"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -200,7 +200,7 @@
                 "snippet": "zijn wachtdagen gedurende het gehele jaar ongelijk is aan zijn wachtgrens"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -264,7 +264,7 @@
                 "snippet": "zijn wachtdagen niet gedurende het gehele jaar ongelijk is aan zijn wachtgrens"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

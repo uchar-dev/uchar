@@ -202,7 +202,7 @@
                 "snippet": "zijn maandloon maal 0,8750 rekenkundig afgerond op 2 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -265,7 +265,7 @@
                 "snippet": "de tijdsduur van zijn eindigingsdatum tot zijn vervaldatum in hele dagen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -313,7 +313,7 @@
                 "snippet": "zijn maxdatum plus zijn verstreken periode"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

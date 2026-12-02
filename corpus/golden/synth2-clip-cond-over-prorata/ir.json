@@ -136,7 +136,7 @@
                 "snippet": "tijdsevenredig deel"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -225,7 +225,7 @@
                 "snippet": "(totaal van bedrag gedurende borgdeel>5) rekenkundig afgerond op 2 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

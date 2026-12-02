@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vangst",
-        "animate": false,
         "plural": "Vangsten",
         "attributes": [
           {
@@ -306,7 +305,7 @@
                 "snippet": "het ruwgewicht van de Vangst, met een minimum van 1 t"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -335,7 +334,7 @@
                 "snippet": "het ruwgewicht van de Vangst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -397,7 +396,7 @@
                 "snippet": "het ruwgewicht van de Vangst plus het spiegelgewicht van de Vangst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -478,7 +477,7 @@
                 "snippet": "het ruwgewicht van de Vangst plus 1 t"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -558,7 +557,7 @@
                 "snippet": "het ruwgewicht van de Vangst, met een maximum van 2 t"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -629,7 +628,7 @@
                 "snippet": "het spiegelgewicht van de Vangst groter is dan 1000 kg"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

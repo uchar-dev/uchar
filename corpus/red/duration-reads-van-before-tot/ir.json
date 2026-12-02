@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vaart",
-        "animate": false,
         "plural": "Vaarten",
         "attributes": [
           {
@@ -128,7 +127,7 @@
                 "snippet": "de vertrekdatum is zijn vertrek"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

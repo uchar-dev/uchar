@@ -39,7 +39,6 @@
       {
         "node": "ObjectType",
         "name": "Vangst",
-        "animate": false,
         "plural": "Vangsten",
         "attributes": [
           {
@@ -177,7 +176,7 @@
                 "snippet": "zijn vondstgewicht in voorjaar"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -224,7 +223,7 @@
                 "snippet": "zijn vondstgewicht in voorjaar"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

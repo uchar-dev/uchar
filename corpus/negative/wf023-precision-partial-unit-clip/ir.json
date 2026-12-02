@@ -118,7 +118,7 @@
                 "snippet": "het totaal van zijn stormtoelage gedurende de tijd dat hij wachtplichtig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

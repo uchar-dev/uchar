@@ -87,7 +87,7 @@
                 "snippet": "het totaal van zijn wachtloon"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

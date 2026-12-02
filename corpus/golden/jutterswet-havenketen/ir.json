@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Kustwacht",
-        "animate": false,
         "plural": "Kustwachten",
         "attributes": [
           {
@@ -22,7 +21,6 @@
       {
         "node": "ObjectType",
         "name": "Haven",
-        "animate": false,
         "plural": "Havens",
         "attributes": [
           {
@@ -64,7 +62,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -294,7 +291,7 @@
                 "snippet": "zijn vinddag later is dan de afgeleide openingsdag van de haven van de jutter van de Vondst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -352,7 +349,7 @@
                 "snippet": "de openingsdag van de haven van de jutter van de Vondst gevuld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -449,7 +446,7 @@
                 "snippet": "zijn vinddag min 6 mnd later is dan de vergunningsdag van de jutter van de Vondst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -490,7 +487,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -519,7 +516,7 @@
                 "snippet": "zijn openingsdag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

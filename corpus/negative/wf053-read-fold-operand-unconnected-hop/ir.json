@@ -36,7 +36,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -89,7 +88,6 @@
       {
         "node": "ObjectType",
         "name": "Baken",
-        "animate": false,
         "plural": "Bakens",
         "attributes": [
           {
@@ -231,7 +229,7 @@
                 "snippet": "het maximum van haar meldloon en het bakenloon van het Baken"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

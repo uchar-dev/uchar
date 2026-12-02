@@ -277,7 +277,7 @@
                 "snippet": "zijn vondstental gedeeld door zijn zoekduur naar beneden afgerond op 2 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -327,7 +327,7 @@
                 "snippet": "zijn vondsttempo maal zijn zoekduur"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -377,7 +377,7 @@
                 "snippet": "zijn vondsttempo maal zijn seizoensduur"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -432,7 +432,7 @@
                 "snippet": "zijn vondsttempo groter is dan de meldingsdrempel"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -486,7 +486,7 @@
                 "snippet": "zijn vondsttempo gelijk is aan de meldingsdrempel"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -561,7 +561,7 @@
                 "snippet": "zijn vondsttempo groter is dan 30 1/wk"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

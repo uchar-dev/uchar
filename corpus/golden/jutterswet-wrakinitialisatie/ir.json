@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -35,7 +34,6 @@
         "node": "ObjectType",
         "name": "Wrakvondst",
         "supertype": "Vondst",
-        "animate": false,
         "plural": "Wrakvondsten",
         "attributes": [],
         "characteristics": []
@@ -133,7 +131,7 @@
                 "snippet": "zijn gewicht groter is dan 10"
               }
             },
-            "initialisation": true
+            "kind": "initialisation"
           }
         ]
       }

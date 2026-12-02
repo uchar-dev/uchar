@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Penningbeschikking",
-        "animate": true,
         "attributes": [
           {
             "node": "Attribute",
@@ -48,13 +47,11 @@
         "characteristics": [
           {
             "node": "Characteristic",
-            "name": "voorlopig",
-            "kind": "adjectival"
+            "name": "voorlopig"
           },
           {
             "node": "Characteristic",
-            "name": "beslist",
-            "kind": "adjectival"
+            "name": "beslist"
           }
         ]
       }
@@ -208,8 +205,7 @@
                 "snippet": "match Penningstatus"
               }
             },
-            "initialisation": false,
-            "presentation": "calculation"
+            "kind": "attribute"
           }
         ]
       },
@@ -284,7 +280,7 @@
                 }
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -359,7 +355,7 @@
                 }
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

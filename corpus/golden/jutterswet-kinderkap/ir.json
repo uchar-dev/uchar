@@ -177,7 +177,7 @@
                 "snippet": "de kindertallen gevouwen tot het kaptotaal"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

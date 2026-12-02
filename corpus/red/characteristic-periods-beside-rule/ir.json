@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Afdracht",
-        "animate": false,
         "plural": "Afdrachten",
         "attributes": [
           {
@@ -100,7 +99,7 @@
                 "snippet": "van zijn vervaldatum tot zijn betaaldatum"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

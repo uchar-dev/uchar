@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Werf",
-        "animate": false,
         "plural": "Werven",
         "attributes": [
           {
@@ -29,7 +28,6 @@
       {
         "node": "ObjectType",
         "name": "Schuit",
-        "animate": false,
         "plural": "Schuiten",
         "attributes": [
           {
@@ -205,7 +203,7 @@
                 "snippet": "de bemanning van de Schuit gedurende het gehele jaar leeg is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -263,7 +261,7 @@
                 "snippet": "de bemanning van de Schuit gedurende het gehele jaar gevuld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -321,7 +319,7 @@
                 "snippet": "de bemanning van de Schuit gedurende het gehele jaar niet leeg is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -379,7 +377,7 @@
                 "snippet": "de bemanning van de Schuit gedurende het gehele jaar niet gevuld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -437,7 +435,7 @@
                 "snippet": "de bemanning van de Schuit niet gedurende het gehele jaar leeg is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -495,7 +493,7 @@
                 "snippet": "de bemanning van de Schuit gedurende de gehele maand gevuld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -560,7 +558,7 @@
                 "snippet": "het havengeld van de werf van de Schuit gedurende het gehele jaar gevuld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

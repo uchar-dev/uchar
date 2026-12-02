@@ -55,7 +55,6 @@
       {
         "node": "ObjectType",
         "name": "Strandvondst",
-        "animate": false,
         "plural": "Strandvondsten",
         "attributes": [],
         "characteristics": []

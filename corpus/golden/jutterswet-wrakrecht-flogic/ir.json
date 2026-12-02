@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Strandrecht",
-        "animate": false,
         "attributes": [
           {
             "node": "Attribute",
@@ -41,8 +40,7 @@
         "characteristics": [
           {
             "node": "Characteristic",
-            "name": "betwist",
-            "kind": "adjectival"
+            "name": "betwist"
           }
         ]
       },
@@ -50,7 +48,6 @@
         "node": "ObjectType",
         "name": "Wrakrecht",
         "supertype": "Strandrecht",
-        "animate": false,
         "attributes": [
           {
             "node": "Attribute",
@@ -68,7 +65,6 @@
       {
         "node": "ObjectType",
         "name": "Kustgemeente",
-        "animate": false,
         "attributes": [
           {
             "node": "Attribute",
@@ -155,8 +151,7 @@
                 "snippet": "5.00"
               }
             },
-            "initialisation": false,
-            "presentation": "calculation"
+            "kind": "attribute"
           }
         ]
       },
@@ -220,8 +215,7 @@
                 "snippet": "sum{?V | ?V = ?K.'geregistreerde strandrechten'.uitkering}"
               }
             },
-            "initialisation": false,
-            "presentation": "calculation"
+            "kind": "attribute"
           }
         ]
       },
@@ -270,8 +264,7 @@
                 "snippet": "count{?V | ?V = ?K.'geregistreerde strandrechten'}"
               }
             },
-            "initialisation": false,
-            "presentation": "calculation"
+            "kind": "attribute"
           }
         ]
       }

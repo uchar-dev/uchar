@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Strandvondst",
-        "animate": false,
         "plural": "Strandvondsten",
         "attributes": [
           {
@@ -35,7 +34,6 @@
         "node": "ObjectType",
         "name": "Wrakstuk",
         "supertype": "Strandvondst",
-        "animate": false,
         "plural": "Wrakstukken",
         "attributes": [
           {
@@ -55,7 +53,6 @@
         "node": "ObjectType",
         "name": "Drijfhout",
         "supertype": "Strandvondst",
-        "animate": false,
         "plural": "Drijfhouten",
         "attributes": [
           {
@@ -106,7 +103,7 @@
                 "snippet": "zijn grondwaarde"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -142,7 +139,7 @@
                 "snippet": "12.50"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -178,7 +175,7 @@
                 "snippet": "0/5"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -605,7 +605,7 @@
                 "snippet": "de meldreeks gevouwen tot de meldpositie"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

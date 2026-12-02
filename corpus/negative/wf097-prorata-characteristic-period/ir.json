@@ -146,7 +146,7 @@
                 "snippet": "het tijdsevenredig deel per maand van zijn borgtarief gedurende de tijd dat hij borgplichtig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -199,7 +199,7 @@
                 "snippet": "het tijdsevenredig deel per jaar van zijn jaartarief gedurende de tijd dat hij borgplichtig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

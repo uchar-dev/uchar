@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Penningstaffel",
-        "animate": true,
         "attributes": [
           {
             "node": "Attribute",
@@ -378,8 +377,7 @@
                 "snippet": "de gevouwen waarde uitgepakt"
               }
             },
-            "initialisation": false,
-            "presentation": "calculation"
+            "kind": "attribute"
           }
         ]
       },
@@ -478,8 +476,7 @@
                 }
               }
             },
-            "initialisation": false,
-            "presentation": "calculation"
+            "kind": "attribute"
           }
         ]
       }

@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Rederij",
-        "animate": false,
         "plural": "Rederijen",
         "attributes": [
           {

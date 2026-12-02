@@ -19,7 +19,7 @@ RegelSpraak twin's note:
    `de vondstwaarde` against `Een Strandvondst is meldplichtig` and
    `zijn vondstwaarde`; the comparison carries no `source` here (3 lines on the
    twin's side).
-2. **Declared surface names:** no `plural`; `animate` is `true`; the
+2. **Declared surface names:** no `plural`, no `Characteristic.kind`; the
    attribute's `sign` is `unspecified`, because Catala's `integer` has no sign.
 3. **The rule name:** `kenmerktoekenning meldplichtig`.
 4. **An empty list:** `prioritizedDefaults: []`.

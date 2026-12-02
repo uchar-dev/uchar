@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Melding",
-        "animate": false,
         "plural": "Meldingen",
         "attributes": [
           {
@@ -99,7 +98,7 @@
                 "snippet": "het jaar uit zijn meldtijdstip"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -143,7 +142,7 @@
                 "snippet": "de maand uit zijn meldtijdstip"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -187,7 +186,7 @@
                 "snippet": "de dag uit zijn meldtijdstip"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

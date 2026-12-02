@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Strandvak",
-        "animate": false,
         "plural": "Strandvakken",
         "attributes": [
           {
@@ -196,7 +195,7 @@
                 "snippet": "zijn lengte maal zijn breedte"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -284,7 +283,7 @@
                 "snippet": "zijn oppervlakte gedeeld door zijn lengte naar beneden afgerond op 0 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -360,7 +359,7 @@
                 "snippet": "zijn oppervlakte groter is dan 100 m^2"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

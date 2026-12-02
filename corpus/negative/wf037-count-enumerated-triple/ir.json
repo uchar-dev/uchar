@@ -174,7 +174,7 @@
                 "snippet": "het aantal van het gewogen vangst van de Jutter en het gewogen bijvangst van de Jutter en het gewogen wrakhout van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

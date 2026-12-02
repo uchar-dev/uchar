@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Sluitkas",
-        "animate": false,
         "plural": "Sluitkassen",
         "attributes": [
           {

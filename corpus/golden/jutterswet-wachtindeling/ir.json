@@ -24,7 +24,6 @@
       {
         "node": "ObjectType",
         "name": "Wachtpost",
-        "animate": false,
         "plural": "Wachtposten",
         "attributes": [],
         "characteristics": []
@@ -98,7 +97,7 @@
                 "snippet": "hij een wachtjutter is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -139,7 +138,7 @@
                 "snippet": "hij geen wachtjutter is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

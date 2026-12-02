@@ -106,7 +106,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -125,7 +124,6 @@
       {
         "node": "ObjectType",
         "name": "Brokstuk",
-        "animate": false,
         "plural": "Brokstukken",
         "attributes": [
           {
@@ -361,7 +359,7 @@
                 "snippet": "de grens is de drempel van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -507,7 +505,7 @@
                 "snippet": "de grens is de drempel van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -671,7 +669,7 @@
                 "snippet": "de grens is de drempel van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -774,7 +772,7 @@
                 "snippet": "de grens is de drempel van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -890,7 +888,7 @@
                 "snippet": "de grens is de grenslengte van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1007,7 +1005,7 @@
                 "snippet": "de grens is de grenslengte van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

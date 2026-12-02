@@ -171,7 +171,7 @@
                 "snippet": "zijn score groter of gelijk aan de drempel"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -241,7 +241,7 @@
                 "snippet": "zijn score kleiner dan de drempel"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -342,7 +342,7 @@
                 "snippet": "afhankelijk van zijn uitkomst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

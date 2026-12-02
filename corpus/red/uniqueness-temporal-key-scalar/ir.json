@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Strandvondst",
-        "animate": false,
         "plural": "Strandvondsten",
         "attributes": [
           {
@@ -44,7 +43,6 @@
       {
         "node": "ObjectType",
         "name": "Kust",
-        "animate": false,
         "plural": "Kusten",
         "attributes": [],
         "characteristics": []

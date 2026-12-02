@@ -365,7 +365,7 @@
                 "snippet": "het fijn van de Jutter afgerond op 0 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

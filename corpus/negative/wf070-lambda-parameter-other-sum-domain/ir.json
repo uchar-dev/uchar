@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Jutter",
-        "animate": false,
         "attributes": [
           {
             "node": "Attribute",
@@ -359,7 +358,7 @@
                 "snippet": "fold"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

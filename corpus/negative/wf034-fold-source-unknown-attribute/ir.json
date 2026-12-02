@@ -112,7 +112,7 @@
                 "snippet": "het aantal maten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -177,7 +177,7 @@
                 "snippet": "de som van de vondstwaarde van alle maten van de Jutter of 0 als die er niet zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

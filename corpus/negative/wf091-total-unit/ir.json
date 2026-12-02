@@ -397,7 +397,7 @@
                 "snippet": "het totaal van het tarief van de Jutter en het tarief van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

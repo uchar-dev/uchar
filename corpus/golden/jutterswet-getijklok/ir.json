@@ -116,7 +116,7 @@
                 "snippet": "zijn meldtijdstip plus zijn wachttermijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -164,7 +164,7 @@
                 "snippet": "zijn meldtijdstip min zijn wachttermijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

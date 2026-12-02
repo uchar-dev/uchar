@@ -162,7 +162,7 @@
                 "snippet": "zijn vondstgewicht in voorjaar maal 1,5"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

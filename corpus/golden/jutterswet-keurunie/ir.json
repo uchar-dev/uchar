@@ -34,7 +34,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [],
         "characteristics": [
@@ -161,7 +160,7 @@
                 "snippet": "het aantal aangemelde vondsten van de Jutter die gemerkt zijn en aangemelde vondsten van de Jutter die gekeurd zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -238,7 +237,7 @@
                 "snippet": "het aantal aangemelde vondsten van de Jutter die gemerkt zijn en aangemelde vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

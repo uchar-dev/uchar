@@ -158,7 +158,7 @@
                 "snippet": "een let om de if toe te laten"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

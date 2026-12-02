@@ -160,7 +160,7 @@
                 "snippet": "zijn meldtijdstip plus zijn wachttijd"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -208,7 +208,7 @@
                 "snippet": "zijn meldtijdstip min zijn voorlooptijd"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -256,7 +256,7 @@
                 "snippet": "zijn meldtijdstip plus zijn wachtdagen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

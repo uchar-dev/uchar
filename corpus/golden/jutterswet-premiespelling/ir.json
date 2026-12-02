@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "RechtOpPremie",
-        "animate": false,
         "plural": "RechtenOpPremie",
         "attributes": [
           {
@@ -25,7 +24,6 @@
         "node": "ObjectType",
         "name": "Recht op premie",
         "supertype": "RechtOpPremie",
-        "animate": false,
         "plural": "Rechten op premie",
         "attributes": [
           {
@@ -104,7 +102,7 @@
                 "snippet": "de grondslag van het Recht op premie plus 1"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -82,7 +82,6 @@
       {
         "node": "ObjectType",
         "name": "Penningbesluit",
-        "animate": false,
         "plural": "Penningbesluiten",
         "attributes": [
           {
@@ -257,7 +256,7 @@
                 "snippet": "zijn aantal aangemelde vondsten groter of gelijk is aan de vondstdrempel"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "statuteAnnotations": [
@@ -295,7 +294,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -331,7 +330,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -367,7 +366,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -417,7 +416,7 @@
                 "snippet": "het aantal toegekende besluiten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

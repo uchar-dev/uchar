@@ -34,7 +34,6 @@
       {
         "node": "ObjectType",
         "name": "Duinkavel",
-        "animate": false,
         "plural": "Duinkavels",
         "attributes": [],
         "characteristics": []
@@ -42,7 +41,6 @@
       {
         "node": "ObjectType",
         "name": "Vat",
-        "animate": false,
         "plural": "Vaten",
         "attributes": [],
         "characteristics": []
@@ -143,7 +141,7 @@
                 "snippet": "het aantal duinkavels van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -193,7 +191,7 @@
                 "snippet": "het aantal vat van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

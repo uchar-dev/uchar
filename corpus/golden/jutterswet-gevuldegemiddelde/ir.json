@@ -44,7 +44,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -138,7 +137,7 @@
                 "snippet": "het aantal gevulde waarden van de waardering van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -203,7 +202,7 @@
                 "snippet": "de som van de waardering van alle vondsten van de Jutter of 0 als die er niet zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -297,7 +296,7 @@
                 "snippet": "het aantal gewaardeerde vondsten van de Jutter groter is dan 0"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

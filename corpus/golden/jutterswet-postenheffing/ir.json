@@ -162,7 +162,7 @@
                 "snippet": "de heffing over de posten"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

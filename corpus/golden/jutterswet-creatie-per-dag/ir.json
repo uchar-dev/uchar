@@ -104,7 +104,6 @@
       {
         "node": "ObjectType",
         "name": "Melding",
-        "animate": false,
         "plural": "Meldingen",
         "attributes": [
           {
@@ -281,7 +280,7 @@
                 "snippet": "van dd. 01-03-2025 tot dd. 01-09-2025"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -350,7 +349,7 @@
                 "snippet": "van dd. 01-03-2025 tot dd. 01-09-2025"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -386,7 +385,7 @@
                 "snippet": "5"
               }
             },
-            "initialisation": true
+            "kind": "initialisation"
           }
         ]
       },
@@ -435,7 +434,7 @@
                 "snippet": "de som van de meldwaarde van alle meldingen van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -485,7 +484,7 @@
                 "snippet": "de som van het meldloon van alle meldingen van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -535,7 +534,7 @@
                 "snippet": "de som van de seizoenswaarde van alle meldingen van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -585,7 +584,7 @@
                 "snippet": "de som van het seizoensloon van alle meldingen van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -635,7 +634,7 @@
                 "snippet": "de som van het aanvulloon van alle meldingen van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

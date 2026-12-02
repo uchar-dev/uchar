@@ -105,7 +105,7 @@
                 "snippet": "zijn registratienummer gedurende het gehele jaar numeriek is met exact 9 cijfers"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -159,7 +159,7 @@
                 "snippet": "zijn registratienummer gedurende het gehele jaar niet numeriek is met exact 9 cijfers"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -213,7 +213,7 @@
                 "snippet": "zijn registratienummer niet gedurende het gehele jaar numeriek is met exact 9 cijfers"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -267,7 +267,7 @@
                 "snippet": "zijn registratienummer gedurende de gehele maand numeriek is met exact 9 cijfers"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

@@ -167,7 +167,7 @@
                 "snippet": "het totaal van zijn aantal aangemelde vondsten"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -222,7 +222,7 @@
                 "snippet": "zijn totaal aangemelde vondsten groter of gelijk is aan de vondstdrempel"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -262,7 +262,7 @@
                 "snippet": "hij niet penninggerechtigd is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

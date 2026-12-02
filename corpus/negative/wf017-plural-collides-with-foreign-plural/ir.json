@@ -180,7 +180,7 @@
                 "snippet": "zijn vaste schouwlast plus zijn extra schouwlast"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -235,7 +235,7 @@
                 "snippet": "zijn schouwplicht kleiner is dan de schouwdrempel"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

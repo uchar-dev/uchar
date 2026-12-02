@@ -159,7 +159,7 @@
                 "snippet": "de bedragen opgeteld"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

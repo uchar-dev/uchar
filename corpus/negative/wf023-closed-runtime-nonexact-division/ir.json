@@ -179,7 +179,7 @@
                 "snippet": "de kindertallen gevouwen tot het delertotaal"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

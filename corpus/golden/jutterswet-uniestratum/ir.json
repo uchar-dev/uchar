@@ -30,7 +30,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -183,7 +182,7 @@
                 "snippet": "het aantal ongemerkte vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -301,7 +300,7 @@
                 "snippet": "het aantal ongemerkte vondsten van de Jutter groter is dan 0"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -363,7 +362,7 @@
                 "snippet": "het gewicht van de Vondst groter is dan 5"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

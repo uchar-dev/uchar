@@ -24,7 +24,6 @@
       {
         "node": "ObjectType",
         "name": "Dossier",
-        "animate": false,
         "plural": "Dossiers",
         "attributes": [],
         "characteristics": [
@@ -87,7 +86,7 @@
                 "snippet": "regelversie controle saldo is inconsistent"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

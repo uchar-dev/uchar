@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Zeil",
-        "animate": false,
         "plural": "Zeilen",
         "attributes": [
           {
@@ -197,7 +196,7 @@
                 "snippet": "de hoogte van het Zeil maal de breedte van het Zeil"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -261,7 +260,7 @@
                 "snippet": "(de naadtoeslag van het Zeil plus de basiszoom van het Zeil) rekenkundig afgerond op 1 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -325,7 +324,7 @@
                 "snippet": "(de materiaalkosten van het Zeil gedeeld door de panelen van het Zeil) rekenkundig afgerond op 2 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -396,7 +395,7 @@
                 "snippet": "de rollengte van het Zeil verminderd met de baanlengte van het Zeil maal het aantalBanen van het Zeil"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

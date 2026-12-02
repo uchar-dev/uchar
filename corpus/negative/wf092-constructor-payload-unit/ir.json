@@ -263,7 +263,7 @@
                 "snippet": "g is de grondslag van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

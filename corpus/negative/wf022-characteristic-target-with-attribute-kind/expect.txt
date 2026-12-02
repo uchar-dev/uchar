@@ -1,1 +1,4 @@
 WF-022.writing-target-characteristic
+member=penninggerechtigd
+objectType=Jutter
+kind=attribute

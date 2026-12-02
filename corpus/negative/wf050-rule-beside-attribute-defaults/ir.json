@@ -94,7 +94,7 @@
                 "snippet": "10"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

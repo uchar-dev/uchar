@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Kavel",
-        "animate": false,
         "plural": "Kavels",
         "attributes": [
           {
@@ -157,7 +156,7 @@
                 "snippet": "de opbrengst van de Kavel gedeeld door abs de partijen van de Kavel"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -228,7 +227,7 @@
                 "snippet": "(de zijde van de Kavel tot de macht 2) rekenkundig afgerond op 2 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -299,7 +298,7 @@
                 "snippet": "(de ribbe van de Kavel tot de macht 3) rekenkundig afgerond op 0 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -370,7 +369,7 @@
                 "snippet": "(de krimp van de Kavel tot de macht 3) rekenkundig afgerond op 0 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

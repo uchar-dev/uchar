@@ -83,7 +83,6 @@
       {
         "node": "ObjectType",
         "name": "Vangst",
-        "animate": false,
         "plural": "Vangsten",
         "attributes": [
           {
@@ -282,7 +281,7 @@
                 "snippet": "zijn vondstgewicht in voorjaar maal 2"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -339,7 +338,7 @@
                 "snippet": "0 kg"
               }
             },
-            "initialisation": true
+            "kind": "initialisation"
           }
         ]
       },
@@ -408,7 +407,7 @@
                 "snippet": "de som van zijn vondstgewicht over alle seizoenen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -478,7 +477,7 @@
                 "snippet": "de som van zijn vangstgewicht over alle seizoenen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -514,7 +513,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Meting",
-        "animate": false,
         "plural": "Metingen",
         "attributes": [
           {
@@ -202,7 +201,7 @@
                 "snippet": "afgerond"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -264,7 +263,7 @@
                 "snippet": "de lengteA van de Meting plus de lengteB van de Meting"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -323,7 +322,7 @@
                 "snippet": "de lengteA van de Meting is groter of gelijk aan de lengteB van de Meting"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

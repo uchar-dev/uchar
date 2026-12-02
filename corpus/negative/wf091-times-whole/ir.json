@@ -372,7 +372,7 @@
                 "snippet": "het aantal van de Jutter maal het aantal van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

@@ -129,7 +129,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -227,7 +226,7 @@
                 "snippet": "zijn strandloon plus zijn stormtoeslag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -277,7 +276,7 @@
                 "snippet": "zijn strandloon min zijn stormtoeslag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -334,7 +333,7 @@
                 "snippet": "5 plus zijn strandloon"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -384,7 +383,7 @@
                 "snippet": "de som van de opbrengst van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -449,7 +448,7 @@
                 "snippet": "de som van de opbrengst van alle vondsten van de Jutter of 0 als die er niet zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -508,7 +507,7 @@
                 "snippet": "(het totaal van zijn maandloon) rekenkundig afgerond op 0 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

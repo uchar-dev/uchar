@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vuurtoren",
-        "animate": false,
         "plural": "Vuurtorens",
         "attributes": [
           {
@@ -45,7 +44,6 @@
       {
         "node": "ObjectType",
         "name": "Lamp",
-        "animate": false,
         "plural": "Lampen",
         "attributes": [
           {
@@ -171,7 +169,7 @@
                 "role": "lamp"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -247,7 +245,7 @@
                 "role": "lamp"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -323,7 +321,7 @@
                 "role": "lamp"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -407,7 +405,7 @@
                 "role": "lamp"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -456,7 +454,7 @@
                 "snippet": "het aantal lampen van de Vuurtoren"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

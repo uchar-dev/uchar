@@ -122,7 +122,7 @@
                 "snippet": "zijn aantal aangemelde vondsten maal 2 groter of gelijk is aan de vondstdrempel"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

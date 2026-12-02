@@ -127,7 +127,7 @@
                 "snippet": "zijn vondstgewicht in voorjaar"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vergunning",
-        "animate": false,
         "plural": "Vergunningen",
         "attributes": [
           {
@@ -48,7 +47,6 @@
       {
         "node": "ObjectType",
         "name": "Register",
-        "animate": false,
         "plural": "Registers",
         "attributes": [
           {
@@ -198,7 +196,7 @@
                 "snippet": "hij is de Vergunning zelf"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -283,7 +281,7 @@
                 }
               ]
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

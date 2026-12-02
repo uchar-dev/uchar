@@ -132,7 +132,7 @@
                 "snippet": "het totaal van zijn wachtvergoeding gedurende de tijd dat zijn peilstand groter is dan 10"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

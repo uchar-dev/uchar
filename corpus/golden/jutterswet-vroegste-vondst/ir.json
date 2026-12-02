@@ -120,7 +120,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -266,7 +265,7 @@
                 "snippet": "de eerste van de vinddag van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -314,7 +313,7 @@
                 "snippet": "de laatste van de vinddag van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -370,7 +369,7 @@
                 "snippet": "de eerste van de vinddag van alle vondsten van de Jutter die zwaar zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -455,7 +454,7 @@
                 "snippet": "(de eerste van de vinddag van alle vondsten van de Jutter) plus 30 dagen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -535,7 +534,7 @@
                 "snippet": "zijn startdag plus de maximale waarde van de zoekduur van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -636,7 +635,7 @@
                 "snippet": "de tijdsduur van de eerste van de vinddag van alle vondsten van de Jutter tot de laatste van de vinddag van alle vondsten van de Jutter in hele dagen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -714,7 +713,7 @@
                 "snippet": "(de minimale waarde van het gewicht van alle vondsten van de Jutter) plus 1"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -792,7 +791,7 @@
                 "snippet": "10% van de som van het gewicht van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -847,7 +846,7 @@
                 "snippet": "de eerste van de vinddag van alle vondsten van alle beheerde jutters van de Strandvoogd"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -910,7 +909,7 @@
                 "snippet": "zijn gewicht groter is dan 5"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

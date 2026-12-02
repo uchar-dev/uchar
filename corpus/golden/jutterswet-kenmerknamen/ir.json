@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [],
         "characteristics": [
@@ -117,7 +116,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - hij is niet op zee geborgen - hij is niet half-vergaan - hij is niet ex-VOC - hij is met foto's vastgelegd"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

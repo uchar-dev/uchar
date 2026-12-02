@@ -120,7 +120,7 @@
                 "snippet": "het aantal erfvolgers van de Wachter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

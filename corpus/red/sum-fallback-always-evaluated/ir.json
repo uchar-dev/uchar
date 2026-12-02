@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vangst",
-        "animate": false,
         "plural": "Vangsten",
         "attributes": [
           {
@@ -112,7 +111,7 @@
                 "snippet": "de som van zijn deelvangst en zijn teller of het Rekenjaar als die er niet zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

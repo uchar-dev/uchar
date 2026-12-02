@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Kustwacht",
-        "animate": false,
         "plural": "Kustwachten",
         "attributes": [
           {
@@ -30,7 +29,6 @@
       {
         "node": "ObjectType",
         "name": "Berging",
-        "animate": false,
         "plural": "Bergingen",
         "attributes": [
           {
@@ -186,7 +184,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -311,7 +308,7 @@
                 "snippet": "zijn gemelde sluitdag gevuld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -411,7 +408,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - zijn opgegeven uiterste meldingsdag is gevuld - zijn berekende uiterste meldingsdag is gevuld - zijn opgegeven uiterste meldingsdag is ongelijk aan zijn berekende uiterste meldingsdag"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "origin": {
@@ -518,7 +515,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - zijn opgegeven afrekendag is gevuld - zijn berekende afrekendag is gevuld - zijn opgegeven afrekendag is ongelijk aan zijn berekende afrekendag"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "origin": {

@@ -201,7 +201,7 @@
                 "snippet": "het ruwbedrag van de Jutter begrensd op minimaal 10 kg en maximaal 100 kg"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

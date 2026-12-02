@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -134,7 +133,7 @@
                 "snippet": "zijn klasse gelijk is aan 'drijfgoed'"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -196,7 +195,7 @@
                 "snippet": "zijn klasse ongelijk is aan 'drijfgoed'"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -262,7 +261,7 @@
                 "snippet": "zijn bestemming gelijk is aan 'wrakgoed'"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

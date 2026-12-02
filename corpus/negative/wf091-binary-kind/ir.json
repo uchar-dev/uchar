@@ -369,7 +369,7 @@
                 "snippet": "het deel van de Jutter plus het deel van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

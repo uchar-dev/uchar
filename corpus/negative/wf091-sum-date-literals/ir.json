@@ -85,7 +85,7 @@
                 "snippet": "de som van 1 januari 2025 en 1 december 2025"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

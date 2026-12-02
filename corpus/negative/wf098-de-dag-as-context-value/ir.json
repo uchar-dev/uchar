@@ -166,7 +166,7 @@
                 "snippet": "zijn meldingsdatum plus zijn bergingsbestek"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -214,7 +214,7 @@
                 "snippet": "zijn meldingsdatum min zijn bergingsbestek"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -277,7 +277,7 @@
                 "snippet": "de tijdsduur van zijn meldingsdatum tot zijn opleverdatum in hele springtijdagen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -340,7 +340,7 @@
                 "snippet": "de absolute tijdsduur van zijn opleverdatum tot zijn meldingsdatum in hele springtijdagen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

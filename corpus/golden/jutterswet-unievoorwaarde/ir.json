@@ -19,7 +19,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [],
         "characteristics": []
@@ -175,7 +174,7 @@
                 "snippet": "het aantal aangemelde vondsten van de Jutter en geborgen vondsten van de Jutter groter is dan 2"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

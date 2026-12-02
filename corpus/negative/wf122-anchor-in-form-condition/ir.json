@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vergunning",
-        "animate": false,
         "plural": "Vergunningen",
         "attributes": [
           {
@@ -48,7 +47,6 @@
       {
         "node": "ObjectType",
         "name": "Register",
-        "animate": false,
         "plural": "Registers",
         "attributes": [
           {
@@ -208,7 +206,7 @@
                 "snippet": "de ingangsdag van de Vergunning zelf gevuld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -293,7 +291,7 @@
                 }
               ]
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

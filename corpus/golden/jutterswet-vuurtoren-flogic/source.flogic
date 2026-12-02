@@ -8,13 +8,13 @@
 // \neg refusals stay exactly where they were.
 
 Vuurtoren[|lampental   => numeriek(onbepaald, geheel)|].
-Vuurtoren[|helder      => kenmerk(bijvoeglijk)|].
-Vuurtoren[|zuinig      => kenmerk(bijvoeglijk)|].
-Vuurtoren[|enkelvoudig => kenmerk(bijvoeglijk)|].
-Vuurtoren[|keurig      => kenmerk(bijvoeglijk)|].
+Vuurtoren[|helder      => kenmerk|].
+Vuurtoren[|zuinig      => kenmerk|].
+Vuurtoren[|enkelvoudig => kenmerk|].
+Vuurtoren[|keurig      => kenmerk|].
 
 Lamp[|sterkte => numeriek(onbepaald, geheel)|].
-Lamp[|gekeurd => kenmerk(bijvoeglijk)|].
+Lamp[|gekeurd => kenmerk|].
 
 // One Vuurtoren holds many Lampen. The relation is reified as a class
 // carrying its two role signatures; the cardinality braces say which end

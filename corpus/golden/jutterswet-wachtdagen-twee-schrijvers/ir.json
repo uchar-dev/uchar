@@ -92,7 +92,7 @@
                 "snippet": "hij gedurende de gehele maand wachtplichtig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -149,7 +149,7 @@
                 "snippet": "hij niet gedurende de gehele maand wachtplichtig is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

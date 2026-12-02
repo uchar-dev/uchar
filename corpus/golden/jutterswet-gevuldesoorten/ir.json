@@ -64,7 +64,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -197,7 +196,7 @@
                 "snippet": "het aantal vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -247,7 +246,7 @@
                 "snippet": "het aantal gevulde waarden van de vindplaats van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -297,7 +296,7 @@
                 "snippet": "het aantal gevulde waarden van de vondstdag van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -347,7 +346,7 @@
                 "snippet": "het aantal gevulde waarden van het kustvak van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -397,7 +396,7 @@
                 "snippet": "het aantal gevulde waarden van geborgen van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

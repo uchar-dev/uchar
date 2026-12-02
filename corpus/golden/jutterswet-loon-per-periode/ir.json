@@ -236,7 +236,7 @@
                 "snippet": "hij aangesteld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -294,7 +294,7 @@
                 "snippet": "hij niet aangesteld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -352,7 +352,7 @@
                 "snippet": "hij erkend is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -432,7 +432,7 @@
                 "snippet": "zijn strandloon groter is dan 100"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -530,7 +530,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - hij is aangesteld - zijn strandloon is groter dan 100"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -574,7 +574,7 @@
                 "snippet": "hij aangesteld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -626,7 +626,7 @@
                 "snippet": "hij aangesteld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

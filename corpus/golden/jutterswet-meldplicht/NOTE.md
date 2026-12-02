@@ -37,9 +37,10 @@ Against this document, the twins differ in four categories and no fifth;
 1. **Source provenance (`source`).** Each document quotes its own source.
    No executor reads the field.
 2. **Declared surface names a language has no grammar for.** Neither Catala nor
-   F-logic declares a plural, so `plural` is absent in both. Catala has no
-   non-negative integer, so the attribute's `sign` is `unspecified` there, and
-   the Catala frontend declares every object type `animate`.
+   F-logic declares a plural or a grammatical characteristic kind, so `plural`
+   and `Characteristic.kind` are absent in both (and `animate` is absent in all
+   three, since `Strandvondst` is inanimate). Catala has no non-negative
+   integer, so the attribute's `sign` is `unspecified` there.
 3. **The rule name.** The Catala frontend names a characteristic definition
    `kenmerktoekenning <name>`; F-logic takes the id `@!{'…'}`, which is written
    here as the RegelSpraak head.

@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Randwacht",
-        "animate": false,
         "plural": "Randwachten",
         "attributes": [
           {
@@ -186,7 +185,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - zijn ploegomvang is gelijk aan 0 - zijn grootgetal is groter dan zijn bedrag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

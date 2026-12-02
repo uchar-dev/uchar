@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Strandveiling",
-        "animate": false,
         "plural": "Strandveilingen",
         "attributes": [
           {

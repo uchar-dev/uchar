@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -45,7 +44,6 @@
         "node": "ObjectType",
         "name": "Wrakvondst",
         "supertype": "Vondst",
-        "animate": false,
         "plural": "Wrakvondsten",
         "attributes": [
           {
@@ -116,7 +114,6 @@
         "node": "ObjectType",
         "name": "Scheepswrak",
         "supertype": "Wrakvondst",
-        "animate": false,
         "plural": "Scheepswrakken",
         "attributes": [
           {
@@ -135,7 +132,6 @@
       {
         "node": "ObjectType",
         "name": "Melding",
-        "animate": false,
         "plural": "Meldingen",
         "attributes": [
           {
@@ -175,7 +171,6 @@
       {
         "node": "ObjectType",
         "name": "Rapport",
-        "animate": false,
         "plural": "Rapporten",
         "attributes": [
           {
@@ -283,7 +278,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -333,7 +328,7 @@
                 "snippet": "het aantal meldingen van de Wrakvondst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -383,7 +378,7 @@
                 "snippet": "het aantal meldingen van de Vondst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -433,7 +428,7 @@
                 "snippet": "de som van de ernst van alle meldingen van de Wrakvondst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -510,7 +505,7 @@
                 "role": "melding"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -551,7 +546,7 @@
                 "snippet": "hij een vondst is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -586,7 +581,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -622,7 +617,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -658,7 +653,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

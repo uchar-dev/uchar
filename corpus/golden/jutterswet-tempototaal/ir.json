@@ -140,7 +140,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -321,7 +320,7 @@
                 "snippet": "het totaal van het bewaartarief van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -394,7 +393,7 @@
                 "snippet": "de som van het bewaartarief van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -451,7 +450,7 @@
                 "snippet": "het totaal van zijn bewaarvergoeding per maand"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -126,7 +126,7 @@
                 "snippet": "zijn aantal aangemelde vondsten groter of gelijk is aan de vondstdrempel"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

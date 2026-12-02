@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Berging",
-        "animate": false,
         "plural": "Bergingen",
         "attributes": [
           {
@@ -154,7 +153,7 @@
                 "snippet": "20% van de opbrengst van de Berging"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -218,7 +217,7 @@
                 "snippet": "de opbrengst van de Berging gedeeld door het helpersaantal van de Berging rekenkundig afgerond op 0 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -282,7 +281,7 @@
                 "snippet": "de opbrengst van de Berging gedeeld door de vermenigvuldiger van de Berging naar beneden afgerond op 0 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -332,7 +331,7 @@
                 "snippet": "de waarde van de Berging maal de vermenigvuldiger van de Berging"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

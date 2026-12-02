@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Jutter",
-        "animate": false,
         "plural": "Jutters",
         "attributes": [
           {
@@ -90,7 +89,7 @@
                 "snippet": "de tijdsduur van zijn geboortedatum tot zijn peildatum"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

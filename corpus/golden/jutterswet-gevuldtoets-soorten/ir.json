@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Jutter",
-        "animate": false,
         "plural": "Jutters",
         "attributes": [
           {
@@ -21,7 +20,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -184,7 +182,7 @@
                 "snippet": "zijn categorie gevuld is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -233,7 +231,7 @@
                 "snippet": "zijn categorie leeg is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -282,7 +280,7 @@
                 "snippet": "zijn omschrijving gevuld is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -331,7 +329,7 @@
                 "snippet": "zijn omschrijving leeg is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -380,7 +378,7 @@
                 "snippet": "zijn aangifte gevuld is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -429,7 +427,7 @@
                 "snippet": "zijn aangifte leeg is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -485,7 +483,7 @@
                 "snippet": "de naam van de jutter van de Vondst gevuld is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -541,7 +539,7 @@
                 "snippet": "de naam van de jutter van de Vondst leeg is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vergunning",
-        "animate": false,
         "plural": "Vergunningen",
         "attributes": [
           {
@@ -58,7 +57,6 @@
       {
         "node": "ObjectType",
         "name": "Termijn",
-        "animate": false,
         "plural": "Termijnen",
         "attributes": [
           {
@@ -310,7 +308,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - zijn begindag is eerder dan de verlengde einddag van zijn houder - de verlengde einddag van zijn houder is eerder dan zijn einddag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -406,7 +404,7 @@
                 "snippet": "de som van de overschotten van alle termijnen van de Vergunning die aan de volgende voorwaarde voldoen: zijn begindag is eerder dan de verlengde einddag van de Vergunning"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -476,7 +474,7 @@
                 "role": "termijn"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -610,7 +608,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - het restant van de vorige vergunning van de Vergunning is gevuld - de vorige vergunning van de Vergunning is niet afgewikkeld"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -663,7 +661,7 @@
                 "snippet": "het restant van de vorige vergunning van de Vergunning leeg is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondstmelding",
-        "animate": false,
         "plural": "Vondstmeldingen",
         "attributes": [
           {
@@ -106,7 +105,7 @@
                 "snippet": "de meldwaarde van de Vondstmelding vermeerderd met 25"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -164,7 +163,7 @@
                 "snippet": "de meldwaarde van de Vondstmelding vermeerderd met 40"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

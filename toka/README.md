@@ -418,6 +418,17 @@ stays honest about where it no longer proves toolchain agreement.
   frontend, which reproduced the migrated file byte for byte. The original
   toolchain still writes `€` as the first spelling, so here too the comparison
   proves "frontend == the recorded state".
+- **2026-12-02 — optional presentation fields and explicit `RuleVersion.kind`.**
+  Executed by the card `20261202-optional-presentation-wire.md` in `backlog/`.
+  On `ObjectType`, `animate` is now an optional `"const": true` flag (omitted
+  when false); on `RuleVersion`, required `kind` (`attribute` | `characteristic`
+  | `initialisation`) replaces `initialisation: boolean`, and `presentation`
+  (`equation` | `calculation`) is pure optional presentation metadata on
+  `attribute` versions only. `casus/ir.json` and the 29 `cases/` slices were
+  migrated mechanically; `casus/ir.json` was then re-emitted by uchar's
+  frontend, which reproduced the migrated file byte for byte. The original
+  toolchain still writes `animate: false` and `initialisation: boolean`, so
+  here too the comparison proves "frontend == the recorded state".
 
 ## Lifecycle
 

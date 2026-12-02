@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -182,7 +181,6 @@
       {
         "node": "ObjectType",
         "name": "Aanspoelsel",
-        "animate": false,
         "plural": "Aanspoelsels",
         "attributes": [
           {
@@ -320,7 +318,7 @@
                 "snippet": "de waarde van de Vondst maal 2"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ],
@@ -386,7 +384,7 @@
                 "snippet": "zijn soort gelijk is aan \"zeewier\""
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ],
@@ -459,7 +457,7 @@
                 "snippet": "zijn soort gelijk is aan \"wrakhout\""
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ],
@@ -569,7 +567,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - zijn opgegeven waarde is gevuld - zijn berekende waarde is gevuld - zijn opgegeven waarde is ongelijk aan zijn berekende waarde"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "origin": {
@@ -676,7 +674,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - zijn opgegeven wachtgeld is gevuld - zijn berekende wachtgeld is gevuld - zijn opgegeven wachtgeld is ongelijk aan zijn berekende wachtgeld"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "origin": {
@@ -783,7 +781,7 @@
                 "snippet": "hij aan alle volgende voorwaarden voldoet: - zijn opgegeven stukprijs is gevuld - zijn berekende stukprijs is gevuld - zijn opgegeven stukprijs is ongelijk aan zijn berekende stukprijs"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "origin": {

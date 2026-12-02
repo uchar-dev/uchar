@@ -120,7 +120,7 @@
                 "snippet": "(het totaal van zijn wachtvergoeding per maand gedurende de tijd dat hij niet aangesteld is) rekenkundig afgerond op 0 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -183,7 +183,7 @@
                 "snippet": "zijn stilwachtsom groter is dan 0"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

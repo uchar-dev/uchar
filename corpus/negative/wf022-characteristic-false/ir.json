@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Recht",
-        "animate": false,
         "plural": "Rechten",
         "attributes": [],
         "characteristics": [
@@ -68,7 +67,7 @@
                 "snippet": "hij nieuw recht ontstaan is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

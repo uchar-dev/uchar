@@ -160,7 +160,7 @@
                 "snippet": "zijn vondstwaarde maal 2"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -247,7 +247,7 @@
                 "snippet": "zijn strandloon groter is dan 10"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -304,7 +304,7 @@
                 "snippet": "zijn klimhoogte maal 3"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -354,7 +354,7 @@
                 "snippet": "zijn strandloon plus zijn kliptoeslag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -417,7 +417,7 @@
                 "snippet": "zijn klimhoogte groter is dan 20"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -460,7 +460,7 @@
                 "snippet": "hij hoogwerker is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

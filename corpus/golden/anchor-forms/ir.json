@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vergunning",
-        "animate": false,
         "plural": "Vergunningen",
         "attributes": [
           {
@@ -153,7 +152,6 @@
       {
         "node": "ObjectType",
         "name": "Register",
-        "animate": false,
         "plural": "Registers",
         "attributes": [
           {
@@ -300,7 +298,7 @@
                 "snippet": "de maximale waarde van het tarief van alle vergunningen van het register van de Vergunning die aan alle volgende voorwaarden voldoen: hij is niet de Vergunning zelf; de Vergunning zelf is geschorst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -370,7 +368,7 @@
                 }
               ]
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -457,7 +455,7 @@
                 "snippet": "de maximale waarde van het tarief van alle vergunningen van het register van de Vergunning die zijn tarief is groter dan het nummer van het register van de Vergunning zelf"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -584,7 +582,7 @@
                 "snippet": "de maximale waarde van het tarief van alle vergunningen van het register van de Vergunning die aan alle volgende voorwaarden voldoen: hij is niet de Vergunning zelf; ten minste een van de vergunningen van het register van de Vergunning zelf heeft een tarief van ten minste 20"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -649,7 +647,7 @@
                 "snippet": "de maximale waarde van het tarief van alle vergunningen van het register van de Vergunning die hij is de Vergunning zelf"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -775,7 +773,7 @@
                 "snippet": "de maximale waarde van het tarief van alle vergunningen van het register van de Vergunning die aan alle volgende voorwaarden voldoen: hij is niet de Vergunning zelf; zijn tarief gedeeld door zijn teller is groter dan 1"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -926,7 +924,7 @@
                 "snippet": "de maximale waarde van het tarief van alle vergunningen van het register van de Vergunning die aan alle volgende voorwaarden voldoen: hij is niet de Vergunning zelf; zijn tarief is gelijk aan de maximale waarde van het tarief van alle vergunningen van het register van de Vergunning zelf die later ingaan dan de Vergunning zelf"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1086,7 +1084,7 @@
                 "snippet": "de maximale waarde van het tarief van alle vergunningen van het register van de Vergunning die aan alle volgende voorwaarden voldoen: zijn korting is leeg; zijn tarief is gelijk aan de maximale waarde van het tarief van alle vergunningen van het register van de Vergunning zelf die later ingaan dan de Vergunning zelf"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1144,7 +1142,7 @@
                 "snippet": "de maximale waarde van het tarief van alle vergunningen van het Register die niet het Register zelf zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1202,7 +1200,7 @@
                 "snippet": "de maximale waarde van het tarief van alle vergunningen van het Register die het Register zelf zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1352,7 +1350,7 @@
                 "snippet": "hij is niet geschorst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1468,7 +1466,7 @@
                 "snippet": "hij is niet geschorst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

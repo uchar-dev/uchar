@@ -108,7 +108,7 @@
                 "snippet": "zijn peildatum plus zijn termijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

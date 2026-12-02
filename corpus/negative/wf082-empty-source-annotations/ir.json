@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Jutter",
-        "animate": false,
         "plural": "Jutters",
         "attributes": [
           {
@@ -107,7 +106,7 @@
                 "snippet": "het drempeloverschot van de Jutter plus het hardheidsoverschot van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ],

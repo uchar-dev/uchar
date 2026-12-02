@@ -184,7 +184,7 @@
                 "snippet": "zijn staat"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -226,7 +226,7 @@
                 "snippet": "de waarde van zijn staat"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -342,7 +342,7 @@
                 "snippet": "zijn staat gelijk is aan de standaardstaat"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

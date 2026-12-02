@@ -60,7 +60,6 @@
       {
         "node": "ObjectType",
         "name": "Penning",
-        "animate": false,
         "plural": "Penningen",
         "attributes": [
           {
@@ -85,7 +84,6 @@
       {
         "node": "ObjectType",
         "name": "Dossier",
-        "animate": false,
         "plural": "Dossiers",
         "attributes": [],
         "characteristics": []
@@ -187,7 +185,7 @@
                 "snippet": "het aantal penningen van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -252,7 +250,7 @@
                 "snippet": "de som van het bedrag van alle penningen van de Jutter of 0 als die er niet zijn"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -302,7 +300,7 @@
                 "snippet": "het aantal dossiers van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

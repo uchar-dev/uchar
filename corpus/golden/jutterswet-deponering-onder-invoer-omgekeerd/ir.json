@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Jutter",
-        "animate": false,
         "plural": "Jutters",
         "attributes": [
           {
@@ -83,7 +82,7 @@
                 "snippet": "3"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -164,7 +163,7 @@
                 "snippet": "5 gedeeld door zijn b leeg is"
               }
             },
-            "initialisation": true
+            "kind": "initialisation"
           }
         ]
       }

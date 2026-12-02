@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Keurploeg",
-        "animate": false,
         "plural": "Keurploegen",
         "attributes": [
           {
@@ -178,7 +177,7 @@
                 "role": "keurmeester"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -266,7 +265,7 @@
                 "role": "keurmeester"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -315,7 +314,7 @@
                 "snippet": "het aantal keurmeesters van de Keurploeg"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

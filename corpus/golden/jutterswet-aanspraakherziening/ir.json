@@ -643,7 +643,7 @@
                 "snippet": "de aanspraakwaarden opgeteld"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

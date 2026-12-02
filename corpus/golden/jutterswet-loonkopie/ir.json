@@ -102,7 +102,7 @@
                 "snippet": "zijn basisloon"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -139,7 +139,7 @@
                 "snippet": "hij stormwacht is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

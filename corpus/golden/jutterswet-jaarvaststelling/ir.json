@@ -225,7 +225,7 @@
                 "snippet": "zijn aantal aangemelde vondsten groter of gelijk is aan de vondstdrempel"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ],
         "statuteAnnotations": [
@@ -263,7 +263,7 @@
                 "snippet": "hij penninggerechtigd is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ],
@@ -302,7 +302,7 @@
                 "snippet": "hij penninggerechtigd is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -338,7 +338,7 @@
                 "snippet": "hij penninggerechtigd is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

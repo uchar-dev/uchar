@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Strandrecht",
-        "animate": false,
         "plural": "Strandrechten",
         "attributes": [
           {
@@ -31,7 +30,6 @@
         "node": "ObjectType",
         "name": "Wrakrecht",
         "supertype": "Strandrecht",
-        "animate": false,
         "plural": "Wrakrechten",
         "attributes": [
           {

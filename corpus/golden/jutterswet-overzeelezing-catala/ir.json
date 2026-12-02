@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Eigenaar",
-        "animate": true,
         "attributes": [
           {
             "node": "Attribute",
@@ -21,15 +20,13 @@
         "characteristics": [
           {
             "node": "Characteristic",
-            "name": "overzees",
-            "kind": "adjectival"
+            "name": "overzees"
           }
         ]
       },
       {
         "node": "ObjectType",
         "name": "Vondstaanslag",
-        "animate": true,
         "attributes": [
           {
             "node": "Attribute",
@@ -150,7 +147,7 @@
                 }
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

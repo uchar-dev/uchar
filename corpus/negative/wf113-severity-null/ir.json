@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -92,7 +91,7 @@
                 "snippet": "zijn vondstdag eerder is dan 31-01-2024"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

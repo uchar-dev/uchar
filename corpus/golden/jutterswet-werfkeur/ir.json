@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Werf",
-        "animate": false,
         "plural": "Werven",
         "attributes": [
           {
@@ -40,7 +39,6 @@
       {
         "node": "ObjectType",
         "name": "Schuit",
-        "animate": false,
         "plural": "Schuiten",
         "attributes": [
           {
@@ -67,7 +65,6 @@
       {
         "node": "ObjectType",
         "name": "Werfvlag",
-        "animate": false,
         "plural": "Werfvlaggen",
         "attributes": [],
         "characteristics": []
@@ -255,7 +252,7 @@
                 "role": "schuit"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -305,7 +302,7 @@
                 "snippet": "het aantal schuiten van de werf"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

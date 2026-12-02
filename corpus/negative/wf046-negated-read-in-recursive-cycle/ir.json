@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Persoon",
-        "animate": false,
         "attributes": [
           {
             "node": "Attribute",
@@ -95,7 +94,7 @@
                 "snippet": "zijn leeftijd groter of gelijk is aan 18"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

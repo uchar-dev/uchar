@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Werf",
-        "animate": false,
         "plural": "Werven",
         "attributes": [],
         "characteristics": [
@@ -24,7 +23,6 @@
       {
         "node": "ObjectType",
         "name": "Schuit",
-        "animate": false,
         "plural": "Schuiten",
         "attributes": [
           {
@@ -134,7 +132,7 @@
                 "role": "werf"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -181,7 +179,7 @@
                 "role": "werf"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

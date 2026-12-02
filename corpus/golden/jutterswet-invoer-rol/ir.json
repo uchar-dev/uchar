@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Ploeg",
-        "animate": false,
         "plural": "Ploegen",
         "attributes": [
           {
@@ -24,7 +23,6 @@
       {
         "node": "ObjectType",
         "name": "Loods",
-        "animate": false,
         "plural": "Loodsen",
         "attributes": [
           {
@@ -78,7 +76,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -143,7 +140,6 @@
       {
         "node": "ObjectType",
         "name": "Vergunning",
-        "animate": false,
         "plural": "Vergunningen",
         "attributes": [
           {
@@ -344,7 +340,7 @@
                 "snippet": "zijn waarde plus de bonus van de vinder van de Vondst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -406,7 +402,7 @@
                 "snippet": "zijn waarde plus de ploegtoelage van de ploeg van de vinder van de Vondst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -463,7 +459,7 @@
                 "snippet": "zijn waarde plus de bonus van de keurmeester van de Vondst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -505,7 +501,7 @@
                 "snippet": "hij een vondst is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -546,7 +542,7 @@
                 "snippet": "hij geen vondst is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -587,7 +583,7 @@
                 "snippet": "hij een gekeurde vondst is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -643,7 +639,7 @@
                 "snippet": "de som van de capaciteit van alle bewaarplaatsen van alle vondsten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -726,7 +722,7 @@
                 }
               ]
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -761,7 +757,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -803,7 +799,7 @@
                 "snippet": "hij een volgende vergunning is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -844,7 +840,7 @@
                 "snippet": "hij een vorige vergunning is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

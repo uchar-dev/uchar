@@ -177,7 +177,7 @@
                 "snippet": "de tellers gevouwen tot het quoti\u00ebntsom"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

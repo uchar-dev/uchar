@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Reddingspost",
-        "animate": false,
         "plural": "Reddingsposten",
         "attributes": [
           {
@@ -198,7 +197,7 @@
                 "role": "redder"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -331,7 +330,7 @@
                 "role": "redder"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -424,7 +423,7 @@
                 "role": "redder"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -547,7 +546,7 @@
                 "role": "redder"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -596,7 +595,7 @@
                 "snippet": "het aantal redders van de Reddingspost"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

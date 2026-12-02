@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -97,7 +96,7 @@
                 "snippet": "haar keurmerk gelijk is aan 'merk \"AA\"'"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -137,7 +136,7 @@
                 "snippet": "de Vondst is gekeurd"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

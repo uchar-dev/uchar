@@ -13,7 +13,6 @@
       {
         "node": "ObjectType",
         "name": "Wachtpost",
-        "animate": false,
         "plural": "Wachtposten",
         "attributes": [],
         "characteristics": [
@@ -93,7 +92,7 @@
                 "snippet": "hij een toegewezen wachtpost is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

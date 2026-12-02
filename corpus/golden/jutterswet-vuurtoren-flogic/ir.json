@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vuurtoren",
-        "animate": false,
         "attributes": [
           {
             "node": "Attribute",
@@ -21,30 +20,25 @@
         "characteristics": [
           {
             "node": "Characteristic",
-            "name": "helder",
-            "kind": "adjectival"
+            "name": "helder"
           },
           {
             "node": "Characteristic",
-            "name": "zuinig",
-            "kind": "adjectival"
+            "name": "zuinig"
           },
           {
             "node": "Characteristic",
-            "name": "enkelvoudig",
-            "kind": "adjectival"
+            "name": "enkelvoudig"
           },
           {
             "node": "Characteristic",
-            "name": "keurig",
-            "kind": "adjectival"
+            "name": "keurig"
           }
         ]
       },
       {
         "node": "ObjectType",
         "name": "Lamp",
-        "animate": false,
         "attributes": [
           {
             "node": "Attribute",
@@ -60,8 +54,7 @@
         "characteristics": [
           {
             "node": "Characteristic",
-            "name": "gekeurd",
-            "kind": "adjectival"
+            "name": "gekeurd"
           }
         ]
       }
@@ -165,7 +158,7 @@
                 "role": "lampen"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -238,7 +231,7 @@
                 "role": "lampen"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -311,7 +304,7 @@
                 "role": "lampen"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -392,7 +385,7 @@
                 "role": "lampen"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -441,8 +434,7 @@
                 "snippet": "count{?V | ?V = ?T.lampen}"
               }
             },
-            "initialisation": false,
-            "presentation": "calculation"
+            "kind": "attribute"
           }
         ]
       }

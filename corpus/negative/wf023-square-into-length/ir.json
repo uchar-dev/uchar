@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Strandvak",
-        "animate": false,
         "plural": "Strandvakken",
         "attributes": [
           {
@@ -162,7 +161,7 @@
                 "snippet": "zijn oppervlakte"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

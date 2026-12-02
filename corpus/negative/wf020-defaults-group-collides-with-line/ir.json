@@ -83,7 +83,7 @@
                 "snippet": "hij niet uitgesloten is"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

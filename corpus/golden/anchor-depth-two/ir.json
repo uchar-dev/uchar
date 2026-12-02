@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vergunning",
-        "animate": false,
         "plural": "Vergunningen",
         "attributes": [
           {
@@ -72,7 +71,6 @@
       {
         "node": "ObjectType",
         "name": "Register",
-        "animate": false,
         "plural": "Registers",
         "attributes": [
           {
@@ -254,7 +252,7 @@
                 "snippet": "de maximale waarde van het tarief van alle vergunningen van het register van de Vergunning die maximale waarde is groter dan 0"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -355,7 +353,7 @@
                 "snippet": "de maximale waarde van het tarief van alle vergunningen van het register van de Vergunning die geen van de vergunningen van zijn register gaat later in dan de Vergunning zelf"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -478,7 +476,7 @@
                 "snippet": "de maximale waarde van het tarief van alle vergunningen van het register van de Vergunning die maximale waarde is groter dan 15"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -610,7 +608,7 @@
                 "snippet": "de maximale waarde van het tarief van alle vergunningen van het register van de Vergunning die precies een van de vergunningen van zijn register die later ingaan dan de Vergunning zelf heeft een tarief groter dan 0 die zijn ingangsdag is later dan de ingangsdag van de Vergunning zelf"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -157,7 +157,7 @@
                 "snippet": "zijn vondstsoort in zomer"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -195,7 +195,7 @@
                 "snippet": "zijn vondstsoort in voorjaar"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -250,7 +250,7 @@
                 "snippet": "de eerste van zijn vondstsoort over alle seizoenen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -308,7 +308,7 @@
                 "snippet": "het aantal voorkomens van zijn vondstsoort over alle seizoenen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -346,7 +346,7 @@
                 "snippet": "zijn meldingsdatum in najaar"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -402,7 +402,7 @@
                 "snippet": "de laatste van zijn meldingsdatum over alle seizoenen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -474,7 +474,7 @@
                 "snippet": "zijn vergunning in zomer gelijk is aan waar"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

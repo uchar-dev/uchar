@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -87,7 +86,7 @@
                 "snippet": "het Rekenjaar"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -170,7 +169,7 @@
                 "snippet": "zijn vondstjaar kleiner of gelijk is aan het Rekenjaar"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -231,7 +230,7 @@
                 "snippet": "het Rekenjaar groter is dan zijn vondstjaar"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

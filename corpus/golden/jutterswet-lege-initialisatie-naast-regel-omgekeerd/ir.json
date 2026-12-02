@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -82,7 +81,7 @@
                 "snippet": "zijn opbrengst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -119,7 +118,7 @@
                 "snippet": "hij gemeld is"
               }
             },
-            "initialisation": true
+            "kind": "initialisation"
           }
         ]
       }

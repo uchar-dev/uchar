@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Duinkavel",
-        "animate": false,
         "plural": "Duinkavels",
         "attributes": [
           {
@@ -105,7 +104,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -141,7 +140,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

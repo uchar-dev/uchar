@@ -63,7 +63,7 @@
                 "snippet": "het gewicht van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

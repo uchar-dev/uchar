@@ -923,3 +923,21 @@ document of the rule has a form left to break.
 | `wf127-guard-after-read` | WF-127 | part 1 | verwijderd-met-reden | `WF-127.unguarded`, `constructor=waarde` | the payload read before its test in an `all`; the markers and the test they demanded are gone |
 | `wf127-type-differs` | WF-127 | part 1 | verwijderd-met-reden | `WF-127.type-differs` | an access typed otherwise than its payload; the node is gone |
 | `wf127-unguarded` | WF-127 | part 1 | verwijderd-met-reden | `WF-127.unguarded`, `constructor=waarde` | a rule that reads the payload without the test "indien zijn taxatie een waarde heeft"; the markers and the test they demanded are gone |
+
+### `optional-presentation-wire` (2026-12-02)
+
+The card (`backlog/doing/20261202-optional-presentation-wire.md`) makes `ObjectType.animate`
+an optional `"const": true` flag, makes `Characteristic.kind` optional, replaces
+`RuleVersion.initialisation` with required core `RuleVersion.kind` (`attribute` |
+`characteristic` | `initialisation`), and makes `RuleVersion.presentation` optional
+presentation metadata on `attribute` versions only. All negative IR documents were
+migrated deterministically to the new wire shape, and the WF-022 member-kind witnesses
+moved to `RuleVersion.kind` alongside two new witnesses for `presentation` outside
+`attribute`.
+
+| directory | rule | card | stamp | arm | reason |
+| --- | --- | --- | --- | --- | --- |
+| `wf022-attribute-target-with-characteristic-kind` | WF-022 | §3.1 | hernoemd-en-herschreven | `WF-022.characteristic-target-attribute` | renamed from `wf022-attribute-target-without-presentation`: `kind: "characteristic"` targeting attribute `Vondst.meldloon` |
+| `wf022-characteristic-target-with-attribute-kind` | WF-022 | §3.1 | hernoemd-en-herschreven | `WF-022.writing-target-characteristic` | renamed from `wf022-characteristic-target-with-presentation`: `kind: "attribute"` (without `presentation`) targeting characteristic `Jutter.penninggerechtigd` |
+| `wf022-presentation-on-characteristic` | WF-022 | §3.1 | toegevoegd | `WF-022.presentation-not-attribute`, `kind=characteristic` | `corpus/golden/jutterswet-penningdrempel` with `"presentation": "equation"` added on a `characteristic` rule version |
+| `wf022-presentation-on-initialisation` | WF-022 | §3.1 | toegevoegd | `WF-022.presentation-not-attribute`, `kind=initialisation` | `corpus/golden/anchor/jutterswet-waardering-v0vorm` with `"presentation": "calculation"` added on an `initialisation` rule version |

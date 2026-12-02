@@ -325,7 +325,7 @@
                 "snippet": "zijn pakket"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -398,7 +398,7 @@
                 "snippet": "de prijs van de kern van zijn pakket"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -505,7 +505,7 @@
                 "snippet": "de kernprijs plus de opslag"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

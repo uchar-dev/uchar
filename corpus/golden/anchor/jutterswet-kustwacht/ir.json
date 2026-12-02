@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Kustvak",
-        "animate": false,
         "plural": "Kustvakken",
         "attributes": [
           {
@@ -30,7 +29,6 @@
       {
         "node": "ObjectType",
         "name": "Post",
-        "animate": false,
         "plural": "Posten",
         "attributes": [
           {
@@ -183,7 +181,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -224,7 +222,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -260,7 +258,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -306,7 +304,7 @@
                 "role": "kustvak"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -351,7 +349,7 @@
                 "role": "post"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -396,7 +394,7 @@
                 "role": "post"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

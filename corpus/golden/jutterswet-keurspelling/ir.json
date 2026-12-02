@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -139,7 +138,7 @@
                 "snippet": "zijn staat gelijk is aan 'gaaf'"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -204,7 +203,7 @@
                 "snippet": "zijn staat ongelijk is aan 'gaaf'"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -259,7 +258,7 @@
                 "snippet": "zijn herkeuring gelijk is aan zijn staat"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

@@ -20,7 +20,7 @@ RegelSpraak twin's note:
    `?V.vondstwaarde > 100` against the RegelSpraak phrases; the literal `true`
    carries no `source` here, because the rule head writes no literal (3 lines on
    the twin's side).
-2. **Declared surface names:** no `plural`.
+2. **Declared surface names:** no `plural`, no `Characteristic.kind` (bare `kenmerk`).
 3. **The rule name:** none; the id `@!{'meldplicht van een strandvondst'}` is
    the RegelSpraak head.
 4. **An empty list:** `prioritizedDefaults: []`.

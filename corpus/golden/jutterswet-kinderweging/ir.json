@@ -142,7 +142,7 @@
                 "snippet": "1,0000 plus het kindertal van de Jutter gedeeld door 2,0000"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -226,7 +226,7 @@
                 "snippet": "ink2 maal de factor van de Jutter rekenkundig afgerond op 2 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -193,7 +193,7 @@
                 "snippet": "(de kindertallen gevouwen tot het delertotaal) rekenkundig afgerond op 2 decimalen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

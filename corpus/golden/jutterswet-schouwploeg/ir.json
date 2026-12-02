@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Schouwploeg",
-        "animate": false,
         "plural": "Schouwploegen",
         "attributes": [
           {
@@ -170,7 +169,7 @@
                 "role": "wacht"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -245,7 +244,7 @@
                 "role": "wacht"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -298,7 +297,7 @@
                 "role": "wacht"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -351,7 +350,7 @@
                 "role": "wacht"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -400,7 +399,7 @@
                 "snippet": "het aantal wachten van de Schouwploeg"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

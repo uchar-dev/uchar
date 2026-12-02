@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -186,7 +185,7 @@
                 "snippet": "de waarde van de Vondst plus 5 \u20ac"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -266,7 +265,7 @@
                 "snippet": "het meldloon van de Vondst min 12,50 \u20ac"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

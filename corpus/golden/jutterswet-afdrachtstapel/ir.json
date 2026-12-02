@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Wrakstuk",
-        "animate": false,
         "plural": "Wrakstukken",
         "attributes": [
           {
@@ -178,7 +177,7 @@
                 "snippet": "het bergloonpercentage van het Wrakstuk plus het havengeldpercentage van het Wrakstuk groter is dan 50%"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -283,7 +282,7 @@
                 "snippet": "het bergloonpercentage van het Wrakstuk min het havengeldpercentage van het Wrakstuk groter is dan 20%"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

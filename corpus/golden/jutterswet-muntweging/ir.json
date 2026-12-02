@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -81,7 +80,6 @@
         "node": "ObjectType",
         "name": "Munt",
         "supertype": "Vondst",
-        "animate": false,
         "plural": "Munten",
         "attributes": [
           {
@@ -219,7 +217,7 @@
                 "snippet": "het brutogewicht van de Vondst plus 1 t"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -300,7 +298,7 @@
                 "snippet": "het brutogewicht van de Munt plus 1 t"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

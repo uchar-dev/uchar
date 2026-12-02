@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -377,7 +376,7 @@
                 "snippet": "\"Bedrag: \u00abzijn basis\u00bb\""
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -464,7 +463,7 @@
                 "snippet": "\"Deel: \u00abzijn basis gedeeld door 3\u00bb\""
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -511,7 +510,7 @@
                 "snippet": "\"Aantal: \u00abzijn aantal\u00bb\""
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -558,7 +557,7 @@
                 "snippet": "\"Aandeel: \u00abzijn aandeel\u00bb\""
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -605,7 +604,7 @@
                 "snippet": "\"Gemeld: \u00abzijn bevestiging\u00bb\""
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -652,7 +651,7 @@
                 "snippet": "\"Gevonden op \u00abzijn vinddatum\u00bb\""
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -699,7 +698,7 @@
                 "snippet": "\"Gemeld om \u00abzijn meldtijdstip\u00bb\""
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -746,7 +745,7 @@
                 "snippet": "\"Soort: \u00abzijn soort\u00bb\""
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -800,7 +799,7 @@
                 "snippet": "\"Vast: \u00ab5,50\u00bb\""
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -892,7 +891,7 @@
                 "snippet": "\"Bedrag: \u00abzijn basis\u00bb voor \u00abzijn soort\u00bb, gemeld \u00abzijn bevestiging\u00bb op \u00abzijn vinddatum\u00bb\""
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -979,7 +978,7 @@
                 "snippet": "\"Toeslag: \u00abzijn basis maal 1,1\u00bb\""
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1026,7 +1025,7 @@
                 "snippet": "\"Factor: \u00abzijn factor\u00bb\""
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1130,7 +1129,7 @@
                 "snippet": "de heffing is zijn basis maal 1,1"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1265,7 +1264,7 @@
                 "snippet": "\"Bedrag: \u00abzijn basis (eenheid)\u00bb, aandeel \u00abzijn aandeel (eenheid)\u00bb, toeslag \u00abzijn basis maal 1,1 (eenheid)\u00bb, zonder eenheid \u00abzijn basis\u00bb\""
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -1378,7 +1377,7 @@
                 "snippet": "\"Gewicht: \u00abzijn gewicht (eenheid)\u00bb, prijs \u00abzijn prijs (eenheid)\u00bb, samen \u00abzijn prijs maal zijn gewicht (eenheid)\u00bb\""
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

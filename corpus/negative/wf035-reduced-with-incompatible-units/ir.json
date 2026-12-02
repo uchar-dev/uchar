@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vat",
-        "animate": false,
         "plural": "Vaten",
         "attributes": [
           {
@@ -178,7 +177,7 @@
                 "snippet": "het zwaar van het Vat verminderd met het lang van het Vat"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

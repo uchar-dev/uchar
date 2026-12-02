@@ -36,7 +36,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -85,7 +84,6 @@
         "node": "ObjectType",
         "name": "Munt",
         "supertype": "Vondst",
-        "animate": false,
         "plural": "Munten",
         "attributes": [
           {
@@ -231,7 +229,7 @@
                 "snippet": "het totaal van het bewaartarief van alle munten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

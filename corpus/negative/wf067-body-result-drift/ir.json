@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Berging",
-        "animate": false,
         "attributes": [
           {
             "node": "Attribute",
@@ -210,7 +209,7 @@
                 "snippet": "match"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

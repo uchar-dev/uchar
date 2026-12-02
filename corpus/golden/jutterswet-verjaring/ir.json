@@ -97,7 +97,7 @@
                 "snippet": "zijn peildatum eerder is dan 2000-01-01"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -157,7 +157,7 @@
                 "snippet": "zijn peildatum niet eerder is dan 2000-01-01"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

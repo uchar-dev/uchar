@@ -45,7 +45,6 @@
       {
         "node": "ObjectType",
         "name": "Penningbesluit",
-        "animate": false,
         "plural": "Penningbesluiten",
         "attributes": [
           {
@@ -64,7 +63,6 @@
       {
         "node": "ObjectType",
         "name": "Oorkonde",
-        "animate": false,
         "plural": "Oorkonden",
         "attributes": [
           {
@@ -83,7 +81,6 @@
       {
         "node": "ObjectType",
         "name": "Haven",
-        "animate": false,
         "plural": "Havens",
         "attributes": [
           {
@@ -105,7 +102,6 @@
       {
         "node": "ObjectType",
         "name": "Vergunning",
-        "animate": false,
         "plural": "Vergunningen",
         "attributes": [
           {
@@ -304,7 +300,7 @@
                 "snippet": "zijn vondstscore kleiner is dan 10"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

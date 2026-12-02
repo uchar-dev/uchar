@@ -24,7 +24,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [],
         "characteristics": [
@@ -43,7 +42,6 @@
       {
         "node": "ObjectType",
         "name": "Kavel",
-        "animate": false,
         "plural": "Kavels",
         "attributes": [],
         "characteristics": []
@@ -185,7 +183,7 @@
                 "snippet": "het aantal aangemelde vondsten van de Jutter en duinkavels van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Ding",
-        "animate": false,
         "attributes": [
           {
             "node": "Attribute",
@@ -93,7 +92,7 @@
                 "snippet": "de b van het Ding plus 1"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -150,7 +149,7 @@
                 "snippet": "de a van het Ding plus 1"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

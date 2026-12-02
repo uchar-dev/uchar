@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vergunning",
-        "animate": false,
         "plural": "Vergunningen",
         "attributes": [
           {
@@ -34,7 +33,6 @@
       {
         "node": "ObjectType",
         "name": "Termijn",
-        "animate": false,
         "plural": "Termijnen",
         "attributes": [
           {
@@ -176,7 +174,7 @@
                 "snippet": "zijn inleg plus het overschot van de lopende termijn van de vorige vergunning van de Vergunning"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -212,7 +210,7 @@
                 }
               ]
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

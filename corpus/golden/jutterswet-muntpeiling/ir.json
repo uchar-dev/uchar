@@ -34,7 +34,6 @@
       {
         "node": "ObjectType",
         "name": "Munt",
-        "animate": false,
         "plural": "Munten",
         "attributes": [],
         "characteristics": []
@@ -116,7 +115,7 @@
                 "snippet": "het aantal Munten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -166,7 +165,7 @@
                 "snippet": "het aantal gevonden munten van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

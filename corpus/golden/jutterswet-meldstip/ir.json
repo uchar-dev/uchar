@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Aanmelding",
-        "animate": false,
         "plural": "Aanmeldingen",
         "attributes": [
           {
@@ -97,7 +96,7 @@
                 "snippet": "haar meldstip eerder is dan 15-03-2026 12:00:00.000"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -157,7 +156,7 @@
                 "snippet": "haar meldstip later is dan 15-03-2026 12:00:00.000"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

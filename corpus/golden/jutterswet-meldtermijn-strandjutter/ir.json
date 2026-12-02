@@ -31,7 +31,6 @@
         "node": "ObjectType",
         "name": "Strandjutter",
         "supertype": "Jutter",
-        "animate": false,
         "plural": "Strandjutters",
         "attributes": [
           {

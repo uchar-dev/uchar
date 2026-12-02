@@ -128,7 +128,7 @@
                 "snippet": "het aantal opvolgers van de Wachter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

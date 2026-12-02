@@ -374,7 +374,7 @@
                 "snippet": "het aantal van het deel van de Jutter en het fijn van de Jutter"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

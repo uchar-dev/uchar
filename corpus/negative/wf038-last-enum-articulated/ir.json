@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Berging",
-        "animate": false,
         "attributes": [
           {
             "node": "Attribute",
@@ -123,7 +122,7 @@
                 "snippet": "de laatste van zijn bakboordkust en zijn stuurboordkust"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

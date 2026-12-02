@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Afdracht",
-        "animate": false,
         "plural": "Afdrachten",
         "attributes": [
           {
@@ -118,7 +117,7 @@
               "num": 1,
               "den": 1
             },
-            "symbol": "€",
+            "symbol": "\u20ac",
             "spellings": [
               "euro",
               "euros"
@@ -245,7 +244,7 @@
                 "snippet": "de dagrentevoet maal zijn afdrachtbedrag"
               }
             },
-            "initialisation": true
+            "kind": "initialisation"
           }
         ]
       }

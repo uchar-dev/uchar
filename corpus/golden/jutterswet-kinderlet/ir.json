@@ -199,7 +199,7 @@
                 "snippet": "de kindertallen gevouwen tot het lettotaal"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

@@ -113,7 +113,7 @@
                 "snippet": "het ruwbedrag van de Jutter begrensd op minimaal 10"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -169,7 +169,7 @@
                 "snippet": "het ruwbedrag van de Jutter begrensd op maximaal 100"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -240,7 +240,7 @@
                 "snippet": "het ruwbedrag van de Jutter begrensd op minimaal 10 en maximaal 100"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

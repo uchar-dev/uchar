@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Ligplaats",
-        "animate": false,
         "plural": "Ligplaatsen",
         "attributes": [
           {
@@ -111,7 +110,7 @@
                 "snippet": "het tijdsevenredig deel per maand van haar jaarforfait gedurende de tijd dat zij bezet is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

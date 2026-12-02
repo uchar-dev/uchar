@@ -337,7 +337,7 @@
                 "snippet": "zijn vondstgewicht in voorjaar op zuid"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -376,7 +376,7 @@
                 "snippet": "zijn vondstgewicht op noord en in najaar"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -456,7 +456,7 @@
                 "snippet": "de som van zijn vondstgewicht over alle seizoenen over de stranden in {noord}"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -535,7 +535,7 @@
                 "snippet": "de maximale waarde van zijn vondstgewicht over de stranden in {zuid} over de seizoenen vanaf voorjaar t/m zomer"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -615,7 +615,7 @@
                 "snippet": "de minimale waarde van zijn vondstgewicht over de seizoenen vanaf zomer t/m najaar over alle stranden"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -696,7 +696,7 @@
                 "snippet": "de som van zijn vondstgewicht over alle seizoenen over alle stranden"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -788,7 +788,7 @@
                 "snippet": "zijn vondstgewicht in voorjaar op zuid plus zijn vondstgewicht in zomer en op zuid"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -846,7 +846,7 @@
                 "snippet": "0 kg"
               }
             },
-            "initialisation": true
+            "kind": "initialisation"
           }
         ]
       },
@@ -884,7 +884,7 @@
                 "snippet": "zijn aanvoer uit rivier op noord"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -963,7 +963,7 @@
                 "snippet": "de som van zijn aanvoer over alle stranden over de herkomsten in {zee}"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

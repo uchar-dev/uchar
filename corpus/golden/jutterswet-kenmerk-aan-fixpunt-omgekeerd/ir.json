@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -92,7 +91,7 @@
                 "snippet": "zijn aantal getuigen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -155,7 +154,7 @@
                 "snippet": "zijn boete groter is dan 10"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -217,7 +216,7 @@
                 "snippet": "zijn meldingsgetal kleiner is dan 5"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -260,7 +259,7 @@
                 "snippet": "hij spoedeisend is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

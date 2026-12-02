@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Bergingstoeslag",
-        "animate": true,
         "attributes": [
           {
             "node": "Attribute",
@@ -54,8 +53,7 @@
         "characteristics": [
           {
             "node": "Characteristic",
-            "name": "zeewaardige_berging",
-            "kind": "adjectival"
+            "name": "zeewaardige_berging"
           }
         ]
       }
@@ -178,8 +176,7 @@
                 "snippet": "match Vaarwater"
               }
             },
-            "initialisation": false,
-            "presentation": "calculation"
+            "kind": "attribute"
           }
         ]
       },
@@ -250,8 +247,7 @@
                 "sign": "unspecified"
               }
             },
-            "initialisation": false,
-            "presentation": "calculation"
+            "kind": "attribute"
           }
         ]
       },
@@ -313,7 +309,7 @@
                 }
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

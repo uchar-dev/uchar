@@ -104,7 +104,7 @@
                 "snippet": "het wrakkental van de Jutter maal 15"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

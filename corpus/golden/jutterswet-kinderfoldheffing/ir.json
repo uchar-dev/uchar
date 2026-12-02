@@ -259,7 +259,7 @@
                 "snippet": "de kindertallen gevouwen tot de heffing"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -395,7 +395,7 @@
                 "snippet": "de kindertallen gevouwen tot het puntentotaal"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

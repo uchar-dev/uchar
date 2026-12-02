@@ -109,7 +109,7 @@
                 "snippet": "ten minste 0"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

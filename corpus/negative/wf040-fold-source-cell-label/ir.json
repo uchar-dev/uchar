@@ -49,7 +49,6 @@
       {
         "node": "ObjectType",
         "name": "Ploeg",
-        "animate": false,
         "plural": "Ploegen",
         "attributes": [
           {
@@ -349,7 +348,7 @@
                 "snippet": "het aantal gevulde waarden van het vondstgewicht in voorjaar van alle leden van de Ploeg"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

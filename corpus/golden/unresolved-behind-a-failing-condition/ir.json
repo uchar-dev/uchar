@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -84,7 +83,7 @@
                 "snippet": "hij actief is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -141,7 +140,7 @@
                 "snippet": "hij aan ten minste een van de volgende voorwaarden voldoet"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       },
@@ -225,7 +224,7 @@
                 "snippet": "hij aan ten minste een van de volgende voorwaarden voldoet"
               }
             },
-            "initialisation": false
+            "kind": "characteristic"
           }
         ]
       }

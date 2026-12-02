@@ -49,7 +49,6 @@
       {
         "node": "ObjectType",
         "name": "Ploeg",
-        "animate": false,
         "plural": "Ploegen",
         "attributes": [
           {
@@ -377,7 +376,7 @@
                 "snippet": "zijn vondstgewicht in zomer maal 2"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -422,7 +421,7 @@
                 "snippet": "het vondstgewicht in voorjaar van de leider van de Ploeg"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -467,7 +466,7 @@
                 "snippet": "het vondstgewicht in najaar van de leider van de Ploeg"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -544,7 +543,7 @@
                 "snippet": "de som van het vondstgewicht van de leider van de Ploeg over alle seizoenen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -621,7 +620,7 @@
                 "snippet": "de laatste van het vondstgewicht van de leider van de Ploeg over alle seizoenen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -692,7 +691,7 @@
                 "snippet": "de som van het vondstgewicht in voorjaar van alle leden van de Ploeg"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -763,7 +762,7 @@
                 "snippet": "de maximale waarde van het vondstgewicht in najaar van alle leden van de Ploeg"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -822,7 +821,7 @@
                 "snippet": "het aantal gevulde waarden van het vondstgewicht in voorjaar van alle leden van de Ploeg"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -867,7 +866,7 @@
                 "snippet": "de vondstsoort in zomer van de leider van de Ploeg"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -929,7 +928,7 @@
                 "snippet": "de eerste van de vondstsoort van de leider van de Ploeg over alle seizoenen"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]

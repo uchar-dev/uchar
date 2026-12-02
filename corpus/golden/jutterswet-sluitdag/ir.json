@@ -5,7 +5,6 @@
       {
         "node": "ObjectType",
         "name": "Berging",
-        "animate": false,
         "plural": "Bergingen",
         "attributes": [
           {
@@ -84,7 +83,6 @@
       {
         "node": "ObjectType",
         "name": "Vondst",
-        "animate": false,
         "plural": "Vondsten",
         "attributes": [
           {
@@ -224,7 +222,7 @@
                 "role": "vondst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -283,7 +281,7 @@
                 "role": "vondst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "equation"
           }
         ]
@@ -364,7 +362,7 @@
                 "role": "vondst"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -438,7 +436,7 @@
                 "snippet": "zijn vinddag gevuld is"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -488,7 +486,7 @@
                 "snippet": "de maximale waarde van de bergdag van alle vondsten van de Berging"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -545,7 +543,7 @@
                 "snippet": "zijn laatste bergdag plus 5"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]
@@ -602,7 +600,7 @@
                 "snippet": "zijn openingsdag min 10"
               }
             },
-            "initialisation": false,
+            "kind": "attribute",
             "presentation": "calculation"
           }
         ]

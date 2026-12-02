@@ -1,1 +1,3 @@
 WF-022.characteristic-target-attribute
+member=meldloon
+objectType=Vondst
