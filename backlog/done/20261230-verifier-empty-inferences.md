@@ -30,3 +30,9 @@ Out of scope:
 - Wijzigingen in het TSV-uitvoerformaat, de drie klassen (`closure`, `negation`, `absent-instance`), de 21 soorten of de analyse-logica zelf.
 - Historische afgesloten kaarten onder `backlog/done/` en het oorspronkelijke voorstel `spec/proposals/STRICT-EMPTY.md`.
 - Externe afnemers (`alef-demo`, `regelspraak-toolchain`): eigen vervolgstap na landing op `uchar` `main`.
+
+Result (2026-12-30):
+- **Verifier (`spec/verifier/`):** `spec/verifier/lib/empty_closures.ml` hernoemd naar `spec/verifier/lib/empty_inferences.ml` (`Ir_v0.Empty_inferences.report`), `spec/verifier/bin/verifier.ml` omgeschakeld naar `--empty-inferences <ir.json>` (oude vlag `--empty-closures` vervalt met exit 2 en de nieuwe usage-regel), alle 24 getuigen verplaatst naar `spec/verifier/test/empty-inferences/` met byte-identieke `expected.txt`, en `spec/verifier/README.md` bijgewerkt.
+- **Gate 3 en constitutie (`scripts/check-verifier.sh`, `CLAUDE.md`):** check 6 omgezet naar `verifier --empty-inferences` en `spec/verifier/test/empty-inferences/` met ongewijzigde vloeren (`864` closure, floor `823`; `447` negation, floor `383`; `228` absent-instance, floor `205`; `20` kinds, floor `20`; `24` witnesses verbatim, floor `24`; `1577` pointers resolve over `531` documenten).
+- **Verificatie:** `scripts/check-self-contained.sh` (`PASS`) en volledige `make gates` groen (`red=0`, 373s, alle 17 poorten + 3 builds + `after-run`, logs `out/gates/20261230-094640/`).
+
