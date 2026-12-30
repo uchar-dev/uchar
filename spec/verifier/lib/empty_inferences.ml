@@ -1,4 +1,4 @@
-(* The empty-closures inventory (verifier --empty-closures): every place of a
+(* The empty-inferences inventory (verifier --empty-inferences): every place of a
    document where an outcome can rest on a leeg value. It changes nothing and
    judges nothing; it lists.
 
@@ -1014,7 +1014,7 @@ let report (doc : document) (j : Yojson.Safe.t) : string list =
         let position =
           match Hashtbl.find_opt order p.at with
           | Some n -> n
-          | None -> failwith ("Empty_closures.report: the place " ^ p.kind ^ " at " ^ p.at ^ " is no pointer of the document")
+          | None -> failwith ("Empty_inferences.report: the place " ^ p.kind ^ " at " ^ p.at ^ " is no pointer of the document")
         in
         ((position, kind_rank p.kind), text))
       !places

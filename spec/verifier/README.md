@@ -40,7 +40,7 @@ The project is an OCaml dune build in two parts:
   node a check may add a segment of its own reading, such as a struct
   field by its name.
 
-- `verifier --empty-closures <ir.json>` lists every place of a document
+- `verifier --empty-inferences <ir.json>` lists every place of a document
   where an outcome can rest on a leeg value; see below.
 
 Which rules are implemented, and which are still open, is tracked in one
@@ -62,9 +62,9 @@ every `corpus/golden/**/ir.json` must be clean, every
 its directory name declares (incidental extra violations are allowed; a
 case that passes, or fails only for other rules, turns the gate red).
 
-## The empty-closures inventory
+## The empty-inferences inventory
 
-`verifier --empty-closures <ir.json>` (`lib/empty_closures.ml`) reads a
+`verifier --empty-inferences <ir.json>` (`lib/empty_inferences.ml`) reads a
 document as it stands on the wire and lists, one tab-separated line per
 place in document order, every place where an outcome can rest on a leeg
 value: the size of what a reading in which nothing follows from leeg would

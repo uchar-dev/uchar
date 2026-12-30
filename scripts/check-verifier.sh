@@ -34,11 +34,11 @@
 #      the document does not have is refused, whatever its rule and arm.
 #      The pointer is read up to the first ": ", spaces included, and a
 #      FAIL line without that separator is refused as well.
-#   6. the empty-closures inventory (`verifier --empty-closures`): it runs on
+#   6. the empty-inferences inventory (`verifier --empty-inferences`): it runs on
 #      every golden and red document with exit 0; every line carries the nine
 #      columns, a known class and a kind slug, and a pointer that resolves in
 #      its document (the resolver of check 4); every witness under
-#      spec/verifier/test/empty-closures/<kind>/ is verifier-clean, gives its
+#      spec/verifier/test/empty-inferences/<kind>/ is verifier-clean, gives its
 #      expected.txt byte for byte, and reports the kind (or the guard) its
 #      directory names; every kind the corpus or a witness reports has its
 #      witness. The places per class, the kinds the corpus touches and the
@@ -205,7 +205,7 @@ EXPECTED_MIN_REPORT_KEYS=340  # 2026-11-02: measured 340 distinct keys over the 
 EXPECTED_MIN_ARM_SITES=442    # 2026-11-02: measured 442 key literals "WF-###.<slug>" in spec/verifier/lib/checks.ml (421 on 2026-10-19)
 # The cited pointers (check 4) are floored in the same regime: a parse that stopped finding the
 # pointer in a report line would check nothing and pass.
-# The empty-closures inventory (check 6), floored in the same regime: an analysis that quietly stopped
+# The empty-inferences inventory (check 6), floored in the same regime: an analysis that quietly stopped
 # finding a kind of place would still pass its witnesses.
 EXPECTED_MIN_EMPTY_CLOSURE=823   # 2026-11-23: measured 823 places of class closure over corpus/golden and corpus/red (827 on 2026-11-21; lowered with the card one-empty, which drops the goldens of the absence markers)
 EXPECTED_MIN_EMPTY_NEGATION=383  # 2026-11-21: measured 383 places of class negation, same documents (382 before a default with own content passed on what its exception groups read)
@@ -434,8 +434,8 @@ for floor in "n_arms:EXPECTED_MIN_ARMS:arm keys named by expect.txt files" "n_pa
     fi
 done
 
-# check 6: the empty-closures inventory over the golden and red documents, and its witnesses.
-EC_DIR="$VERIFIER_DIR/test/empty-closures"
+# check 6: the empty-inferences inventory over the golden and red documents, and its witnesses.
+EC_DIR="$VERIFIER_DIR/test/empty-inferences"
 ec_counts=$(python3 - "$BIN" "$docs" "$EC_DIR" "$ec_ptrs" <<'PY'
 import difflib, os, re, subprocess, sys
 exe, listfile, wdir, ptrfile = sys.argv[1:5]
@@ -446,9 +446,9 @@ bad, counts, corpus_kinds, seen_kinds = [], dict.fromkeys(CLASSES, 0), set(), se
 pf = open(ptrfile, "w", encoding="utf-8")
 
 def lines_of(doc):
-    r = subprocess.run([exe, "--empty-closures", doc], capture_output=True, text=True)
+    r = subprocess.run([exe, "--empty-inferences", doc], capture_output=True, text=True)
     if r.returncode != 0:
-        bad.append("%s: verifier --empty-closures exits %d: %s" % (doc, r.returncode, r.stderr.strip()))
+        bad.append("%s: verifier --empty-inferences exits %d: %s" % (doc, r.returncode, r.stderr.strip()))
         return None, []
     rows = []
     for line in r.stdout.splitlines():
@@ -485,7 +485,7 @@ for w in witnesses:
     want = open(exp, encoding="utf-8").read()
     if out is not None and out != want:
         bad.append("witness %s does not give its expected.txt:\n%s" % (w, "".join(difflib.unified_diff(
-            want.splitlines(True), out.splitlines(True), "expected.txt", "verifier --empty-closures"))))
+            want.splitlines(True), out.splitlines(True), "expected.txt", "verifier --empty-inferences"))))
     kinds = {cols[1] for cols in rows}
     seen_kinds |= kinds
     if w.startswith("guard-"):
@@ -500,15 +500,15 @@ for k in sorted((corpus_kinds | seen_kinds) - set(witnesses)):
     bad.append("kind %s has no witness under %s" % (k, wdir))
 pf.close()
 for x in bad:
-    sys.stderr.write("FAIL: empty-closures: " + x + "\n")
+    sys.stderr.write("FAIL: empty-inferences: " + x + "\n")
 print(len(docs), counts["closure"], counts["negation"], counts["absent-instance"], len(corpus_kinds), len(witnesses), 1 if bad else 0)
 PY
-) || { echo "FAIL: the empty-closures check could not run" >&2; exit 1; }
+) || { echo "FAIL: the empty-inferences check could not run" >&2; exit 1; }
 set -- $ec_counts
 ec_docs=$1; ec_closure=$2; ec_negation=$3; ec_absent=$4; ec_kinds=$5; ec_witnesses=$6
 [ "$7" -eq 0 ] || status=1
-n_ec_ptr=$(resolve_pointers "$ec_ptrs" "empty-closures line of") || status=1
-for floor in "ec_closure:EXPECTED_MIN_EMPTY_CLOSURE:places of class closure" "ec_negation:EXPECTED_MIN_EMPTY_NEGATION:places of class negation" "ec_absent:EXPECTED_MIN_EMPTY_ABSENT:places of class absent-instance" "ec_kinds:EXPECTED_MIN_EMPTY_KINDS:kinds the corpus touches" "ec_witnesses:EXPECTED_MIN_EMPTY_WITNESSES:empty-closures witnesses"; do
+n_ec_ptr=$(resolve_pointers "$ec_ptrs" "empty-inferences line of") || status=1
+for floor in "ec_closure:EXPECTED_MIN_EMPTY_CLOSURE:places of class closure" "ec_negation:EXPECTED_MIN_EMPTY_NEGATION:places of class negation" "ec_absent:EXPECTED_MIN_EMPTY_ABSENT:places of class absent-instance" "ec_kinds:EXPECTED_MIN_EMPTY_KINDS:kinds the corpus touches" "ec_witnesses:EXPECTED_MIN_EMPTY_WITNESSES:empty-inferences witnesses"; do
     var=${floor%%:*}; rest=${floor#*:}; name=${rest%%:*}; what=${rest#*:}
     eval "have=\$$var; min=\$$name"
     if [ "$have" -lt "$min" ]; then
@@ -539,6 +539,6 @@ if [ "$n_expect" -lt "$EXPECTED_MIN_EXPECT" ]; then
 fi
 
 if [ "$status" -eq 0 ]; then
-    echo "check-verifier: PASS (the verifier's dune files name no library of another project of the workspace: $standalone; $n_golden golden clean; $n_neg negative rejected for their declared rule, floor $EXPECTED_MIN_NEGATIVE; $n_expect on their declared arm (expect.txt), floor $EXPECTED_MIN_EXPECT, $n_arms arm keys, floor $EXPECTED_MIN_ARMS, $n_params name=value lines, floor $EXPECTED_MIN_PARAM_LINES; $n_keys keys of one template each in the reports, floor $EXPECTED_MIN_REPORT_KEYS, $n_sites key literals in checks.ml, floor $EXPECTED_MIN_ARM_SITES; $n_ptr cited pointers resolve in their documents, floor $EXPECTED_MIN_POINTERS; empty-closures inventory over $ec_docs documents: $ec_closure closure places, floor $EXPECTED_MIN_EMPTY_CLOSURE, $ec_negation negation, floor $EXPECTED_MIN_EMPTY_NEGATION, $ec_absent absent-instance, floor $EXPECTED_MIN_EMPTY_ABSENT, $ec_kinds kinds, floor $EXPECTED_MIN_EMPTY_KINDS, $ec_witnesses witnesses verbatim, floor $EXPECTED_MIN_EMPTY_WITNESSES, $n_ec_ptr pointers resolve)"
+    echo "check-verifier: PASS (the verifier's dune files name no library of another project of the workspace: $standalone; $n_golden golden clean; $n_neg negative rejected for their declared rule, floor $EXPECTED_MIN_NEGATIVE; $n_expect on their declared arm (expect.txt), floor $EXPECTED_MIN_EXPECT, $n_arms arm keys, floor $EXPECTED_MIN_ARMS, $n_params name=value lines, floor $EXPECTED_MIN_PARAM_LINES; $n_keys keys of one template each in the reports, floor $EXPECTED_MIN_REPORT_KEYS, $n_sites key literals in checks.ml, floor $EXPECTED_MIN_ARM_SITES; $n_ptr cited pointers resolve in their documents, floor $EXPECTED_MIN_POINTERS; empty-inferences inventory over $ec_docs documents: $ec_closure closure places, floor $EXPECTED_MIN_EMPTY_CLOSURE, $ec_negation negation, floor $EXPECTED_MIN_EMPTY_NEGATION, $ec_absent absent-instance, floor $EXPECTED_MIN_EMPTY_ABSENT, $ec_kinds kinds, floor $EXPECTED_MIN_EMPTY_KINDS, $ec_witnesses witnesses verbatim, floor $EXPECTED_MIN_EMPTY_WITNESSES, $n_ec_ptr pointers resolve)"
 fi
 exit "$status"

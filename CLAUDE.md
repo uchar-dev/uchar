@@ -188,11 +188,11 @@ Throughout: "stale-failing" means a list fails on an entry that no longer applie
    rule plus `name=value` lines, matched as a subset against the parameters of one violation. Every JSON pointer a
    negative report cites resolves in its document (RFC 6901, read up to the first `: `; a FAIL line without that
    separator fails). The gate refuses a key with two message templates and a violation built without a key in
-   `checks.ml`. The empty-closures inventory (`verifier --empty-closures`, `spec/verifier/README.md`: every place of
+   `checks.ml`. The empty-inferences inventory (`verifier --empty-inferences`, `spec/verifier/README.md`: every place of
    a document where an outcome can rest on an empty value, a list and no verdict) runs on every golden and red
    `ir.json` with exit 0; every line carries nine columns, a class (`closure`, `negation`, `absent-instance`), a
    kind slug and a pointer that resolves in its document; every witness under
-   `spec/verifier/test/empty-closures/<kind>/` is verifier-clean, gives its `expected.txt` byte for byte and reports
+   `spec/verifier/test/empty-inferences/<kind>/` is verifier-clean, gives its `expected.txt` byte for byte and reports
    the kind or guard its directory names, and every kind reported has a witness. Floors: `EXPECTED_MIN_ARMS`,
    `EXPECTED_MIN_PARAM_LINES`, `EXPECTED_MIN_REPORT_KEYS`, `EXPECTED_MIN_ARM_SITES`, `EXPECTED_MIN_EXPECT`,
    `EXPECTED_MIN_POINTERS`, `EXPECTED_MIN_NEGATIVE`, `EXPECTED_MIN_EMPTY_CLOSURE`, `EXPECTED_MIN_EMPTY_NEGATION`,
